@@ -159,7 +159,11 @@ def source_items(journal, start, end, field, request=fetch):
         params["cursor"] = cursor
 
 
-def epmc_items(journal, start, end, request):
+class IncompletePageSet(RuntimeError):
+    pass
+
+
+def _epmc_pages(journal, start, end, request):
     issns = " OR ".join("ISSN:" + issn for issn in journal["issns"])
     params = {"query":f"({issns}) AND SRC:MED AND FIRST_PDATE:[{start} TO {end}]",
               "format":"json", "pageSize":100, "resultType":"core", "cursorMark":"*"}
@@ -172,7 +176,7 @@ def epmc_items(journal, start, end, request):
         for item in items:
             key = (item["source"],item["id"])
             if key in seen:
-                raise ValueError("Europe PMC returned duplicate records across pages")
+                raise IncompletePageSet("Europe PMC returned duplicate records across pages")
             seen.add(key)
             journal_meta = item["journalInfo"]["journal"]
             if not set(journal["issns"]) & {journal_meta.get("issn"),journal_meta.get("essn")}:
@@ -182,8 +186,23 @@ def epmc_items(journal, start, end, request):
             return
         cursor = page.get("nextCursorMark")
         if not items or not cursor or cursor == params["cursorMark"]:
-            raise RuntimeError("Europe PMC page set incomplete: "+journal["slug"])
+            raise IncompletePageSet("Europe PMC page set incomplete: "+journal["slug"])
         params["cursorMark"] = cursor
+
+
+def epmc_items(journal, start, end, request):
+    # Search cursors can expire as the live index changes. On an incomplete
+    # page set use two disjoint windows, keeping only fully checked results.
+    try:
+        records = list(_epmc_pages(journal, start, end, request))
+    except IncompletePageSet:
+        if start >= end:
+            raise
+        middle = start + (end - start) // 2
+        yield from epmc_items(journal, start, middle, request)
+        yield from epmc_items(journal, middle + DAY, end, request)
+    else:
+        yield from records
 
 
 def open_link(item, record, until):

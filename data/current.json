@@ -291,7 +291,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/98305",
@@ -325,7 +326,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/97904",
@@ -344,7 +346,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/95477",
@@ -378,7 +381,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/93185",
@@ -399,7 +403,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/91202",
@@ -422,7 +427,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/90334",
@@ -450,7 +456,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/111318",
@@ -472,7 +479,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/106329",
@@ -503,7 +511,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/105752",
@@ -529,7 +538,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/102801",
@@ -553,7 +563,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1287/mnsc.2024.08402",
@@ -576,7 +587,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag187",
@@ -603,7 +615,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag183",
@@ -632,7 +645,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag170",
@@ -652,7 +666,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag167",
@@ -684,7 +699,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778335"
     },
     {
       "doi": "10.1093/jamia/ocag166",
@@ -711,7 +727,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13733307"
     },
     {
       "doi": "10.1093/jamia/ocag165",
@@ -726,7 +743,8 @@
       "matched_terms": [],
       "kind": "更正或补充",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778321"
     },
     {
       "doi": "10.1093/jamia/ocag163",
@@ -752,7 +770,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag161",
@@ -777,7 +796,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag160",
@@ -828,7 +848,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778337"
     },
     {
       "doi": "10.1093/jamia/ocag158",
@@ -847,7 +868,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778327"
     },
     {
       "doi": "10.1093/jamia/ocag154",
@@ -869,7 +891,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778343"
     },
     {
       "doi": "10.1093/jamia/ocag151",
@@ -907,7 +930,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag149",
@@ -932,7 +956,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag145",
@@ -955,7 +980,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778328"
     },
     {
       "doi": "10.1093/jamia/ocag132",
@@ -986,7 +1012,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778331"
     },
     {
       "doi": "10.1093/jamia/ocag130",
@@ -1037,7 +1064,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": "https://europepmc.org/articles/PMC13778342"
     },
     {
       "doi": "10.1093/jamia/ocag124",
@@ -1062,7 +1090,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03485-6",
@@ -1099,7 +1128,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03483-8",
@@ -1120,7 +1150,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03457-w",
@@ -1148,7 +1179,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03440-5",
@@ -1176,7 +1208,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03364-0",
@@ -1199,7 +1232,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03188-y",
@@ -1230,7 +1264,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41551-026-01839-9",
@@ -1284,7 +1319,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/99764",
@@ -1307,7 +1343,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/99389",
@@ -1332,7 +1369,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/90730",
@@ -1352,7 +1390,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/117348",
@@ -1369,7 +1408,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/112238",
@@ -1393,7 +1433,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/107712",
@@ -1422,7 +1463,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/103202",
@@ -1446,7 +1488,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/102712",
@@ -1470,7 +1513,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag203",
@@ -1492,7 +1536,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag200",
@@ -1523,7 +1568,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag196",
@@ -1556,7 +1602,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03522-4",
@@ -1578,7 +1625,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03514-4",
@@ -1613,7 +1661,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03497-2",
@@ -1637,7 +1686,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03386-8",
@@ -1671,7 +1721,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03310-0",
@@ -1695,7 +1746,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41591-026-04773-0",
@@ -1719,7 +1771,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1016/s0140-6736(26)02037-4",
@@ -1738,7 +1791,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1016/s0140-6736(26)01728-9",
@@ -1763,7 +1817,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1001/jamanetworkopen.2026.47599",
@@ -1789,7 +1844,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1001/jamanetworkopen.2026.46166",
@@ -1816,7 +1872,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03496-3",
@@ -1845,7 +1902,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03559-5",
@@ -1865,7 +1923,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13814896"
     },
     {
       "doi": "10.2196/93835",
@@ -1891,7 +1950,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/91609",
@@ -1911,7 +1971,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/116895",
@@ -1928,7 +1989,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/108789",
@@ -1963,7 +2025,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/105912",
@@ -1992,7 +2055,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03510-8",
@@ -2021,7 +2085,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03473-w",
@@ -2054,7 +2119,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1038/s41746-026-03455-y",
@@ -2086,7 +2152,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13814912"
     },
     {
       "doi": "10.1038/s41586-026-11411-9",
@@ -2122,7 +2189,8 @@
       ],
       "kind": "更正或补充",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1016/j.landig.2026.101109",
@@ -2161,7 +2229,8 @@
       ],
       "kind": "期刊条目",
       "source": "Europe PMC",
-      "date_source": "firstPublicationDate"
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/95893",
@@ -2188,7 +2257,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13811619"
     },
     {
       "doi": "10.2196/95086",
@@ -2215,7 +2285,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/93326",
@@ -2240,7 +2311,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/104088",
@@ -2260,7 +2332,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/103517",
@@ -2292,7 +2365,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/102485",
@@ -2320,7 +2394,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.2196/102346",
@@ -2353,7 +2428,8 @@
       "matched_terms": [],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13811314"
     },
     {
       "doi": "10.2196/101227",
@@ -2379,7 +2455,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1126/science.aei6252",
@@ -2408,7 +2485,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1126/science.aeh2982",
@@ -2459,7 +2537,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-print"
+      "date_source": "published-print",
+      "fulltext_url": ""
     },
     {
       "doi": "10.1093/jamia/ocag202",
@@ -2484,7 +2563,8 @@
       ],
       "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
-      "date_source": "published-online"
+      "date_source": "published-online",
+      "fulltext_url": ""
     }
   ],
   "backfill": []

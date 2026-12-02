@@ -57,6 +57,19 @@ class WeeklyTest(unittest.TestCase):
             watch.run(self.root,dt.date(2026,12,9),truncated)
         self.assertEqual(before,{p:p.read_bytes() for p in (self.root/"data").rglob("*.json")})
 
+    def test_incomplete_europe_pmc_window_splits_by_day(self):
+        start, end = dt.date(2026,12,1), dt.date(2026,12,2)
+        def request(url):
+            query = parse_qs(urlsplit(url).query)["query"][0]
+            if f"[{start} TO {end}]" in query:
+                return {"hitCount": 2, "resultList": {"result": []}}
+            day = str(start if f"[{start} TO {start}]" in query else end)
+            return {"hitCount": 1, "resultList": {"result": [
+                {"id": day, "source": "MED", "journalInfo": {"journal": {"issn":"1234-8888"}}}
+            ]}}
+        rows = list(watch.epmc_items(self.journal, start, end, request))
+        self.assertEqual([r["id"] for r in rows], [str(start), str(end)])
+
     def test_fulltext_needs_matching_article_and_readable_html(self):
         item={"pmcid":"PMC1234","inEPMC":"Y","isOpenAccess":"Y","title":"AI for clinical visits",
               "fullTextUrlList":{"fullTextUrl":[{"site":"Europe_PMC","availabilityCode":"OA","documentStyle":"html","url":"https://europepmc.org/articles/PMC1234"}]}}
