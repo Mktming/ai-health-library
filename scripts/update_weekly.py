@@ -16,7 +16,7 @@ import tempfile
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -201,33 +201,12 @@ def open_link(item, record, until):
     if not want or len(want & got) / len(want) < .7:
         return ""
     for loc in item.get("fullTextUrlList",{}).get("fullTextUrl",[]):
-        if (loc.get("site")=="Europe_PMC" and loc.get("documentStyle")=="html"
-                and loc.get("availabilityCode") in {"OA","F"} and pmcid in loc.get("url","")):
+        url = urlsplit(loc.get("url", ""))
+        if (url.hostname == "europepmc.org" and url.path.rstrip("/").split("/")[-1].upper() == pmcid
+                and loc.get("site")=="Europe_PMC" and loc.get("documentStyle")=="html"
+                and loc.get("availabilityCode") in {"OA","F"}):
             return "https://europepmc.org/articles/"+pmcid
     return ""
-
-
-def resolve_open_links(records, until, request=fetch):
-    # The journal queries already return these fields on MED matches. Only the
-    # remaining DOI-only records require a second look-up.
-    ids = sorted(d for d,r in records.items() if "fulltext_url" not in r and '"' not in d)
-    for offset in range(0,len(ids),25):
-        batch=ids[offset:offset+25]
-        query="SRC:MED AND ("+" OR ".join('DOI:"'+d+'"' for d in batch)+")"
-        params={"query":query,"resultType":"core","format":"json","pageSize":100}
-        page=request("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+urlencode(params))
-        if len(page["resultList"]["result"])!=int(page["hitCount"]):
-            raise RuntimeError("incomplete Europe PMC DOI lookup")
-        for item in page["resultList"]["result"]:
-            doi=(item.get("doi") or "").lower().strip()
-            if doi in batch:
-                link=open_link(item,records[doi],until)
-                if link:
-                    records[doi]["fulltext_url"]=link
-        for doi in batch:
-            records[doi].setdefault("fulltext_url","")
-        if request is fetch:
-            time.sleep(.3)
 
 
 def supplement(journal, earliest, until, request, papers):
@@ -329,7 +308,8 @@ def run(root, as_of, request=fetch):
                              source_records=len(raw)+extra.get("europe_pmc_additions",0), crossref_records=len(raw),
                              retained=counts.get("retained",0)+extra.get("europe_pmc_additions",0), screening=counts, **extra))
         print(journal["slug"], coverage[-1]["source_records"], "records,",coverage[-1]["retained"],"retained",flush=True)
-    resolve_open_links(fresh,as_of,request)
+    for paper in fresh.values():
+        paper.setdefault("fulltext_url", "")
     archive.update(fresh)
     snapshot_path = data/"weeks"/(as_of.isoformat()+".json")
     old_snapshot = read_json(snapshot_path,{})
