@@ -1,0 +1,184 @@
+[
+  {
+    "slug": "jmir",
+    "title": "Journal of Medical Internet Research",
+    "issns": [
+      "1438-8871"
+    ],
+    "mode": "core_full"
+  },
+  {
+    "slug": "npj_digital_medicine",
+    "title": "npj Digital Medicine",
+    "issns": [
+      "2398-6352"
+    ],
+    "mode": "core_full"
+  },
+  {
+    "slug": "lancet_digital_health",
+    "title": "The Lancet Digital Health",
+    "issns": [
+      "2589-7500"
+    ],
+    "mode": "core_full"
+  },
+  {
+    "slug": "jamia",
+    "title": "Journal of the American Medical Informatics Association",
+    "issns": [
+      "1527-974X",
+      "1067-5027"
+    ],
+    "mode": "core_full"
+  },
+  {
+    "slug": "nejm_ai",
+    "title": "NEJM AI",
+    "issns": [
+      "2836-9386"
+    ],
+    "mode": "core_full"
+  },
+  {
+    "slug": "nature_medicine",
+    "title": "Nature Medicine",
+    "issns": [
+      "1546-170X",
+      "1078-8956"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "nature",
+    "title": "Nature",
+    "issns": [
+      "1476-4687",
+      "0028-0836"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "nature_biomedical_engineering",
+    "title": "Nature Biomedical Engineering",
+    "issns": [
+      "2157-846X"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "nature_machine_intelligence",
+    "title": "Nature Machine Intelligence",
+    "issns": [
+      "2522-5839"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "jama",
+    "title": "JAMA",
+    "issns": [
+      "1538-3598",
+      "0098-7484"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "nejm",
+    "title": "The New England Journal of Medicine",
+    "issns": [
+      "1533-4406",
+      "0028-4793"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "misq",
+    "title": "MIS Quarterly",
+    "issns": [
+      "2162-9730",
+      "0276-7783"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "isr",
+    "title": "Information Systems Research",
+    "issns": [
+      "1526-5536",
+      "1047-7047"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "management_science",
+    "title": "Management Science",
+    "issns": [
+      "1526-5501",
+      "0025-1909"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "jcr",
+    "title": "Journal of Consumer Research",
+    "issns": [
+      "1537-5277",
+      "0093-5301"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "jmr",
+    "title": "Journal of Marketing Research",
+    "issns": [
+      "1547-7193",
+      "0022-2437"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "jm",
+    "title": "Journal of Marketing",
+    "issns": [
+      "1547-7185",
+      "0022-2429"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "lancet",
+    "title": "The Lancet",
+    "issns": [
+      "1474-547X",
+      "0140-6736"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "bmj",
+    "title": "The BMJ",
+    "issns": [
+      "1756-1833",
+      "0959-8138"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "science",
+    "title": "Science",
+    "issns": [
+      "1095-9203",
+      "0036-8075"
+    ],
+    "mode": "related_filtered"
+  },
+  {
+    "slug": "jama_network_open",
+    "title": "JAMA Network Open",
+    "issns": [
+      "2574-3805"
+    ],
+    "mode": "related_filtered"
+  }
+]

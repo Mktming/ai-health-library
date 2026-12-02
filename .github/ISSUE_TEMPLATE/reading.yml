@@ -1,0 +1,26 @@
+name: 组会精读
+description: 围绕一篇论文提出问题并记录讨论
+title: "[精读] "
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: 题名和 DOI 或期刊链接
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: 本次要回答的研究问题
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 研究设计、结果和结论范围
+      description: 请标出实际测量的结果指标、对照条件和原文段落或图表。
+  - type: textarea
+    id: discussion
+    attributes:
+      label: 讨论问题或会后补充
+      description: 可以补上难以解释的数据、可供复核的来源或可进一步检验的猜想。

@@ -1,0 +1,35 @@
+name: 推荐文献
+description: 提交一篇期刊论文或报告，供课题组核对、收录
+title: "[荐文] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 文献题名
+    validations:
+      required: true
+  - type: input
+    id: publication
+    attributes:
+      label: DOI 或期刊原文链接
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: 组内研究主题
+      placeholder: 例如患者信任、安全提醒、医疗数字人
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 为什么值得读
+      description: 简述研究设计以及它与课题的关系。
+    validations:
+      required: true
+  - type: input
+    id: fulltext
+    attributes:
+      label: 开放全文或作者机构链接（可选）
+      description: 如希望共享原文附件，请另附对应版本的公开分发许可。公开 Issues 中使用公开资料。

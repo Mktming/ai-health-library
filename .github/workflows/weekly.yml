@@ -1,0 +1,38 @@
+name: 每周重点期刊
+on:
+  schedule:
+    - cron: "17 0 * * 1" # Monday 08:17 China Standard Time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: weekly-journal-update
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出默认分支
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: 检查更新流程
+        run: python3 -m unittest discover -s tests
+      - name: 检索公开书目，按发表日期回补
+        run: python3 scripts/update_weekly.py
+      - name: 刷新期刊目录、周报与精读入口
+        run: python3 scripts/render.py
+      - name: 提交本次完整更新
+        run: |
+          git add -A -- README.md browse weekly data
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "更新重点期刊周报 ($(TZ=Asia/Shanghai date +%F))"
+          git push
