@@ -32,7 +32,8 @@ MODEL_PATHS = ('README.md', 'sentencepiece.model', 'model/config.json',
 # For a failed numerical check, keep the original statistical expressions in
 # place and translate the prose around them. Both bounds of a CI stay together.
 PROTECTED = re.compile(
-    r'\([^()]{0,100}(?:\bCI\b|\bOR\b|\bHR\b|\bRR\b|\bSD\b|\bIQR\b|\bP\s*[<=>])[^()]{0,140}\)'
+    r'\((?=[^()]{0,100}(?:\bCI\b|\bOR\b|\bHR\b|\bRR\b|\bSD\b|\bIQR\b|\bP\s*[<=>]))'
+    r'(?:[\d.,%;:±=<>≤≥β−–—/ +\-]|CI|OR|HR|RR|SD|IQR|to|p|n){1,160}\)'
     r'|(?<![a-z0-9])(?:p(?:[- ]value)?|n)\s*[=<>≤≥]{1,2}\s*(?:\d*\.\d+|\d+)'
     r'|(?:[-−]?\d[\d,]*(?:[.·]\d+)?|\.\d+)(?:\s*(?:%|percent\b|per cent\b|thousand\b|million\b|billion\b))?',
     re.I)
@@ -74,6 +75,7 @@ def model_path(cache):
 def clean_source(text):
     text = re.sub(r'</?[a-zA-Z][\w:-]*(?:\s[^<>]*)?/?>', '', text)
     text = re.sub(r'(?<=\d)·(?=\d)', '.', text)
+    text = re.sub(r'\b0\s+\.\s+(?=\d)', '0.',text)
     return ' '.join(html.unescape(text).split())
 
 
@@ -94,6 +96,10 @@ TERM_CORRECTIONS = (
     (r'\b(?:generative|gen\s?AI)\b', r'(?:基因(?:性|型)?|遗传(?:性|型)?)\s*(?:AI|人工智能)|\bGeneral AI\b', '生成式人工智能'),
     (r'\blanguage model', r'语文模[型式]|语言模式', '语言模型'),
     (r'\bbrand equity\b', r'品牌公平', '品牌资产'),
+    (r'^(?=.*\bsmoking\b).*\bcontinuous abstinence rate\b',r'中非共和国|持续禁欲率','持续戒烟率'),
+    (r'\bcumulat(?:ive|ed) abnormal returns?\b',r'中非共和国|碳减排目标','累积异常收益率'),
+    (r'\bconfidence interval',r'置信间隔','置信区间'),
+    (r'\bconversational agents?\b',r'(?<=对话)代理商','智能体'),
     (r'\breinforcement learning\b', r'加强学习', '强化学习'),
     (r'\babusive supervision\b', r'虐待监督', '辱虐管理'),
     (r'\bdeep learning\b', '深层学习', '深度学习'),
@@ -119,7 +125,10 @@ def edit_terms(source, result):
             result = re.sub(target_pattern, replacement, result, flags=re.I)
     result = re.sub(r'(?<=[\u3400-\u9fff])\s*,\s*(?=[\u3400-\u9fff])', '，', result)
     result = re.sub(r'(?<=[\u3400-\u9fff])\s*:\s*(?=[\u3400-\u9fff])', '：', result)
-    return re.sub(r'(?<=[。？！])\s+(?=[\u3400-\u9fff])', '', result).strip()
+    punctuation={'.':'。','?':'？','!':'！',';':'；'}
+    result = re.sub(r'(?<=[\u3400-\u9fff])[.?!;](?=\s|$|[\u3400-\u9fff])',
+                    lambda m:punctuation[m.group()],result)
+    return re.sub(r'(?<=[。？！])[ \t]+(?=[\u3400-\u9fff])', '', result).strip()
 
 
 class Translator:
@@ -209,6 +218,13 @@ def quality_issue(source, target):
                                (r'\barousal and valence\b',r'效价|情感价|情绪价|愉悦度')]:
         if re.search(original,source,re.I) and not re.search(required,target):
             return 'unrecognized specialist terminology: '+original
+    if re.search(r'(?:not (?:able to |possible to )?(?:demonstrate|establish)|failed to (?:demonstrate|establish)) non[- ]?inferiority',source,re.I):
+        if not re.search(r'(?:未|不|无法|不能|尚无)[^。；\n]{0,45}非劣|非劣[^。；\n]{0,18}(?:未|不|无法|尚无)',target):
+            return 'noninferiority result needs review'
+    if '中非共和国' in target and not re.search('Central African Republic',source,re.I):
+        return 'unrecognized expansion of CAR'
+    if '大赦国际' in target and not re.search('Amnesty',source,re.I):
+        return 'unrecognized expansion of AI'
     return '; '.join(check_numbers(source,target))
 
 
@@ -308,7 +324,8 @@ def run(root, args, stack):
         if strong is None and (args.hymt or args.hymt_url):
             from translation_server import HyMT, local_server
             strong = HyMT(args.hymt_url) if args.hymt_url else stack.enter_context(local_server(args.threads))
-        if engine is None and (field == 'abstract' or not strong):
+        primary_is_strong = bool(strong and (field=='title' or getattr(args,'prefer_hymt_abstracts',False)))
+        if engine is None and not primary_is_strong:
             engine = Translator(args.model_dir,args.threads)
         cache = {}
         size = 192 if field == 'title' and not strong else 24
@@ -317,7 +334,7 @@ def run(root, args, stack):
             batch = pending[start:start+size]
             texts = list(dict.fromkeys(text for _,text,_ in batch if text not in cache))
             if texts:
-                first = strong if field == 'title' and strong else engine
+                first = strong if primary_is_strong else engine
                 cache.update(zip(texts,first.translate(texts)))
             retry = [text for text in texts if quality_issue(text,cache[text])]
             if retry:
@@ -326,7 +343,7 @@ def run(root, args, stack):
                 good = {key:{zh: cache[text],sha:digest} for key,text,digest in batch
                         if text not in retry and not quality_issue(text,cache[text])}
                 write_batch(dest,good)
-                if strong and field == 'abstract':
+                if strong and not primary_is_strong:
                     cache.update(zip(retry,strong.translate(retry)))
                 else:
                     if engine is None:
@@ -336,6 +353,8 @@ def run(root, args, stack):
             for key,text,digest in batch:
                 result = cache[text]
                 if field == 'abstract' and check_numbers(text,result):
+                    if engine is None:
+                        engine = Translator(args.model_dir,args.threads)
                     result = engine.preserve_numbers(text,result)
                 issue = quality_issue(text,result)
                 if issue:
@@ -362,11 +381,15 @@ if __name__ == '__main__':
     backend=parser.add_mutually_exclusive_group()
     backend.add_argument('--hymt',action='store_true',help='Start the verified local Linux Hy-MT2 server on demand')
     backend.add_argument('--hymt-url',help='Use an already running Hy-MT2 loopback server')
+    parser.add_argument('--prefer-hymt-abstracts',action='store_true',
+                        help='Use Hy-MT2 first for new abstracts; fallback if its output fails validation')
     behavior=parser.add_mutually_exclusive_group()
     behavior.add_argument('--strict',action='store_true',help='Fail with status 2 on outstanding translations (default)')
     behavior.add_argument('--allow-review',action='store_true',
                           help='Save validated records and report quality flags; runtime failures still raise')
     args=parser.parse_args()
+    if args.prefer_hymt_abstracts and not (args.hymt or args.hymt_url):
+        parser.error('--prefer-hymt-abstracts requires --hymt or --hymt-url')
     with ExitStack() as resources:
         failed = run(args.root,args,resources)
     if failed:

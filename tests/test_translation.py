@@ -22,6 +22,13 @@ class TranslationTests(unittest.TestCase):
         self.assertTrue(check_numbers(source,result.replace('12.5%','125%')))
         self.assertTrue(check_numbers(source,result.replace('−0.4','0.4')))
         self.assertFalse(check_numbers('2 million records.','共 200 万条记录。'))
+        self.assertTrue(check_numbers('Difference −1.7%; β=−.45.','差异为 1.7%，β=.45。'))
+        self.assertFalse(check_numbers('An increase of 2.60%-points.','上升 2.60 个百分点。'))
+        self.assertFalse(check_numbers('Thirty-four local models.','34 个本地模型。'))
+        self.assertFalse(check_numbers('Twenty-one players (all p > .05).','21 名选手，所有 P 值均大于 0.05。'))
+        self.assertFalse(check_numbers('Over the past six decades.','过去六十年。'))
+        self.assertFalse(check_numbers('In volumes 108455, 172.','在 108455，172 卷中。'))
+        self.assertFalse(check_numbers('β = − 0 . 39','β=−0.39'))
 
     def test_title_hash_and_retries(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -53,6 +60,9 @@ class TranslationTests(unittest.TestCase):
         self.assertFalse(translation.quality_issue('Diabetic retinopathy','糖尿病视网膜病变'))
         self.assertTrue(translation.quality_issue('Income and labor','原始内容存档于二〇一八年'))
         self.assertTrue(translation.quality_issue('The study found…','[INCOMPLETE]'))
+        source='This study was not able to demonstrate noninferiority of deep learning.'
+        self.assertTrue(translation.quality_issue(source,'本研究未能证明深度学习更优。'))
+        self.assertFalse(translation.quality_issue(source,'本研究未能证实深度学习的非劣效性。'))
         with self.assertRaises(ValueError):
             HyMT('https://unrelated.example')
 
@@ -80,6 +90,20 @@ class TranslationTests(unittest.TestCase):
             translation.write_batch(folder,{'x':{'title_zh':'已校对译文'}})
             translation.write_batch(folder,{'x':{'title_zh':''}},expected={'x':{'title_zh':'旧译文'}})
             self.assertEqual(translation.read_records(folder)['x']['title_zh'],'已校对译文')
+
+    def test_weekly_abstracts_prefer_strong_model_and_reuse_previous(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);source='Among 40 patients, 25% had symptoms.'
+            args=SimpleNamespace(field='abstract',reviewed_only=False,hymt=False,hymt_url='http://localhost',
+                                 prefer_hymt_abstracts=True,issues=None,model_dir=None,threads=1)
+            with patch.object(translation,'translated_rows',return_value=[('a',source)]), \
+                 patch.object(translation,'Translator') as argos,patch('translation_server.HyMT') as strong:
+                strong.return_value.translate.return_value=['40 名患者中，25% 有症状。']
+                with ExitStack() as resources:
+                    self.assertEqual(translation.run(root,args,resources),0)
+                    self.assertEqual(translation.run(root,args,resources),0)
+                strong.return_value.translate.assert_called_once()
+                argos.assert_not_called()
 
 
 if __name__=='__main__':

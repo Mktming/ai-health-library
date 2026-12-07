@@ -4,8 +4,8 @@
     "title_zh": "检测眼底照片中糖尿病视网膜病变的深度学习算法开发与验证"
   },
   "10.1001/jamanetworkopen.2020.31640": {
-    "title_hash": "70a1d9b0da03e585aea30eb5c56062ce75cff4c2a6fde829c77baa94189099d0",
-    "title_zh": "新冠疫情期间与基层和专科门诊远程医疗可及性相关的患者特征"
+    "title_zh": "新冠疫情（COVID-19）期间与基层和专科门诊远程医疗可及性相关的患者特征",
+    "title_hash": "70a1d9b0da03e585aea30eb5c56062ce75cff4c2a6fde829c77baa94189099d0"
   },
   "10.1001/jamanetworkopen.2022.33946": {
     "title_hash": "b689cb3776a1c9cd2364a23bf332d80b293da710feb8b8e9d29abb9e16d35164",
@@ -48,8 +48,8 @@
     "title_zh": "健康管理中共情型 AI 对消费者遵从建议的影响：数字设备与健康状况的调节作用"
   },
   "10.1016/s0140-6736(21)00668-1": {
-    "title_hash": "e03bb7a99ed554b34bd5e0a9aa0dc507a87141f276c07cc0a9de1309cc529fc5",
-    "title_zh": "新冠疫情期间大规模采用低成本远程医疗提供产前保健：中断时间序列分析"
+    "title_zh": "新冠疫情（COVID-19）期间大规模采用低成本远程医疗提供产前保健：中断时间序列分析",
+    "title_hash": "e03bb7a99ed554b34bd5e0a9aa0dc507a87141f276c07cc0a9de1309cc529fc5"
   },
   "10.1016/s2589-7500(22)00233-3": {
     "title_hash": "f81ef8c8f1a95d229cfc5961a219ce6929702b7c08d9621f4a197e17202116f5",
@@ -344,8 +344,8 @@
     "title_zh": "通过手机应用的交互式对话代理“My Diabetes Coach”支持 2 型糖尿病自我管理：效果与实施随机试验"
   },
   "10.2196/22841": {
-    "title_hash": "35a23b494ce2052b3c55800fca52013058c01446655167007b7c296c3c23ef28",
-    "title_zh": "新冠疫情期间中国患者对 AI 应用和临床医生诊断疾病的偏好：离散选择实验"
+    "title_zh": "新冠病毒（SARS-CoV-2）疫情期间中国患者对 AI 应用和临床医生诊断疾病的偏好：离散选择实验",
+    "title_hash": "35a23b494ce2052b3c55800fca52013058c01446655167007b7c296c3c23ef28"
   },
   "10.2196/24221": {
     "title_hash": "e37b4aac613ba2c6b41f1924d421712a69b415b259514ee684069768f179abfa",
@@ -472,8 +472,8 @@
     "title_zh": "《公共治理中的区块链手册》。Evrim Tan 著。英国 Lypiatts：Edward Elgar 出版社，2026 年，394 页，193.50 英镑／270.00 美元。ISBN 978-1-03-533008-9"
   },
   "10.1007/s10551-026-06393-7": {
-    "title_hash": "8c8346484e5b533448fee35731f4f0c5d44564e9ac3422bf6b7d6b15b85ffbe6",
-    "title_zh": "社交媒体伦理的两难困境：在用户参与过程中平衡隐私、匿名与自我披露"
+    "title_zh": "社交媒体伦理的“第 22 条军规”：在用户参与过程中平衡隐私、匿名与自我披露",
+    "title_hash": "8c8346484e5b533448fee35731f4f0c5d44564e9ac3422bf6b7d6b15b85ffbe6"
   },
   "10.1016/j.jbusres.2026.116123": {
     "title_hash": "adde96aa55b68f0e1976a91f509920a2e66189478b264b878fdad9fe8a641c25",
@@ -762,5 +762,13 @@
   "10.1287/mnsc.2024.06510": {
     "title_hash": "373b160d7d45cd788f2191df024d07c16b503c0db471ce1fd70ff17a5bd9636c",
     "title_zh": "私募资本基金管理人的万亿美元奖金"
+  },
+  "10.1007/s10660-026-10216-2": {
+    "title_zh": "《Electronic Commerce Research》创刊 25 年：梳理知识结构与未来研究议程",
+    "title_hash": "72ce939484770fc12b151e54bb302258c91e34823d3f0d38be89fc028dd38f51"
+  },
+  "10.25300/misq/2026/502e1": {
+    "title_hash": "50de45afb43883959c06cf3c88ead80c08bfca2feb3f0d45ef04c220f4648cf8",
+    "title_zh": "《MIS Quarterly》五十年来的研究演变"
   }
 }
