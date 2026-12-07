@@ -255,6 +255,12 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
   .header-actions { flex-direction: column; align-items: flex-end; gap: 0; }
   .shelf-nav { min-height: 32px; font-size: .84rem; }
 }
+@media (max-width: 350px) {
+  .masthead-inner { column-gap: 6px; }
+  .brand { gap: 4px; font-size: .83rem; white-space: normal; }
+  .book-mark { flex: 0 0 24px; }
+  #query::placeholder { font-size: .83rem; }
+}
 @media print {
   .primary-nav, .header-actions, .search-band, .filter-panel, #pager, .sort-control, .paper-actions, .skip-link, .site-foot { display: none; }
   .shell { width: 100%; }
