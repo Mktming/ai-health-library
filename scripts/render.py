@@ -45,6 +45,19 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def reviewed_fulltexts(directory):
+    path = directory / 'reviewed-fulltext.json'
+    return read(path) if path.exists() else {}
+
+
+def with_reviewed_fulltext(record, reviewed):
+    version = reviewed.get(record['doi'].strip().casefold())
+    if not version or record.get('fulltext_url') or record.get('public_file'):
+        return record
+    return {**record, 'fulltext_url': version['url'], 'fulltext_source': version['source'],
+            'fulltext_version': version['version'], 'fulltext_kind': '公开全文'}
+
+
 def month_page(record):
     date = str(record['date'])
     month = date[5:7] if len(date) >= 7 else 'unknown'
@@ -119,6 +132,9 @@ def build(root):
         key = row['doi'].casefold()
         row = dict(row, date=row.get('published') or str(row['year']))
         catalog[key] = {**catalog.get(key, {}), **row}
+
+    reviewed = reviewed_fulltexts(src)
+    catalog = {key: with_reviewed_fulltext(record, reviewed) for key, record in catalog.items()}
 
     journals = read(root / 'config/journals.json')
     by_journal = defaultdict(list)

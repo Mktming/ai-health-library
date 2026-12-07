@@ -2,8 +2,8 @@
   "start": "2025-12-08",
   "end": "2026-12-07",
   "total": 8644,
-  "withFulltext": 3448,
-  "missing": 5196,
+  "withFulltext": 3527,
+  "missing": 5117,
   "journals": [
     {
       "name": "ACM Transactions on Computer–Human Interaction",
@@ -68,8 +68,8 @@
     {
       "name": "INFORMS Journal on Computing",
       "total": 303,
-      "withFulltext": 81,
-      "missing": 222
+      "withFulltext": 82,
+      "missing": 221
     },
     {
       "name": "Information & Management",
@@ -80,8 +80,8 @@
     {
       "name": "Information Processing & Management",
       "total": 613,
-      "withFulltext": 79,
-      "missing": 534
+      "withFulltext": 80,
+      "missing": 533
     },
     {
       "name": "Information Systems Frontiers",
@@ -98,14 +98,14 @@
     {
       "name": "Information Systems Research",
       "total": 225,
-      "withFulltext": 34,
-      "missing": 191
+      "withFulltext": 38,
+      "missing": 187
     },
     {
       "name": "Information Technology & People",
       "total": 88,
-      "withFulltext": 24,
-      "missing": 64
+      "withFulltext": 25,
+      "missing": 63
     },
     {
       "name": "Information and Organization",
@@ -116,14 +116,14 @@
     {
       "name": "International Journal of Electronic Commerce",
       "total": 25,
-      "withFulltext": 9,
-      "missing": 16
+      "withFulltext": 10,
+      "missing": 15
     },
     {
       "name": "International Journal of Human–Computer Interaction",
       "total": 1338,
-      "withFulltext": 337,
-      "missing": 1001
+      "withFulltext": 338,
+      "missing": 1000
     },
     {
       "name": "International Journal of Human–Computer Studies",
@@ -158,8 +158,8 @@
     {
       "name": "Journal of Business Research",
       "total": 575,
-      "withFulltext": 246,
-      "missing": 329
+      "withFulltext": 247,
+      "missing": 328
     },
     {
       "name": "Journal of Consumer Psychology",
@@ -182,8 +182,8 @@
     {
       "name": "Journal of Information Technology",
       "total": 24,
-      "withFulltext": 18,
-      "missing": 6
+      "withFulltext": 19,
+      "missing": 5
     },
     {
       "name": "Journal of Management Information Systems",
@@ -194,8 +194,8 @@
     {
       "name": "Journal of Marketing",
       "total": 100,
-      "withFulltext": 49,
-      "missing": 51
+      "withFulltext": 50,
+      "missing": 50
     },
     {
       "name": "Journal of Marketing Research",
@@ -242,38 +242,38 @@
     {
       "name": "MIS Quarterly",
       "total": 92,
-      "withFulltext": 14,
-      "missing": 78
+      "withFulltext": 15,
+      "missing": 77
     },
     {
       "name": "Management Science",
       "total": 812,
-      "withFulltext": 247,
-      "missing": 565
+      "withFulltext": 297,
+      "missing": 515
     },
     {
       "name": "Manufacturing & Service Operations Management",
       "total": 208,
-      "withFulltext": 46,
-      "missing": 162
+      "withFulltext": 51,
+      "missing": 157
     },
     {
       "name": "Marketing Science",
       "total": 94,
-      "withFulltext": 18,
-      "missing": 76
+      "withFulltext": 24,
+      "missing": 70
     },
     {
       "name": "Production and Operations Management",
       "total": 256,
-      "withFulltext": 84,
-      "missing": 172
+      "withFulltext": 85,
+      "missing": 171
     },
     {
       "name": "Research Policy",
       "total": 225,
-      "withFulltext": 163,
-      "missing": 62
+      "withFulltext": 166,
+      "missing": 59
     },
     {
       "name": "Technological Forecasting and Social Change",
@@ -284,8 +284,8 @@
     {
       "name": "Telematics and Informatics",
       "total": 95,
-      "withFulltext": 32,
-      "missing": 63
+      "withFulltext": 33,
+      "missing": 62
     }
   ]
 }

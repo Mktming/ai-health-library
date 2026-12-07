@@ -92,6 +92,10 @@ class PublicSiteTest(unittest.TestCase):
                            papers=[same, other], backfill=[backfill])
             put('config/advisor-journals.json', [])
             put('data/reading.json', [selected])
+            put('data/reviewed-fulltext.json', {
+                older['doi']: {'url':'https://example.org/open/article','source':'Author archive','version':'Accepted manuscript'},
+                same['doi'].lower(): {'url':'https://example.org/alternative','source':'Author archive','version':'Preprint'},
+            })
             put('data/weeks/2026-11-30.json', {'papers': [older]})
             put('data/archive/2026-12.json', [{**other, 'title': 'Old title'}])
             put('data/current.json', current)
@@ -113,6 +117,8 @@ class PublicSiteTest(unittest.TestCase):
             self.assertTrue(existing['pdf'].endswith('/papers/paper.pdf'))
             self.assertTrue(existing['note'].endswith('/docs/notes/paper.md'))
             self.assertEqual(records[other['doi']]['title'], other['title'])
+            self.assertEqual(records[older['doi']]['fulltext'], 'https://example.org/open/article')
+            self.assertEqual(records[older['doi']]['fulltextVersion'], 'Accepted manuscript')
             self.assertEqual(result['weeklyIds'], ['existing-bookmark', hashlib.sha256(other['doi'].encode()).hexdigest()[:20]])
             self.assertTrue((output / 'demo/index.html').is_file())
             self.assertFalse((output / 'unlisted.txt').exists())

@@ -8,7 +8,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
-from render import DEFAULT_ROOT, read
+from render import DEFAULT_ROOT, read, reviewed_fulltexts, with_reviewed_fulltext
 
 
 REPO = 'Mktming/aihealth'
@@ -67,8 +67,11 @@ def tracked_records(data, current):
     return records
 
 
-def article(root, tracked, selected=None):
+def article(root, tracked, selected=None, *, reviewed=None):
     row = {**tracked, **(selected or {})}
+    if not row.get('fulltext_url'):
+        row['fulltext_url'] = tracked.get('fulltext_url', '')
+    row = with_reviewed_fulltext(row, reviewed or {})
     doi = doi_key(row)
     return {
         'id': row['id'] if selected else hashlib.sha256(doi.encode()).hexdigest()[:20],
@@ -81,7 +84,9 @@ def article(root, tracked, selected=None):
         'label': row.get('label') or '',
         'doi': doi,
         'url': public_url(row.get('doi_url') or row.get('url') or 'https://doi.org/' + quote(doi, safe='/')),
-        'fulltext': public_url(row.get('fulltext_url') or tracked.get('fulltext_url')),
+        'fulltext': public_url(row['fulltext_url']),
+        **({'fulltextSource': row['fulltext_source'], 'fulltextVersion': row['fulltext_version']}
+           if row.get('fulltext_source') and row.get('fulltext_version') else {}),
         'pdf': attachment_url(root, row.get('public_file'), 'papers', '.pdf',
                               f'https://raw.githubusercontent.com/{REPO}/main/'),
         'note': attachment_url(root, row.get('note'), 'docs/notes', '.md',
@@ -160,15 +165,16 @@ def add_annual_catalog(root, papers):
 def catalog(root):
     data = root / 'data'
     current = read(data / 'current.json')
+    reviewed = reviewed_fulltexts(data)
     tracked = tracked_records(data, current)
     papers = {}
     for selected in read(data / 'reading.json'):
         key = doi_key(selected)
         if key in papers:
             raise ValueError(f'Duplicate selected DOI: {key}')
-        papers[key] = article(root, tracked.pop(key, {}), selected)
+        papers[key] = article(root, tracked.pop(key, {}), selected, reviewed=reviewed)
     for key, row in sorted(tracked.items(), key=lambda item: item[1]['date'], reverse=True):
-        papers[key] = article(root, row)
+        papers[key] = article(root, row, reviewed=reviewed)
     annual = add_annual_catalog(root, papers)
     if len({paper['id'] for paper in papers.values()}) != len(papers):
         raise ValueError('Paper IDs must be unique across the library')
