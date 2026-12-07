@@ -1,0 +1,76 @@
+[
+  {
+    "id": "utd24",
+    "label": "UTD24",
+    "journals": [
+      "MIS Quarterly",
+      "Information Systems Research",
+      "INFORMS Journal on Computing",
+      "Journal of Consumer Research",
+      "Journal of Marketing",
+      "Journal of Marketing Research",
+      "Journal of Operations Management",
+      "Manufacturing & Service Operations Management",
+      "Management Science",
+      "Production and Operations Management",
+      "Marketing Science"
+    ]
+  },
+  {
+    "id": "ft50",
+    "label": "FT50",
+    "journals": [
+      "Journal of Management Information Systems",
+      "Journal of the Academy of Marketing Science",
+      "Research Policy",
+      "Journal of Consumer Psychology"
+    ]
+  },
+  {
+    "id": "basket11",
+    "label": "IS Basket of 11",
+    "journals": [
+      "Decision Support Systems",
+      "European Journal of Information Systems",
+      "Information & Management",
+      "Information and Organization",
+      "Information Systems Journal",
+      "Information Systems Research",
+      "Journal of the Association for Information Systems",
+      "Journal of Information Technology",
+      "Journal of Management Information Systems",
+      "Journal of Strategic Information Systems",
+      "MIS Quarterly"
+    ]
+  },
+  {
+    "id": "other",
+    "label": "其他相关期刊",
+    "journals": [
+      "Journal of Business Research",
+      "International Journal of Information Management",
+      "Internet Research",
+      "Electronic Commerce Research and Applications",
+      "Electronic Commerce Research",
+      "Information Systems Frontiers",
+      "Information Technology & People",
+      "Technological Forecasting and Social Change",
+      "Journal of Product Innovation Management",
+      "Decision Sciences",
+      "International Journal of Human–Computer Interaction",
+      "International Journal of Human–Computer Studies",
+      "ACM Transactions on Computer–Human Interaction",
+      "Computers in Human Behavior",
+      "Journal of Service Research",
+      "Journal of Business Ethics",
+      "Telematics and Informatics",
+      "Information Processing & Management",
+      "International Journal of Research in Marketing",
+      "Journal of Information Science",
+      "ACM Transactions on Information Systems",
+      "Communications of the ACM",
+      "Data Base for Advances in Information Systems",
+      "International Journal of Electronic Commerce"
+    ]
+  }
+]

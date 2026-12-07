@@ -217,7 +217,9 @@ def build(root):
     core_count = sum(j['mode']=='core_full' for j in journals)
     note_rows = [r for r in curated if r.get('note')]
     notes = '\n'.join('- '+local_link(r['label'],home,r['note']) for r in note_rows[:5])
-    write(home,['# AI 与智慧医疗文献库',weekly_feature,
+    write(home,['# AI 与智慧医疗文献库',
+               '**[打开文献库网站](https://mktming.github.io/ai-health-library/)**　·　[本周新文](https://mktming.github.io/ai-health-library/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/ai-health-library/#view=journals)',
+               weekly_feature,
                f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',
                local_link('按期刊与发表年份浏览',home,journal_directory)+'　·　'+local_link(f'按研究专题阅读 {len(curated)} 篇精选',home,topic_directory)+'　·　'+local_link('库内原版 PDF 与授权',home,'papers/README.md'),
                '## 组会精读',notes,
