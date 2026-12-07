@@ -10,6 +10,7 @@ on:
       - 'papers/**'
       - 'docs/notes/**'
       - 'scripts/build_site.py'
+      - 'scripts/weekly_observations.py'
       - 'scripts/render.py'
       - '.github/workflows/pages.yml'
   workflow_call:

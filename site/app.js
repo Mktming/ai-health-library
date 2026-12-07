@@ -77,7 +77,7 @@
   }
   function stateFromURL() {
     const p = new URLSearchParams(location.hash.slice(1));
-    state = {...blank, view:["search","weekly","journals","saved","annual","missing"].includes(p.get("view")) ? p.get("view") : "search"};
+    state = {...blank, view:["search","weekly","observations","journals","saved","annual","missing"].includes(p.get("view")) ? p.get("view") : "search"};
     for (const key of ["q","period","month","journal","topic","access","sort","group"]) {
       if (p.has(key)) state[key] = p.get(key);
     }
@@ -215,6 +215,12 @@
   }
   const paperTitle = p => language === "zh" && p.titleZh ? p.titleZh : p.title;
   const paperAbstract = p => language === "zh" ? p.abstractZh : p.abstractEn;
+  function paperButton(p) {
+    const title = button(paperTitle(p),"paper-title",()=>showDetail(p));
+    title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
+    title.dataset.paper = p.id;
+    return title;
+  }
   function abstractSnippet(value) {
     const text = value.replace(/\s+/g," ");
     const width = language === "zh" ? 118 : 260;
@@ -230,10 +236,7 @@
     const article = node("article","paper");
     const main = node("div","paper-main");
     const head = node("h3","paper-heading");
-    const title = button(paperTitle(p),"paper-title",()=>showDetail(p));
-    title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
-    title.dataset.paper = p.id;
-    head.append(title);
+    head.append(paperButton(p));
     main.append(head);
     main.append(node("p","paper-meta",authorsLine(p)));
     if (/\p{Script=Han}/u.test(state.q)) {
@@ -376,7 +379,8 @@
     language = value;
     try { localStorage.setItem(languageKey,value); } catch {}
     syncLanguageButtons();
-    if (state.view !== "journals") renderSearch();
+    if (state.view === "observations") renderObservations();
+    else if (state.view !== "journals") renderSearch();
     if ($("paper-dialog").open && openPaper) renderDetail(openPaper);
   }
   function empty(container, title, desc, action, cb) {
@@ -405,12 +409,12 @@
     const pages = Math.max(1,Math.ceil(rows.length/perPage));
     state.page=Math.min(pages,state.page);
     const filtered = state.q || state.journal || state.period || state.topic || state.access;
-    const titles = {annual:"导师期刊年度文献", missing:"待查公开全文", weekly:"本周新文", saved:"我的阅读清单", search:filtered ? "检索结果" : "全部文献"};
+    const titles = {annual:"期刊年度目录", missing:"待查公开全文", weekly:"本周新文", saved:"我的清单", search:filtered ? "检索结果" : "全部文献"};
     const accessTitles = {pdf:"站内 PDF",szu:"深大订阅全文"};
     $("results-title").textContent = (state.view === "search" && accessTitles[state.access]) || titles[state.view];
     let count = rows.length+" 条";
+    if (state.view === "saved") count += " · 清单保存在当前浏览器，每个浏览器各自收藏。";
     if (state.access === "szu") count += " · 用深大账号认证后，在出版社页面选择 View PDF。";
-    else if (state.view === "saved") count += " · 保存在本浏览器";
     else if (state.view === "weekly") count += " · " + weekRange;
     else if (annualView() && annual) {
       count += " · "+annual.start+" 至 "+annual.end;
@@ -495,27 +499,70 @@
     }
     if (!rows.length) empty(list,"没有找到这本期刊","可以试试中英文刊名或缩写，或查看导师提供的全部分组。","显示全部期刊",()=>go({view:"journals"},true));
   }
+  function renderObservations() {
+    const issue = db.weeklyObservation;
+    const items = issue?.weekStart === db.weekStart && issue?.weekEnd === db.weekEnd ? issue.items || [] : [];
+    $("observations-period").textContent = weekRange + (items.length && issue.mode === "automatic" ? " · 按本周题名和可用摘要自动整理" : "");
+    const list = $("observations-list");
+    list.replaceChildren();
+    for (const item of items) {
+      const papers = [...new Set(item.papers || [])].map(id=>byID.get(id)).filter(Boolean);
+      if (!papers.length || !item.title || !item.finding) continue;
+      const article = node("article","observation");
+      article.append(node("h3","",item.title),node("p","observation-finding",item.finding));
+      if (item.limitation) {
+        const limit = node("p","observation-limitation");
+        limit.append(node("strong","","研究局限　"),item.limitation);
+        article.append(limit);
+      }
+      if (item.question) {
+        const question = node("div","observation-question");
+        question.append(node("h4","","可讨论的问题"),node("p","",item.question));
+        article.append(question);
+      }
+      const sources = node("ul","observation-papers");
+      for (const p of papers) {
+        const li = node("li","");
+        li.append(paperButton(p),node("div","paper-meta",[p.journal,p.date].filter(Boolean).join(" · ")));
+        sources.append(li);
+      }
+      const sourcesHeading = node("div","observation-sources-heading");
+      sourcesHeading.append(node("h4","","相关论文"));
+      if (/^https:\/\//i.test(item.sourceUrl || "")) sourcesHeading.append(link("查看研究原文",item.sourceUrl));
+      article.append(sourcesHeading,sources);
+      list.append(article);
+    }
+    if (!list.children.length) {
+      empty(list,"本周暂无观察","可先浏览本周新收录的论文。","查看本周新文",()=>go({view:"weekly"},true));
+    }
+  }
   function render() {
     const journals = state.view==="journals";
+    const observations = state.view==="observations";
     $("journals-pane").hidden=!journals;
-    $("search-pane").hidden=journals;
+    $("observations-pane").hidden=!observations;
+    $("search-pane").hidden=journals || observations;
     $("saved-count").textContent=String(saved.size);
     $("query").value=state.q;
     $("query").placeholder=journals?"中英文刊名或缩写":"中英文题名、中文摘要、作者、期刊或 DOI";
     document.querySelectorAll("[data-view]").forEach(el=>{
-      if (el.dataset.view===state.view || state.view==="missing" && el.dataset.view==="annual") el.setAttribute("aria-current","page");
+      if (el.dataset.view===state.view || annualView() && el.dataset.view==="journals") el.setAttribute("aria-current","page");
       else el.removeAttribute("aria-current");
     });
-    if (journals) renderJournals(); else renderSearch();
+    if (journals) renderJournals(); else if (observations) renderObservations(); else renderSearch();
   }
   document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{
     e.preventDefault(); go({view:el.dataset.view},true);
   }));
-  $("search-form").addEventListener("submit",e=>{e.preventDefault();go({q:$("query").value.trim()});});
+  $("search-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const q = $("query").value.trim();
+    if (state.view === "observations") go({view:"search",q},true); else go({q});
+  });
   $("sort").addEventListener("change",e=>go({sort:e.target.value}));
   $("close-detail").addEventListener("click",()=>$("paper-dialog").close());
   $("paper-dialog").addEventListener("close",()=>{
-    const opener = [...document.querySelectorAll(".paper-title")].find(el => el.dataset.paper === openPaper?.id);
+    const opener = [...document.querySelectorAll(".paper-title")].find(el => el.dataset.paper === openPaper?.id && !el.closest("[hidden]"));
     if (opener) opener.focus({preventScroll:true});
     openPaper = null;
   });
@@ -541,9 +588,6 @@
   if (annual) {
     $("annual-methods").href += "/" + encodeURIComponent(annual.end);
     $("annual-coverage").textContent = "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。期刊沿用导师分组，同一本期刊可属于多个分组。";
-    const annualEntry = node("a","","年度目录 "+annual.total+" 条");
-    annualEntry.href = "#view=annual";
-    $("collection-scope").append("　",annualEntry);
   }
   for (const [key,label,count] of [
     ["pdf","站内 PDF",db.papers.filter(p=>p.pdf).length],

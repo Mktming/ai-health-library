@@ -7,11 +7,11 @@
   <meta name="description" content="检索 AI 与智慧医疗研究论文，跟踪重点期刊新文，查看课题组精读笔记。">
   <link rel="canonical" href="https://mktming.github.io/aihealth/">
   <title>AI 与智慧医疗文献库</title>
-  <link rel="stylesheet" href="style.css?v=translations">
-  <script src="data.js?v=translations" defer></script>
+  <link rel="stylesheet" href="style.css?v=observations">
+  <script src="data.js?v=observations" defer></script>
   <script src="search.js?v=translations" defer></script>
   <script src="abstract-reader.js" defer></script>
-  <script src="app.js?v=translations" defer></script>
+  <script src="app.js?v=observations" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至文献内容</a>
@@ -24,11 +24,10 @@
       <nav class="primary-nav" aria-label="文献库导航">
         <button type="button" data-view="search" aria-current="page">文献检索</button>
         <button type="button" data-view="weekly">本周新文</button>
-        <button type="button" data-view="annual">年度文献</button>
-        <button type="button" data-view="journals">导师期刊</button>
-        <button type="button" data-view="saved">阅读清单 <span id="saved-count">0</span></button>
+        <button type="button" data-view="observations">本周观察</button>
+        <button type="button" data-view="journals">期刊目录</button>
       </nav>
-      <a class="group-guide" href="https://github.com/Mktming/aihealth/blob/main/docs/reading-guide.md">组会精读</a>
+      <button class="shelf-nav" type="button" data-view="saved">我的清单 <span id="saved-count">0</span></button>
     </div>
     <div class="search-band">
       <div class="shell search-band-inner">
@@ -67,7 +66,7 @@
           <div id="active-filters" aria-label="已选条件"></div>
           <div id="annual-tools" class="annual-tools" hidden>
             <a href="#view=missing" id="missing-link">待查全文</a>
-            <a href="#view=annual" id="annual-link">返回年度文献</a>
+            <a href="#view=annual" id="annual-link">返回年度目录</a>
             <a id="annual-methods" href="https://github.com/Mktming/aihealth/tree/main/data/advisor-year">收录说明</a>
             <a href="advisor-missing-fulltext.csv" download>下载完整待查清单（CSV）</a>
             <a id="szu-link" href="https://www.lib.szu.edu.cn/er/ssci" target="_blank" rel="noopener noreferrer">深大 Web of Science 入口（登录后按 DOI 或题名检索）</a>
@@ -81,13 +80,20 @@
     <section id="journals-pane" aria-labelledby="journals-title" hidden>
       <div class="journals-heading">
         <div>
-          <h2 id="journals-title">导师期刊</h2>
+          <h2 id="journals-title">期刊目录</h2>
           <p id="annual-coverage">按导师提供的分组列出期刊。同一本期刊可属于多个分组。</p>
         </div>
         <p id="journal-count" aria-live="polite"></p>
       </div>
       <div id="journal-groups" aria-label="按期刊分组筛选"></div>
       <div id="journal-list"></div>
+    </section>
+    <section id="observations-pane" aria-labelledby="observations-title" hidden>
+      <div class="results-heading">
+        <div><h2 id="observations-title">本周观察</h2><p id="observations-period"></p></div>
+        <a href="#view=weekly">本周全部新文</a>
+      </div>
+      <div id="observations-list"></div>
     </section>
   </main>
   <footer class="site-foot">
