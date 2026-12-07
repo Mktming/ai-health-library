@@ -2,15 +2,15 @@
 
 [查看其他年份](../README.md)
 
-- [12 月 · 6 篇](12.md)
+- [12 月 · 22 篇](12.md)
 - [11 月 · 59 篇](11.md)
 - [05 月 · 3 篇](05.md)
 - [01 月 · 1 篇](01.md)
 
 ## 本年最近发表
 
-- [Virtual reality extracorporeal membrane oxygenation simulator training versus conventional video training: a randomised controlled trial](12.md#p-045b4f46b19c2e09)
-- [Neuro-symbolic LLM integration in clinical medicine: a systematic review and taxonomy](12.md#p-991ef74dd8557893)
-- [Longitudinal smartphone-derived homestay as an early indicator of affective episode onset in bipolar disorder](12.md#p-de1afca3351e19e0)
+- [Artificial intelligence for cancer-related neurological complications from early warning to individualized decision support](12.md#p-506f0b2094e8a3e3)
+- [People, records, and pipelines: rethinking clinical AI monitoring](12.md#p-ce851ca8b55c788a)
+- [Investigating the dynamic relationship between anxiety and spatial memory using autonomous ecological momentary assessment](12.md#p-d37a297d7de022b7)
 
 <!-- Generated from repository data by scripts/render.py. -->

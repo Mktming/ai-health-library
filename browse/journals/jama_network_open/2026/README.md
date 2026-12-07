@@ -2,12 +2,13 @@
 
 [查看其他年份](../README.md)
 
+- [12 月 · 5 篇](12.md)
 - [11 月 · 23 篇](11.md)
 
 ## 本年最近发表
 
-- [Health Action Process Approach–Based Physical Activity for Gestational Diabetes](11.md#p-cb62f600239501a1)
-- [Generative AI Chatbot Use for Mental Health Support, Symptoms, and Help-Seeking in Young Adults](11.md#p-e0a72cef82a9a250)
-- [Simplified Regimen for Hypertension Management With Telemedicine and Blood Pressure Self-Monitoring](11.md#p-ce53b311e75056ca)
+- [Prescription Opioid Continuation, Tapering, or Buprenorphine Switching and Pain Intensity Among US Veterans](12.md#p-25c3a8daa31d08fe)
+- [Health Care Costs and Use Among Adults With Prior Long COVID](12.md#p-fbdc2632ba13b1b4)
+- [Home-Based Transcranial Direct Current Stimulation in Children and Adolescents With ADHD](12.md#p-4d555dc5ff008ea7)
 
 <!-- Generated from repository data by scripts/render.py. -->

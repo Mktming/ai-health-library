@@ -2,11 +2,13 @@
 
 [查看其他年份](../README.md)
 
+- [12 月 · 3 篇](12.md)
 - [11 月 · 2 篇](11.md)
 
 ## 本年最近发表
 
-- [World’s largest AI assisted breast screening trial begins in England](11.md#p-3721e8aa9a1a1e73)
-- [AI prescribing: clinical oversight must not be removed without robust evidence](11.md#p-48bd5d9f8d792983)
+- [Realising the potential of electronic health records to improve care of patients with multimorbidity in hospital](12.md#p-dedbdb529fc1a541)
+- [Prioritise evidence, equity, and burden in digital health for multimorbidity](12.md#p-27ca3bef927fbbf4)
+- [Digital interventions for multimorbidity need more evidence, and some patients will still need human support](12.md#p-863dca6747417622)
 
 <!-- Generated from repository data by scripts/render.py. -->

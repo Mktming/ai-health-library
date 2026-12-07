@@ -1,43 +1,45 @@
 {
-  "as_of": "2026-12-02",
-  "window_start": "2026-11-26",
-  "window_end": "2026-12-02",
+  "as_of": "2026-12-07",
+  "window_start": "2026-12-01",
+  "window_end": "2026-12-07",
   "lookback_days": 28,
   "source": "Crossref (21 journals) + Europe PMC (15 medical/science/technical journals)",
   "coverage": [
     {
       "journal_slug": "jmir",
       "journal": "Journal of Medical Internet Research",
-      "source_records": 132,
-      "crossref_records": 129,
-      "retained": 132,
+      "source_records": 137,
+      "crossref_records": 134,
+      "retained": 137,
       "screening": {
-        "retained": 129
+        "retained": 134
       },
-      "europe_pmc_records": 121,
+      "europe_pmc_records": 136,
       "europe_pmc_additions": 3,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "npj_digital_medicine",
       "journal": "npj Digital Medicine",
-      "source_records": 65,
-      "crossref_records": 65,
-      "retained": 65,
+      "source_records": 73,
+      "crossref_records": 73,
+      "retained": 73,
       "screening": {
-        "retained": 65
+        "retained": 73
       },
-      "europe_pmc_records": 9,
+      "europe_pmc_records": 10,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "lancet_digital_health",
       "journal": "The Lancet Digital Health",
-      "source_records": 8,
-      "crossref_records": 0,
+      "source_records": 9,
+      "crossref_records": 1,
       "retained": 8,
-      "screening": {},
+      "screening": {
+        "imprecise_date": 1
+      },
       "europe_pmc_records": 8,
       "europe_pmc_additions": 8,
       "europe_pmc_no_doi": 0
@@ -45,13 +47,13 @@
     {
       "journal_slug": "jamia",
       "journal": "Journal of the American Medical Informatics Association",
-      "source_records": 30,
-      "crossref_records": 15,
-      "retained": 30,
+      "source_records": 32,
+      "crossref_records": 17,
+      "retained": 32,
       "screening": {
-        "retained": 15
+        "retained": 17
       },
-      "europe_pmc_records": 28,
+      "europe_pmc_records": 32,
       "europe_pmc_additions": 15,
       "europe_pmc_no_doi": 0
     },
@@ -64,61 +66,61 @@
       "screening": {
         "retained": 8
       },
-      "europe_pmc_records": 5,
+      "europe_pmc_records": 3,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "nature_medicine",
       "journal": "Nature Medicine",
-      "source_records": 40,
-      "crossref_records": 38,
-      "retained": 6,
+      "source_records": 42,
+      "crossref_records": 41,
+      "retained": 4,
       "screening": {
-        "outside_topic": 34,
-        "retained": 4
+        "outside_topic": 38,
+        "retained": 3
       },
-      "europe_pmc_records": 5,
-      "europe_pmc_additions": 2,
+      "europe_pmc_records": 4,
+      "europe_pmc_additions": 1,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "nature",
       "journal": "Nature",
-      "source_records": 334,
-      "crossref_records": 331,
+      "source_records": 377,
+      "crossref_records": 374,
       "retained": 4,
       "screening": {
-        "outside_topic": 330,
+        "outside_topic": 373,
         "retained": 1
       },
-      "europe_pmc_records": 29,
+      "europe_pmc_records": 39,
       "europe_pmc_additions": 3,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "nature_biomedical_engineering",
       "journal": "Nature Biomedical Engineering",
-      "source_records": 10,
-      "crossref_records": 9,
-      "retained": 2,
+      "source_records": 18,
+      "crossref_records": 14,
+      "retained": 5,
       "screening": {
-        "outside_topic": 8,
+        "outside_topic": 13,
         "retained": 1
       },
-      "europe_pmc_records": 1,
-      "europe_pmc_additions": 1,
+      "europe_pmc_records": 5,
+      "europe_pmc_additions": 4,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "nature_machine_intelligence",
       "journal": "Nature Machine Intelligence",
-      "source_records": 14,
-      "crossref_records": 14,
+      "source_records": 15,
+      "crossref_records": 15,
       "retained": 1,
       "screening": {
-        "retained": 1,
-        "outside_topic": 13
+        "outside_topic": 14,
+        "retained": 1
       },
       "europe_pmc_records": 0,
       "europe_pmc_additions": 0,
@@ -127,28 +129,28 @@
     {
       "journal_slug": "jama",
       "journal": "JAMA",
-      "source_records": 305,
-      "crossref_records": 305,
-      "retained": 8,
+      "source_records": 314,
+      "crossref_records": 314,
+      "retained": 9,
       "screening": {
-        "outside_topic": 297,
-        "retained": 8
+        "outside_topic": 305,
+        "retained": 9
       },
-      "europe_pmc_records": 4,
+      "europe_pmc_records": 6,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "nejm",
       "journal": "The New England Journal of Medicine",
-      "source_records": 104,
-      "crossref_records": 104,
-      "retained": 2,
+      "source_records": 93,
+      "crossref_records": 93,
+      "retained": 1,
       "screening": {
-        "outside_topic": 102,
-        "retained": 2
+        "outside_topic": 92,
+        "retained": 1
       },
-      "europe_pmc_records": 1,
+      "europe_pmc_records": 0,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     },
@@ -166,23 +168,24 @@
     {
       "journal_slug": "isr",
       "journal": "Information Systems Research",
-      "source_records": 14,
-      "crossref_records": 14,
+      "source_records": 12,
+      "crossref_records": 12,
       "retained": 2,
       "screening": {
-        "outside_topic": 12,
+        "outside_topic": 10,
         "retained": 2
       }
     },
     {
       "journal_slug": "management_science",
       "journal": "Management Science",
-      "source_records": 53,
-      "crossref_records": 53,
-      "retained": 2,
+      "source_records": 101,
+      "crossref_records": 101,
+      "retained": 3,
       "screening": {
-        "outside_topic": 51,
-        "retained": 2
+        "outside_topic": 52,
+        "retained": 3,
+        "imprecise_date": 46
       }
     },
     {
@@ -198,6 +201,16 @@
     {
       "journal_slug": "jmr",
       "journal": "Journal of Marketing Research",
+      "source_records": 5,
+      "crossref_records": 5,
+      "retained": 0,
+      "screening": {
+        "outside_topic": 5
+      }
+    },
+    {
+      "journal_slug": "jm",
+      "journal": "Journal of Marketing",
       "source_records": 7,
       "crossref_records": 7,
       "retained": 0,
@@ -206,72 +219,1590 @@
       }
     },
     {
-      "journal_slug": "jm",
-      "journal": "Journal of Marketing",
-      "source_records": 3,
-      "crossref_records": 3,
-      "retained": 0,
-      "screening": {
-        "outside_topic": 3
-      }
-    },
-    {
       "journal_slug": "lancet",
       "journal": "The Lancet",
-      "source_records": 4,
-      "crossref_records": 1,
-      "retained": 3,
+      "source_records": 41,
+      "crossref_records": 37,
+      "retained": 4,
       "screening": {
-        "imprecise_date": 1
+        "imprecise_date": 37
       },
-      "europe_pmc_records": 5,
-      "europe_pmc_additions": 3,
+      "europe_pmc_records": 7,
+      "europe_pmc_additions": 4,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "bmj",
       "journal": "The BMJ",
-      "source_records": 205,
-      "crossref_records": 205,
-      "retained": 2,
+      "source_records": 219,
+      "crossref_records": 219,
+      "retained": 5,
       "screening": {
-        "outside_topic": 203,
-        "retained": 2
+        "outside_topic": 214,
+        "retained": 5
       },
-      "europe_pmc_records": 4,
+      "europe_pmc_records": 13,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "science",
       "journal": "Science",
-      "source_records": 172,
-      "crossref_records": 171,
-      "retained": 3,
+      "source_records": 167,
+      "crossref_records": 166,
+      "retained": 4,
       "screening": {
-        "outside_topic": 169,
-        "retained": 2
+        "outside_topic": 163,
+        "retained": 3
       },
-      "europe_pmc_records": 16,
+      "europe_pmc_records": 17,
       "europe_pmc_additions": 1,
       "europe_pmc_no_doi": 0
     },
     {
       "journal_slug": "jama_network_open",
       "journal": "JAMA Network Open",
-      "source_records": 177,
-      "crossref_records": 177,
-      "retained": 23,
+      "source_records": 173,
+      "crossref_records": 173,
+      "retained": 24,
       "screening": {
-        "retained": 23,
-        "outside_topic": 154
+        "outside_topic": 149,
+        "retained": 24
       },
-      "europe_pmc_records": 0,
+      "europe_pmc_records": 7,
       "europe_pmc_additions": 0,
       "europe_pmc_no_doi": 0
     }
   ],
   "papers": [
+    {
+      "doi": "10.1038/s41746-026-03501-9",
+      "title": "Artificial intelligence for cancer-related neurological complications from early warning to individualized decision support",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-07",
+      "year": 2026,
+      "authors": [
+        "Hongwei Zhang",
+        "Huaiming Wang",
+        "Jiaxin Sun",
+        "Jianguo Feng",
+        "Yubo Xie",
+        "Xing Liu"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03501-9",
+      "scope": "core_full",
+      "matched_terms": [
+        "artificial intelligence"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03550-0",
+      "title": "People, records, and pipelines: rethinking clinical AI monitoring",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-06",
+      "year": 2026,
+      "authors": [
+        "Eptehal Nashnoush",
+        "Benjamin Fine",
+        "Mohamed Abdalla"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03550-0",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03504-6",
+      "title": "From Registry to Bedside: development, validation and digital workflow translation of the GARY Score II for mortality prediction after TAVI",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-06",
+      "year": 2026,
+      "authors": [
+        "Maria Zisiopoulou",
+        "Alexander Berkowitsch",
+        "Philipp Seppelt",
+        "Ralf Neuber",
+        "Bahman Darvishi",
+        "Lars Maier",
+        "Won-Keun Kim",
+        "Stephan Ensminger",
+        "Sabine Bleiziffer",
+        "Andreas Beckmann",
+        "Moritz Seiffert",
+        "Jan-Malte Sinning",
+        "Raffi Bekeredjian",
+        "Thomas Walther",
+        "David M. Leistner"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03504-6",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03493-6",
+      "title": "Investigating the dynamic relationship between anxiety and spatial memory using autonomous ecological momentary assessment",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-06",
+      "year": 2026,
+      "authors": [
+        "Claire Z. Han",
+        "Kun C. Zhao",
+        "Linda M. Wang",
+        "Hongkun Zhu",
+        "Yangjia Li",
+        "Luca D. Kolibius",
+        "Angela G. Velazquez",
+        "Sandy Song",
+        "Amy Cami",
+        "Jerina Carmona",
+        "Marla Hamberger",
+        "Randy P. Auerbach",
+        "Catherine A. Schevon",
+        "Joshua Jacobs",
+        "Brett E. Youngerman"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03493-6",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03489-2",
+      "title": "Enhancing academic peer review through AI-human hybrid workflows",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-06",
+      "year": 2026,
+      "authors": [
+        "Marfy Abousifein",
+        "Adam G. Dunn",
+        "Joseph Kvedar"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03489-2",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/98575",
+      "title": "Mobile and Wearable Sensor–Based Machine Learning for Autism Detection: Systematic Review and Three-Level Diagnostic Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Yufei Wang",
+        "Sarah Korsten",
+        "Jan-Patrick Schöller",
+        "Tabea Frieg",
+        "Markus Bühner",
+        "Yannik Terhorst"
+      ],
+      "url": "https://doi.org/10.2196/98575",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital health",
+        "machine learning",
+        "wearable"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/97794",
+      "title": "Telemedicine Implementation, Adoption, and Outcomes in Southeast Asia Before and Beyond COVID-19: Scoping Review.",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Ngoc Luong Khanh Nguyen",
+        "Dung Boi Ly",
+        "Khoi Ngoc Dang",
+        "Jeffrey Mayne",
+        "Pranee Liamputtong",
+        "Siaw Cheok Liew",
+        "Quang Thanh Nguyen"
+      ],
+      "url": "https://doi.org/10.2196/97794",
+      "scope": "core_full",
+      "matched_terms": [
+        "remote monitoring",
+        "teleconsultation",
+        "telemedicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/94993",
+      "title": "Health Information Seeking Among Romanian Adults Aged 20 to 65 Years: Dual-Mode, Quota-Based Cross-Sectional Survey Study",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Valentin Nădășan",
+        "Teodor Cristian Blidaru",
+        "Mădălina Adina Coman",
+        "Iulia Arif-Perca",
+        "Sorana Daniela Bolboacă",
+        "Marius Călin Cherecheș"
+      ],
+      "url": "https://doi.org/10.2196/94993",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/94281",
+      "title": "Performance of Prediction Models for Intraoperative Hypothermia: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Xiang Ji",
+        "Yidan Liu",
+        "Hui Niu",
+        "Jingjing Zhang",
+        "Bing Zhang"
+      ],
+      "url": "https://doi.org/10.2196/94281",
+      "scope": "core_full",
+      "matched_terms": [
+        "machine learning"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/81034",
+      "title": "The Rise of Virtual Wards and Hospital at Home: Global Challenges and Shared Opportunities",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Ian Litchfield"
+      ],
+      "url": "https://doi.org/10.2196/81034",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital health"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/117729",
+      "title": "Trust in Digital Behavioral Health...Compared to What?",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Trevor van Mierlo"
+      ],
+      "url": "https://doi.org/10.2196/117729",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/107244",
+      "title": "Accuracy and Safety of Therapeutic Exercise Recommendations and Programs Provided by Large Language Models: Systematic Review",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Israel Macías-Toronjo",
+        "Javier Fagundo-Rivera",
+        "Regina Allande-Cussó",
+        "Luis El-Khoury-Moreno",
+        "Julio Torrejón-Martínez",
+        "Miguel Garrido-Bueno",
+        "Krzysztof Goniewicz",
+        "Juan Gomez-Salgado"
+      ],
+      "url": "https://doi.org/10.2196/107244",
+      "scope": "core_full",
+      "matched_terms": [
+        "generative ai",
+        "large language models",
+        "llm",
+        "llms",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/102551",
+      "title": "Preoperative Prediction of Pelvic Lymph Node Metastasis in Prostate Cancer Using Imaging-Based AI: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Ming Zhang",
+        "Kang He",
+        "Qian Wang",
+        "Jiaxue Han",
+        "Jiehao Wu",
+        "Hao Zeng",
+        "Zhenhua Liu",
+        "Pengfei Shen"
+      ],
+      "url": "https://doi.org/10.2196/102551",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/100932",
+      "title": "Using Technological Frames to Understand Social Workers’ Attitudes Toward Digital Interventions as Part of Social Services’ Addiction Care: Mixed Methods Study",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Greta Schettini",
+        "Philip Lindner",
+        "Veronica Ekström",
+        "Magnus Johansson",
+        "Nathan Lakew"
+      ],
+      "url": "https://doi.org/10.2196/100932",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital interventions",
+        "telemedicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1093/jamia/ocag211",
+      "title": "Knowledge infrastructure for the artificial intelligence-enabled learning health system",
+      "journal": "Journal of the American Medical Informatics Association",
+      "journal_slug": "jamia",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Dong-Gil Ko",
+        "Umberto Tachinardi",
+        "James J Cimino"
+      ],
+      "url": "https://doi.org/10.1093/jamia/ocag211",
+      "scope": "core_full",
+      "matched_terms": [
+        "artificial intelligence",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1093/jamia/ocag199",
+      "title": "Toward a national framework for AI literacy in healthcare: multi-stakeholder insights, maturity-model gaps, and a proposed readiness survey",
+      "journal": "Journal of the American Medical Informatics Association",
+      "journal_slug": "jamia",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Steven Labkoff",
+        "Chris Dymek",
+        "Danielle Hunt",
+        "Kayleigh-Ann Clegg",
+        "Osaretin Otagho",
+        "William B Lober",
+        "Ava Homiar",
+        "Yuri Quintana"
+      ],
+      "url": "https://doi.org/10.1093/jamia/ocag199",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03571-9",
+      "title": "Uncovering the hidden language of ECG and PPG for disease prediction",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Rory Lambe",
+        "Dylan Powell"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03571-9",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03560-y",
+      "title": "Rethinking clinical workflows before AI",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Yuhe Ke",
+        "Liyuan Jin",
+        "Jasmine Chiat Ling Ong",
+        "Peter Steel",
+        "Daniel Shu Wei Ting",
+        "Marcus Eng Hock Ong",
+        "Nigam H. Shah",
+        "Nan Liu"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03560-y",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03555-9",
+      "title": "The live chain and digital medicine: opportunities for future combat casualty care",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Roozbeh Jafari",
+        "Jeremy C. Pamplin",
+        "Adam Willis",
+        "Robert Saperstein",
+        "Michael Koeris"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03555-9",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital medicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03461-0",
+      "title": "Towards responsible AI for adolescent mental health and well-being. Recommendations for industry, policy, and research",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Caroline A. Figueroa",
+        "Lee M. Sanders",
+        "Kathleen W. Guan",
+        "Claudi L. H. Bockting",
+        "Carolyn I. Rodriguez",
+        "Aarav Minocha",
+        "Audrey Wang",
+        "Emma Bruehlman-Senecal",
+        "Claire D. Brindis",
+        "Vicki Harrison"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03461-0",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03419-2",
+      "title": "Personalizable models of cardiac elasticity with physics-informed symbolic regression",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Sophia Ohnemus",
+        "Kristin E. Fullerton",
+        "Leto L. Riebel",
+        "Mary M. Maleckar",
+        "Andrew D. McCulloch",
+        "Viviane Timmermann",
+        "Gabriel Balaban"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03419-2",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital twins",
+        "machine learning"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1016/j.landig.2026.101127",
+      "title": "The SMARTi reporting framework: call for collaboration.",
+      "journal": "The Lancet Digital Health",
+      "journal_slug": "lancet_digital_health",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Bright Huo",
+        "David Chartash",
+        "Gary S Collins",
+        "Giovanni E Cacciamani",
+        "Julio Mayol",
+        "Gordon Guyatt"
+      ],
+      "url": "https://doi.org/10.1016/j.landig.2026.101127",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2026.47442",
+      "title": "Health Care Costs and Use Among Adults With Prior Long COVID",
+      "journal": "JAMA Network Open",
+      "journal_slug": "jama_network_open",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Jingya Cheng",
+        "Alaleh Azhir",
+        "Jiazi Tian",
+        "Jeffrey G. Klann",
+        "Shawn N. Murphy",
+        "Hossein Estiri"
+      ],
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.47442",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "electronic health record"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2026.47291",
+      "title": "Prescription Opioid Continuation, Tapering, or Buprenorphine Switching and Pain Intensity Among US Veterans",
+      "journal": "JAMA Network Open",
+      "journal_slug": "jama_network_open",
+      "date": "2026-12-04",
+      "year": 2026,
+      "authors": [
+        "Pooja Lagisetty",
+        "Kyle Kumbier",
+        "Colin Macleod",
+        "Caroline Logue",
+        "William C. Becker",
+        "Sara Lodi",
+        "Jeremy B. Sussman",
+        "Amy S. B. Bohnert"
+      ],
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.47291",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "electronic health records"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/92934",
+      "title": "Exploring ChatGPT Responses to Panic Attack: Scenario-Based Experiment",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Shweta Premanandan",
+        "Jennifer Gross",
+        "Sofia Ouhbi",
+        "Sophie Steijer",
+        "Soufiane Carde",
+        "Sylvia Martin"
+      ],
+      "url": "https://doi.org/10.2196/92934",
+      "scope": "core_full",
+      "matched_terms": [
+        "generative ai",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13833036"
+    },
+    {
+      "doi": "10.2196/85823",
+      "title": "Leaderboards and Their Effects on Motivation Across Rankings: Cross-Sectional Experimental Questionnaire Study",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Raj Harsora",
+        "Giada Benasi",
+        "Gabrielle M Salvatore",
+        "Ninelle Edenne",
+        "Emmanuel Lapitan",
+        "Kyle R Haggerty",
+        "Laura M König",
+        "Danielle Arigo"
+      ],
+      "url": "https://doi.org/10.2196/85823",
+      "scope": "core_full",
+      "matched_terms": [
+        "digital interventions"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13833145"
+    },
+    {
+      "doi": "10.2196/117772",
+      "title": "Correction: Economic Evaluations of Algorithm-Enabled Remote Monitoring of Cardiac Implantable Electronic Devices: Systematic Review",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Hanan Daghash",
+        "Rohan Pandey",
+        "Ryan P W Kenny",
+        "Cristina Fernandez-Garcia",
+        "Edward Meinert",
+        "Gurdeep S Sagoo"
+      ],
+      "url": "https://doi.org/10.2196/117772",
+      "scope": "core_full",
+      "matched_terms": [
+        "remote monitoring"
+      ],
+      "kind": "更正或补充",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13833178"
+    },
+    {
+      "doi": "10.2196/109895",
+      "title": "Correction: Understanding Human Papillomavirus Vaccination Hesitancy in Japan Using Social Media: Content Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Junyu Liu",
+        "Qian Niu",
+        "Momoko Nagai-Tanima",
+        "Tomoki Aoyama"
+      ],
+      "url": "https://doi.org/10.2196/109895",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "更正或补充",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/105695",
+      "title": "Prognostic Value of AI-Enabled Electrocardiography for All-Cause Mortality and Major Adverse Cardiovascular Events: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Jeong Yoon Jang",
+        "Jae Seok Bae",
+        "Yun-Ho Cho",
+        "Min Gyu Kang",
+        "Yong-Lee Kim",
+        "Hyo Jin Lee",
+        "Kye-Hwan Kim",
+        "Jin-Yong Hwang",
+        "Jeong Rang Park",
+        "Jong-Hwa Ahn"
+      ],
+      "url": "https://doi.org/10.2196/105695",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/101962",
+      "title": "Clinical Outcomes and Associated Factors Among Help-Seeking Medical Students Attending a University Mental Health Clinic With Digital Access Options in Thailand: Retrospective Cohort Study",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Surapol Virasiri",
+        "Kamonwan Jenwitheesuk",
+        "Malisa Kanprakop",
+        "Sarita Panthongviriyakul",
+        "Isaraporn Thepwongsa",
+        "Puangpayom Kaewpila"
+      ],
+      "url": "https://doi.org/10.2196/101962",
+      "scope": "core_full",
+      "matched_terms": [
+        "telemedicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/101847",
+      "title": "Age-Related Differences in the Reasons for Reading Patient-Accessible Electronic Health Records: Cross-Sectional Analysis of a National Survey of Swedish Users",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Isto Huvila",
+        "Hanife Rexhepi",
+        "Jonas Moll",
+        "Åsa Cajander",
+        "Anna Kharko",
+        "Josefin Hagström",
+        "Bridget Kane",
+        "Maria Hägglund"
+      ],
+      "url": "https://doi.org/10.2196/101847",
+      "scope": "core_full",
+      "matched_terms": [
+        "electronic health records"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13832603"
+    },
+    {
+      "doi": "10.1136/bmj-2026-101461",
+      "title": "Prioritise evidence, equity, and burden in digital health for multimorbidity",
+      "journal": "The BMJ",
+      "journal_slug": "bmj",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Oluwabunmi Ogungbe",
+        "Jonathan Moore",
+        "Yvonne Commodore-Mensah",
+        "Lisa A Cooper"
+      ],
+      "url": "https://doi.org/10.1136/bmj-2026-101461",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "digital health"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1136/bmj-2026-101345",
+      "title": "Digital interventions for multimorbidity need more evidence, and some patients will still need human support",
+      "journal": "The BMJ",
+      "journal_slug": "bmj",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Jonathan Valabhji"
+      ],
+      "url": "https://doi.org/10.1136/bmj-2026-101345",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "digital interventions"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1136/bmj-2026-101344",
+      "title": "Realising the potential of electronic health records to improve care of patients with multimorbidity in hospital",
+      "journal": "The BMJ",
+      "journal_slug": "bmj",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Miles D Witham",
+        "Rachel Cooper",
+        "Ray Holding",
+        "Christopher Plummer",
+        "Elizabeth Sapey",
+        "Avan A Sayer"
+      ],
+      "url": "https://doi.org/10.1136/bmj-2026-101344",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "electronic health records"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1126/science.aeh7972",
+      "title": "The persistence of memory in health AI",
+      "journal": "Science",
+      "journal_slug": "science",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Kenneth D. Mandl"
+      ],
+      "url": "https://doi.org/10.1126/science.aeh7972",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-print",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1093/jamia/ocag193",
+      "title": "Engineering the missing middle: a case for standardized intermediate staging in multi-format Observational Medical Outcomes Partnership extract-transform-load pipeline",
+      "journal": "Journal of the American Medical Informatics Association",
+      "journal_slug": "jamia",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Xiaohan Tanner Zhang",
+        "Yi-Ju Chen",
+        "Lakshmi Priya Anandan",
+        "Dan Angelelli",
+        "Christopher G Chute",
+        "Sofia Z Dard",
+        "Shahim Essaid",
+        "Melissa A Haendel",
+        "Bryan Laraway",
+        "Emily R Pfaff"
+      ],
+      "url": "https://doi.org/10.1093/jamia/ocag193",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03548-8",
+      "title": "A GCIEM perspective on AI integration and competency development in medical education",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Deborah L. Virant-Young",
+        "Fares Alahdab",
+        "Hisanori Hasegawa",
+        "Kristine Carpenter",
+        "Giovanni Di Pino",
+        "Georgios Gkoutos",
+        "Albert Yang",
+        "Adil Haider",
+        "Charles B. Cairns",
+        "Mark S. Cohen",
+        "Rashid Bashir",
+        "Gregory M. Polites"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03548-8",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03503-7",
+      "title": "Open access Comorbidity Informed Synthetic Breast Cancer Cohort from South Korea Cancer Public Library Database",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Kwang Sun Ryu"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03503-7",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03499-0",
+      "title": "TRL without SRL is not enough: why societal readiness is the missing condition for clinical AI deployment",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Jorge M. Mendes"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03499-0",
+      "scope": "core_full",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41591-026-04795-8",
+      "title": "Is medicine ready for agentic AI?",
+      "journal": "Nature Medicine",
+      "journal_slug": "nature_medicine",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "David Adam"
+      ],
+      "url": "https://doi.org/10.1038/s41591-026-04795-8",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2026.46972",
+      "title": "Home-Based Transcranial Direct Current Stimulation in Children and Adolescents With ADHD",
+      "journal": "JAMA Network Open",
+      "journal_slug": "jama_network_open",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Fabienne Schlechter",
+        "Isabel Wrachtrup Calzado",
+        "Hannah Brauer",
+        "Alexander Prehn-Kristensen",
+        "Kerstin Krauel",
+        "Carolin Breitling-Ziegler",
+        "Christine M. Freitag",
+        "Sara Boxhoorn",
+        "Christine Ecker",
+        "Christina Luckhardt",
+        "Magdalena Schütz",
+        "Miguel Castelo-Branco",
+        "Joana Crisóstomo",
+        "Helena Catarina Pereira",
+        "Daniela Sousa",
+        "Giulio Ruffini",
+        "Rafal Nowak",
+        "Ricardo N. Salvador",
+        "Aureli Soria-Frisch",
+        "Claire Braboszcz",
+        "Axel Thielscher",
+        "Oula Puonti",
+        "Alena M. Buyx",
+        "Anna Sotnikova",
+        "Johanna Kissler",
+        "Astrid Dempfle",
+        "Julia Siemann",
+        "Michael Siniatchkin"
+      ],
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.46972",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "remote monitoring"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1001/jama.2026.15716",
+      "title": "What Happens When Medical AI Meets the Patient?",
+      "journal": "JAMA",
+      "journal_slug": "jama",
+      "date": "2026-12-03",
+      "year": 2026,
+      "authors": [
+        "Yulin Hswen"
+      ],
+      "url": "https://doi.org/10.1001/jama.2026.15716",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.2196/98450",
+      "title": "Effects of AI Conversational Agents on Emotion Regulation: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Tianqing Dai",
+        "Jiayi Ding",
+        "Bi Zhang",
+        "Xian Zhao",
+        "Yanyun Yuan",
+        "Ting Xiao",
+        "Aolei Yang",
+        "Xihua Liu",
+        "Xiaoming Li",
+        "Xiangyi Zhang",
+        "Zihao Zeng",
+        "Yiqiu Hu",
+        "Feng Du",
+        "Sander L Koole"
+      ],
+      "url": "https://doi.org/10.2196/98450",
+      "scope": "core_full",
+      "matched_terms": [
+        "conversational agents",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13826983"
+    },
+    {
+      "doi": "10.2196/73860",
+      "title": "Artificial Intelligence−Assisted Lung Tumor Detection: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Yongming Zheng",
+        "SuBo Zhang",
+        "Lei Geng",
+        "Jiajing Li",
+        "Kaimin Shi",
+        "Di Yao",
+        "Qiuzi Li",
+        "Tao Zhang",
+        "Yusheng Zhao",
+        "Lei Zhang",
+        "Yi Sun",
+        "Jinxin Wan"
+      ],
+      "url": "https://doi.org/10.2196/73860",
+      "scope": "core_full",
+      "matched_terms": [
+        "artificial intelligence",
+        "neural networks",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13827968"
+    },
+    {
+      "doi": "10.2196/115699",
+      "title": "Correction: Effects of Virtual Reality–Based Physical Exercise Interventions on Behavioral, Executive Function, and Motor Outcomes in Children and Adolescents With Autism Spectrum Disorder: Systematic Review and Meta-Analysis",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Yaxiang Jia",
+        "Kai Qi",
+        "Kelong Cai",
+        "Ye Mao",
+        "Hui Guo",
+        "Qiyi Wang",
+        "Aiguo Chen"
+      ],
+      "url": "https://doi.org/10.2196/115699",
+      "scope": "core_full",
+      "matched_terms": [
+        "virtual reality"
+      ],
+      "kind": "更正或补充",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13827966"
+    },
+    {
+      "doi": "10.2196/107121",
+      "title": "Machine Learning Models for Biological Age Estimation From Routine Blood Biomarkers: Systematic Review and Quality Assessment",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Siddarth Agrawal",
+        "Sebastian Makuch",
+        "Jakub Swadźba"
+      ],
+      "url": "https://doi.org/10.2196/107121",
+      "scope": "core_full",
+      "matched_terms": [
+        "deep learning",
+        "electronic health records",
+        "machine learning",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13826986"
+    },
+    {
+      "doi": "10.1287/mnsc.2023.04262",
+      "title": "Telemedicine for Inclusive Care: Remedy for Socioeconomic Health Disparities?",
+      "journal": "Management Science",
+      "journal_slug": "management_science",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Nur Sunar",
+        "Bradley R. Staats"
+      ],
+      "url": "https://doi.org/10.1287/mnsc.2023.04262",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "telemedicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1093/jamia/ocag205",
+      "title": "From capability to context: representational debt in autonomous biomedical AI agents",
+      "journal": "Journal of the American Medical Informatics Association",
+      "journal_slug": "jamia",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Effiong Ndarake Effiong",
+        "James Onyuro Oketch",
+        "Jonathan M Dangana"
+      ],
+      "url": "https://doi.org/10.1093/jamia/ocag205",
+      "scope": "core_full",
+      "matched_terms": [
+        "artificial intelligence",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s42256-026-01340-7",
+      "title": "Interpretable attribution of decision-relevant uncertainty in AI",
+      "journal": "Nature Machine Intelligence",
+      "journal_slug": "nature_machine_intelligence",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Ramón Nartallo-Kaluarachchi",
+        "Shashanka Ubaru",
+        "Małgorzata J. Zimon",
+        "Dongsung Huh",
+        "Robert Manson-Sawko",
+        "Lior Horesh",
+        "Yoshua Bengio"
+      ],
+      "url": "https://doi.org/10.1038/s42256-026-01340-7",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "generative models",
+        "language models",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03626-x",
+      "title": "Large language models for medical history-taking",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Erin Y. Yuan",
+        "Benjamin Lalani",
+        "Margaret Y. Sui",
+        "Kyra L. Rosen",
+        "Joseph C. Kvedar"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03626-x",
+      "scope": "core_full",
+      "matched_terms": [
+        "large language models"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13830771"
+    },
+    {
+      "doi": "10.1038/s41746-026-03487-4",
+      "title": "Machine learning-powered diagnostic model for hyperuricemia based on nail Raman spectra",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Chengyou Jia",
+        "Lin Sun",
+        "Rong’er Gu",
+        "Wanghua Wu",
+        "Zhengshi Wang",
+        "Xiaofei Yi",
+        "Qian Zhang",
+        "Wanwan Yi",
+        "Haidong Cai",
+        "Jianshe Yang",
+        "Aiguo Song",
+        "Nicola Dalbeth",
+        "Haibing Chen",
+        "Zhongwei Lv"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03487-4",
+      "scope": "core_full",
+      "matched_terms": [
+        "machine learning"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41746-026-03481-w",
+      "title": "Telemedicine for chronic obstructive pulmonary disease: umbrella review of effectiveness, safety, and certainty of evidence",
+      "journal": "npj Digital Medicine",
+      "journal_slug": "npj_digital_medicine",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Víctor Juan Vera-Ponce",
+        "Jhosmer Ballena-Caicedo",
+        "Fiorella E. Zuzunaga-Montoya",
+        "Felix Llanos Tejada",
+        "J. Pierre Zila-Velasque",
+        "Oriana Rivera-Lozada",
+        "Mario J. Valladares-Garrido"
+      ],
+      "url": "https://doi.org/10.1038/s41746-026-03481-w",
+      "scope": "core_full",
+      "matched_terms": [
+        "telemedicine"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41586-026-11356-z",
+      "title": "Expanding the lexicon of composite elements in the gene regulatory code.",
+      "journal": "Nature",
+      "journal_slug": "nature",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Jingyu Fan",
+        "Virendra K Chaudhri",
+        "Deepa Bisht",
+        "Nicholas A Pease",
+        "Swapnil Keshari",
+        "Peter Gerges",
+        "David Reed Hall",
+        "Vivian Fang Yi",
+        "Susan Kales",
+        "Ching-Huang Ho",
+        "Jishnu Das",
+        "John P Ray",
+        "Ryan Tewhey",
+        "Clifford A Meyer",
+        "Nidhi Sahni",
+        "Harinder Singh"
+      ],
+      "url": "https://doi.org/10.1038/s41586-026-11356-z",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "deep learning"
+      ],
+      "kind": "期刊条目",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41551-026-01847-9",
+      "title": "A foundation model for proactive, personalized and counterfactual-guided intraoperative care.",
+      "journal": "Nature Biomedical Engineering",
+      "journal_slug": "nature_biomedical_engineering",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Marc Ghanem",
+        "Ben Deverett",
+        "Philip Chung",
+        "Lichy Han",
+        "Alex J Goodell",
+        "Tomin James",
+        "Mohammad Amin Sadeghi",
+        "David Seong",
+        "Bernard Cobbinah",
+        "Yaxin Fang",
+        "Yi Yan",
+        "Ashi Chakresh Jain",
+        "Maya Drusinsky",
+        "Abdel Badih El Ariss",
+        "Raya Skaf",
+        "Kazuo Ando",
+        "Martin S Angst",
+        "Brian T Bateman",
+        "Mark Burbridge",
+        "Brendan Carvalho",
+        "Brice Gaudillière",
+        "Candida L Goodnough",
+        "Eric R Gross",
+        "Hyo Jung Hong",
+        "Praveen Kalra",
+        "Richard K Kim",
+        "Perin Kothari",
+        "James McAvoy",
+        "Mastoora Nasiri",
+        "Teresa Nguyen",
+        "Rupa Patel",
+        "Ronald Pearl",
+        "Mohammad R Rasouli",
+        "Todsaporn Rodbumrung",
+        "Roya Saffary",
+        "Emily Stockert",
+        "Pervez Sultan",
+        "Becky J Wong",
+        "James Xie",
+        "Yang Zhang",
+        "Nima Aghaeepour"
+      ],
+      "url": "https://doi.org/10.1038/s41551-026-01847-9",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "foundation model"
+      ],
+      "kind": "期刊条目",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1038/s41551-026-01799-0",
+      "title": "A versatile foundation model for AI-enabled mammogram interpretation.",
+      "journal": "Nature Biomedical Engineering",
+      "journal_slug": "nature_biomedical_engineering",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Fuxiang Huang",
+        "Jiayi Zhu",
+        "Yunfang Yu",
+        "Yu Xie",
+        "Yuan Guo",
+        "Qingcong Kong",
+        "Mingxiang Wu",
+        "Xinrui Jiang",
+        "Shu Yang",
+        "Jiabo Ma",
+        "Ziyi Liu",
+        "Zhe Xu",
+        "Zhixuan Chen",
+        "Yujie Tan",
+        "Zifan He",
+        "Luhui Mao",
+        "Yequan Bie",
+        "Junlin Hou",
+        "Lei Zhang",
+        "Xi Wang",
+        "Qiong Luo",
+        "Zhenhui Li",
+        "Herui Yao",
+        "Hao Chen"
+      ],
+      "url": "https://doi.org/10.1038/s41551-026-01799-0",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "foundation model",
+        "foundation models",
+        "AI"
+      ],
+      "kind": "期刊条目",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
+      "fulltext_url": ""
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2026.47646",
+      "title": "Caregiver Perspectives on Primary and Specialty Involvement in Pediatric Asthma Management",
+      "journal": "JAMA Network Open",
+      "journal_slug": "jama_network_open",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "James Bohnhoff",
+        "Mike Kohut",
+        "Dana Schwartz",
+        "Darby Glenn",
+        "Anya Cutler",
+        "Elizabeth A. Jacobs"
+      ],
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.47646",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "electronic health record"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13831314"
+    },
+    {
+      "doi": "10.1001/jamanetworkopen.2026.46912",
+      "title": "Social Determinants of Health Groupings and Health Outcomes Among Hispanic and Latino Adults in the All of Us Research Program",
+      "journal": "JAMA Network Open",
+      "journal_slug": "jama_network_open",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Barrett Wallace Montgomery",
+        "F. Hunter McGuire",
+        "Trey-Rashad Hawkins",
+        "Vincenzo F. Malo",
+        "Kyle Melin",
+        "Mariana Sanchez",
+        "Eric S. Cerino",
+        "Alyssa Lozano",
+        "Tara Bautista",
+        "Jason Williams",
+        "Antonio A. Morgan-López",
+        "Nicole Mullen",
+        "Lissette M. Saavedra"
+      ],
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.46912",
+      "scope": "related_filtered",
+      "matched_terms": [
+        "electronic health records"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref",
+      "date_source": "published-online",
+      "fulltext_url": ""
+    },
     {
       "doi": "10.25300/misq/2025/18897",
       "title": "Symptoms and Their Temporal Distribution: An Interpretable AI Approach for Depression Detection On Social Media",
@@ -325,7 +1856,7 @@
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -345,9 +1876,34 @@
       "scope": "core_full",
       "matched_terms": [],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13822862"
+    },
+    {
+      "doi": "10.2196/95567",
+      "title": "Trust, Privacy, and Data Governance in Public Health Surveillance: Mixed Methods Study in Two Hispanic Communities in Texas",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-12-01",
+      "year": 2026,
+      "authors": [
+        "Garett Sansom",
+        "Christine Blackburn",
+        "Jonathon Y Lowe",
+        "Hye-Chung Kum",
+        "Benika Dixon",
+        "Luis Gomez",
+        "Cason Schmit",
+        "William Sage"
+      ],
+      "url": "https://doi.org/10.2196/95567",
+      "scope": "core_full",
+      "matched_terms": [],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13823126"
     },
     {
       "doi": "10.2196/95477",
@@ -380,9 +1936,9 @@
         "telehealth"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13822860"
     },
     {
       "doi": "10.2196/93185",
@@ -402,7 +1958,7 @@
       "scope": "core_full",
       "matched_terms": [],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -426,9 +1982,9 @@
         "smartphone"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13823124"
     },
     {
       "doi": "10.2196/90334",
@@ -455,9 +2011,9 @@
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13823051"
     },
     {
       "doi": "10.2196/111318",
@@ -478,7 +2034,7 @@
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -510,9 +2066,9 @@
       "scope": "core_full",
       "matched_terms": [],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13823129"
     },
     {
       "doi": "10.2196/105752",
@@ -537,7 +2093,7 @@
         "llms"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -562,9 +2118,9 @@
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13823058"
     },
     {
       "doi": "10.1287/mnsc.2024.08402",
@@ -614,7 +2170,7 @@
         "llms"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -644,7 +2200,7 @@
         "llm"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
@@ -1127,9 +2683,9 @@
         "machine learning"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13824299"
     },
     {
       "doi": "10.1038/s41746-026-03483-8",
@@ -1263,9 +2819,9 @@
         "smartphone"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
+      "source": "Crossref + Europe PMC",
       "date_source": "published-online",
-      "fulltext_url": ""
+      "fulltext_url": "https://europepmc.org/articles/PMC13824273"
     },
     {
       "doi": "10.1038/s41551-026-01839-9",
@@ -1318,1254 +2874,92 @@
         "clinical decision support"
       ],
       "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/99764",
-      "title": "Diagnostic Performance of Deep Learning Algorithms for Gastric Cancer: Systematic Review and Meta-Analysis",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Sung Un Kim",
-        "Yul Hee Lee",
-        "Jun Won Chung",
-        "Seon Heui Lee"
-      ],
-      "url": "https://doi.org/10.2196/99764",
-      "scope": "core_full",
-      "matched_terms": [
-        "deep learning",
-        "AI"
-      ],
-      "kind": "期刊条目",
       "source": "Crossref + Europe PMC",
       "date_source": "published-online",
       "fulltext_url": ""
     },
     {
-      "doi": "10.2196/99389",
-      "title": "Effectiveness of Self-Guided Digital Interventions Targeting Youth Mental Health or Substance Use Disorders: Systematic Review",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
+      "doi": "10.1038/s41551-026-01830-4",
+      "title": "Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring.",
+      "journal": "Nature Biomedical Engineering",
+      "journal_slug": "nature_biomedical_engineering",
+      "date": "2026-12-01",
       "year": 2026,
       "authors": [
-        "Stephanie Coronado-Montoya",
-        "Amber-Lee Varadi",
-        "Danijela Dozet",
-        "Debbie Chiodo",
-        "Jo Henderson"
+        "Ali Mirzazadeh",
+        "Simon Cadavid",
+        "Kaiwen Zha",
+        "Chao Li",
+        "Sultan Alzahrani",
+        "Manar Alawajy",
+        "Joshua Korzenik",
+        "Kreshnik Hoti",
+        "Charles F Reynolds",
+        "David Mischoulon",
+        "John Winkelman",
+        "Maurizio Fava",
+        "Dina Katabi"
       ],
-      "url": "https://doi.org/10.2196/99389",
-      "scope": "core_full",
-      "matched_terms": [
-        "chatbots",
-        "digital interventions",
-        "virtual reality"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/90730",
-      "title": "Digital Mindfulness–Based Interventions for Psychiatric Disorders: Systematic Review and Meta-Analysis",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Joshua Plutchik",
-        "Arianna Carpati",
-        "Madeline Schupak",
-        "Margaret Sala"
-      ],
-      "url": "https://doi.org/10.2196/90730",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/117348",
-      "title": "Smart Pills Are Moving Beyond Simple Gastrointestinal Imaging",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Jenna Congdon"
-      ],
-      "url": "https://doi.org/10.2196/117348",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/112238",
-      "title": "Guidelines for the prevention, identification and management of imposter participants in online research across the research ecosystem.",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Fiona Giles",
-        "Mandy McKenzie",
-        "Matthew Lewis",
-        "Ruby Biezen",
-        "Jennifer McIntosh",
-        "Sandra Sursock",
-        "Laura Tarzia",
-        "Kelsey Hegarty"
-      ],
-      "url": "https://doi.org/10.2196/112238",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Europe PMC",
-      "date_source": "firstPublicationDate",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/107712",
-      "title": "Remote Monitoring and Telehealth in Orthopedic Surgery: Leveraging Digital Health Technologies and Billing for Enhanced Patient Care",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Kevin Purcell",
-        "Christian A Péan",
-        "Thorsten M Seyler",
-        "Brandon Flaig",
-        "Miranda R Davila",
-        "Patrick A Massey"
-      ],
-      "url": "https://doi.org/10.2196/107712",
-      "scope": "core_full",
-      "matched_terms": [
-        "digital health",
-        "remote monitoring",
-        "remote patient monitoring",
-        "smartphone",
-        "telehealth",
-        "wearable"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/103202",
-      "title": "Cybersecurity-Related Standards for Connected Medical Devices in the European Union: Systematic Review",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Fatemeh Jahed",
-        "Christian Rosenzweig",
-        "Karl Grün",
-        "Pascal Werner",
-        "Max Ostermann",
-        "Emine Ebrar Akdeniz",
-        "Stephen Gilbert",
-        "Oscar Freyer"
-      ],
-      "url": "https://doi.org/10.2196/103202",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/102712",
-      "title": "Physicians’ Job Demands and Job Resources in Digital and Intelligent Health Care: Scale Development and Validation Study",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Hongli Yan",
-        "Yi Xia",
-        "Xiuling Fang",
-        "Wen Wan",
-        "Dian Gao",
-        "Xingmin Wang",
-        "Lushaobo Shi",
-        "Dong Wang"
-      ],
-      "url": "https://doi.org/10.2196/102712",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1093/jamia/ocag203",
-      "title": "What remains when the AI is wrong or off? the PACED profile for preserving clinical expertise in AI-mediated medicine",
-      "journal": "Journal of the American Medical Informatics Association",
-      "journal_slug": "jamia",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Na Li",
-        "Yong Zeng",
-        "Pietro Ravani"
-      ],
-      "url": "https://doi.org/10.1093/jamia/ocag203",
-      "scope": "core_full",
-      "matched_terms": [
-        "artificial intelligence",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1093/jamia/ocag200",
-      "title": "Mixture-of-experts in medical foundation models: a scoping review",
-      "journal": "Journal of the American Medical Informatics Association",
-      "journal_slug": "jamia",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Zaifu Zhan",
-        "Kai Yu",
-        "Min Zeng",
-        "Meijia Song",
-        "Xiaoshan Zhou",
-        "Xiaoyi Chen",
-        "Song Yiran",
-        "Xincan Feng",
-        "Mengyuan Cui",
-        "Rui Zhang"
-      ],
-      "url": "https://doi.org/10.1093/jamia/ocag200",
-      "scope": "core_full",
-      "matched_terms": [
-        "foundation model",
-        "foundation models",
-        "language model",
-        "large language model"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1093/jamia/ocag196",
-      "title": "A blinded randomized non-inferiority evaluation of artificial intelligence-generated replies to patient-portal messages in adult neurology",
-      "journal": "Journal of the American Medical Informatics Association",
-      "journal_slug": "jamia",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Valdery Moura Junior",
-        "Peter N Hadar",
-        "Susanna Gallani",
-        "Maria A Donahue",
-        "Mamoon Habib",
-        "Yousif Alsaadi",
-        "Hadi Kobaissi",
-        "Lipika Samal",
-        "Gaurdia Banister",
-        "Rebecca Mishuris",
-        "Elyse R Park",
-        "Louisa G Sylvia",
-        "Lidia M V R Moura"
-      ],
-      "url": "https://doi.org/10.1093/jamia/ocag196",
-      "scope": "core_full",
-      "matched_terms": [
-        "artificial intelligence",
-        "large language model",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03522-4",
-      "title": "Knowledge-grounded artificial intelligence guides personalized practice in medical examination preparation",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Lizong Deng",
-        "Luming Chen",
-        "Mi Liu",
-        "Jin Xu"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03522-4",
-      "scope": "core_full",
-      "matched_terms": [
-        "artificial intelligence"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03514-4",
-      "title": "A workflow-oriented vision–language model with explicit diagnostic reasoning for breast ultrasound decision support",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Zhi Wang",
-        "Yuan Cheng",
-        "Ruixiang Liu",
-        "Yuanhao Li",
-        "Xiaoliang Lei",
-        "Chang Liu",
-        "Yang Xu",
-        "Meiyi Ren",
-        "Qi Guo",
-        "Yumeng Li",
-        "Xingzhe Li",
-        "Yixia Zhang",
-        "Ying Wang",
-        "Sini Guo",
-        "Yanjun Liu",
-        "Xiang Li",
-        "Shijie Chang"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03514-4",
-      "scope": "core_full",
-      "matched_terms": [
-        "language model"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03497-2",
-      "title": "Prototype-based interpretable sleep staging with physiologically plausible sub-stage pattern discovery",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Guido Gagliardi",
-        "Javier García Ciudad",
-        "Letizia Micca",
-        "Birgitte Rahbek Kornum",
-        "Moran Gilat",
-        "Antonio Luca Alfeo",
-        "Mario Cimino",
-        "Maarten De Vos"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03497-2",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03386-8",
-      "title": "Scaling recurrence-aware foundation models for clinical records via next-visit prediction",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Xiang Gao",
-        "Haresh Rengaraj Rajamohan",
-        "Weicheng Zhu",
-        "Shih-Lun Huang",
-        "Long Chen",
-        "Gabe Schulman",
-        "Huizhen Jin",
-        "Shengduo Li",
-        "Yixuan Wang",
-        "Huidi Yang",
-        "Kyunghyun Cho",
-        "Cem M. Deniz",
-        "Narges Razavian"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03386-8",
-      "scope": "core_full",
-      "matched_terms": [
-        "electronic health records",
-        "foundation model",
-        "foundation models",
-        "large language model"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03310-0",
-      "title": "Health outcomes of adults using wearable stethoscope after acute asthma exacerbation: a randomized controlled trial",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Mabel Qi He Leow",
-        "Ngiap Chuan Tan",
-        "Xin Yi Lok",
-        "Chris Wan Teng Goh",
-        "Li Ping Ang",
-        "Eileen Yi Ling Koh"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03310-0",
-      "scope": "core_full",
-      "matched_terms": [
-        "wearable"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41591-026-04773-0",
-      "title": "New technologies for One Health surveillance.",
-      "journal": "Nature Medicine",
-      "journal_slug": "nature_medicine",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Joacim Rocklöv",
-        "Marina Treskova",
-        "Reina S Sikkema",
-        "Alex Richter-Boix",
-        "Marion Koopmans",
-        "Frederic Bartumeus"
-      ],
-      "url": "https://doi.org/10.1038/s41591-026-04773-0",
+      "url": "https://doi.org/10.1038/s41551-026-01830-4",
       "scope": "related_filtered",
       "matched_terms": [
-        "artificial intelligence"
-      ],
-      "kind": "期刊条目",
-      "source": "Europe PMC",
-      "date_source": "firstPublicationDate",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1016/s0140-6736(26)02037-4",
-      "title": "AI-based supplemental MRI for risk-based breast cancer screening.",
-      "journal": "The Lancet",
-      "journal_slug": "lancet",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Katja Pinker"
-      ],
-      "url": "https://doi.org/10.1016/s0140-6736(26)02037-4",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Europe PMC",
-      "date_source": "firstPublicationDate",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1016/s0140-6736(26)01728-9",
-      "title": "Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial.",
-      "journal": "The Lancet",
-      "journal_slug": "lancet",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Mattie Salim",
-        "Alessio Crippa",
-        "Hossein Azizpour",
-        "Martin Eklund",
-        "Kevin Smith",
-        "Fredrik Strand"
-      ],
-      "url": "https://doi.org/10.1016/s0140-6736(26)01728-9",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "artificial intelligence",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Europe PMC",
-      "date_source": "firstPublicationDate",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1001/jamanetworkopen.2026.47599",
-      "title": "Generative AI Chatbot Use for Mental Health Support, Symptoms, and Help-Seeking in Young Adults",
-      "journal": "JAMA Network Open",
-      "journal_slug": "jama_network_open",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Alex M. Russell",
-        "Brandon G. Bergman",
-        "Scott I. Donaldson",
-        "Jon-Patrick Allem"
-      ],
-      "url": "https://doi.org/10.1001/jamanetworkopen.2026.47599",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "artificial intelligence",
-        "chatbot",
-        "chatbots",
-        "generative ai",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1001/jamanetworkopen.2026.46166",
-      "title": "Health Action Process Approach–Based Physical Activity for Gestational Diabetes",
-      "journal": "JAMA Network Open",
-      "journal_slug": "jama_network_open",
-      "date": "2026-11-30",
-      "year": 2026,
-      "authors": [
-        "Baozhu Chen",
-        "Linglin Chen",
-        "Pinling Chen",
-        "Linlin Qiu",
-        "Meirui Lin",
-        "Dan Chen",
-        "Weijin Xu",
-        "Qingfeng Teng",
-        "Lili Chen"
-      ],
-      "url": "https://doi.org/10.1001/jamanetworkopen.2026.46166",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "wearable"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03496-3",
-      "title": "RD-Embed: unified representations of rare-disease knowledge from clinical records",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-29",
-      "year": 2026,
-      "authors": [
-        "Tudor Groza",
-        "Freddie Tan",
-        "Noah Tian Run Lim",
-        "Maheshwaran Windersalam Shanmugasundar",
-        "Jhanvi Kappaganthu",
-        "Jane Andrea Lieviant",
-        "Neerja Karnani",
-        "Haichao Chen",
-        "Tien Y. Wong",
-        "Saumya Shekhar Jamuar"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03496-3",
-      "scope": "core_full",
-      "matched_terms": [
-        "language models",
-        "large language models"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03559-5",
-      "title": "Clinical AI agents require oversight beyond answer accuracy",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-28",
-      "year": 2026,
-      "authors": [
-        "Vera Sorin",
-        "Eyal Klang"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03559-5",
-      "scope": "core_full",
-      "matched_terms": [
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": "https://europepmc.org/articles/PMC13814896"
-    },
-    {
-      "doi": "10.2196/93835",
-      "title": "Effectiveness of a WeChat-Based Self-Compassion Intervention for Patients After Sphincter-Preserving Surgery for Rectal Cancer: Randomized Controlled Trial",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Chuanqin Wu",
-        "Qingqing Hong",
-        "Yuanyuan Liang",
-        "Yang Hao",
-        "Jiaqian Chen",
-        "Zhijun Shu",
-        "Min Hu",
-        "Tingting A",
-        "Beibei Song",
-        "Shaohua Hu"
-      ],
-      "url": "https://doi.org/10.2196/93835",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/91609",
-      "title": "Monocular Two-Dimensional and 3D Red-Green-Blue-Camera Marker-Less Motion Capture Systems for Human Lower-Limb Activities: Scoping Review",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Behnam Gholami",
-        "David Hollinger",
-        "Xiaojun Zhai",
-        "Bernard Xian Wei Liew"
-      ],
-      "url": "https://doi.org/10.2196/91609",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/116895",
-      "title": "How Emerging Technology Is Changing Our Relationship With Memory",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Benedette Cuffari"
-      ],
-      "url": "https://doi.org/10.2196/116895",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/108789",
-      "title": "Effectiveness of Generative AI–Based Interventions in Behavioral Medicine: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Yexuan Xiao",
-        "Mengya Zhu",
-        "Tiansu Liu",
-        "Yilin He",
-        "Yuchen Ye",
-        "Yuhe Zhang",
-        "Yingchao Zhu",
-        "Dong Roman Xu",
-        "Vivian W Q Lou",
-        "Wan Fen Yip",
-        "Bin Sheng",
-        "John Torous",
-        "Tien Yin Wong",
-        "Yih Chung Tham",
-        "Nan Jiang"
-      ],
-      "url": "https://doi.org/10.2196/108789",
-      "scope": "core_full",
-      "matched_terms": [
-        "generative ai",
-        "large language models",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/105912",
-      "title": "Multimodal AI for Prostate Cancer Diagnosis and Risk Stratification: Scoping Review",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Jesus Alejandro Alzate-Grisales",
-        "Felipe Ocampo Osorio",
-        "Jose Daniel Restrepo Orozco",
-        "Juan Diego Rendon Tabares",
-        "Miguel Perán-Teruel",
-        "Azahar Navarro Beltrán",
-        "Clara Ruiz Torres",
-        "Francisco García-García",
-        "Reinel Tabares-Soto",
-        "Juan M García-Gómez",
-        "Maria de la Iglesia-Vayá"
-      ],
-      "url": "https://doi.org/10.2196/105912",
-      "scope": "core_full",
-      "matched_terms": [
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03510-8",
-      "title": "Risk governance for generative AI mental health support: a multi-turn safety architecture",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Anabela C. Areias",
-        "Catarina Botelho",
-        "António Farinhas",
-        "Areti Vassilopoulos",
-        "Dora Janela",
-        "Xin Tong",
-        "Nuno M. Guerreiro",
-        "Maya D’Eon",
-        "Fabíola Costa",
-        "Ricardo Rei"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03510-8",
-      "scope": "core_full",
-      "matched_terms": [
-        "generative ai",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03473-w",
-      "title": "Sports agnostic whole body sweat rate prediction using consumer-grade wearables and biophysics-guided machine learning",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Nauman Ahad",
-        "Omer T. Inan",
-        "Ollie Jay",
-        "Mindy Millard-Stafford",
-        "Julien D. Periard",
-        "Grant Lynch",
-        "Alec Harp",
-        "Harry A. Brown",
-        "Brad Clark",
-        "Fernanda Martins",
-        "Matthew Kochem",
-        "Rishi Gurnani",
-        "HyunGyu Suh",
-        "Michael N. Sawka"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03473-w",
-      "scope": "core_full",
-      "matched_terms": [
-        "machine learning",
-        "wearables"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1038/s41746-026-03455-y",
-      "title": "Safety and accuracy diverge across deployment conditions in clinical large language models",
-      "journal": "npj Digital Medicine",
-      "journal_slug": "npj_digital_medicine",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Sebastian Wind",
-        "Tri-Thien Nguyen",
-        "Jeta Sopa",
-        "Mahshad Lotfinia",
-        "Sebastian Bickelhaupt",
-        "Michael Uder",
-        "Harald Köstler",
-        "Gerhard Wellein",
-        "Sven Nebelung",
-        "Daniel Truhn",
-        "Andreas Maier",
-        "Soroosh Tayebi Arasteh"
-      ],
-      "url": "https://doi.org/10.1038/s41746-026-03455-y",
-      "scope": "core_full",
-      "matched_terms": [
-        "large language models",
-        "llm",
-        "llms"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": "https://europepmc.org/articles/PMC13814912"
-    },
-    {
-      "doi": "10.1038/s41586-026-11411-9",
-      "title": "Author Correction: Artificial intelligence-enabled clinical phenotyping of human brown fat",
-      "journal": "Nature",
-      "journal_slug": "nature",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Nicolás Gómez-Banoy",
-        "Jorge A. Barrero",
-        "Luiza Rachel Pinheiro de Carvalho",
-        "Caroline S. Jiang",
-        "Tara Doma Lama",
-        "Nakul Karandikar",
-        "Mascha Koenen",
-        "Tiffany Lam",
-        "Kaja Plucińska",
-        "Ksenia Morozova",
-        "Stephanie Chahwan",
-        "Gustavo Barraza",
-        "Burcin Agridag Ucpinar",
-        "Jennifer E. Liu",
-        "Rohit Sharma",
-        "Daniel Lafontaine",
-        "Heiko Schöder",
-        "Paul Cohen"
-      ],
-      "url": "https://doi.org/10.1038/s41586-026-11411-9",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "artificial intelligence"
-      ],
-      "kind": "更正或补充",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1016/j.landig.2026.101109",
-      "title": "Ambient digital scribes in health care: a scoping review and evaluation checklist.",
-      "journal": "The Lancet Digital Health",
-      "journal_slug": "lancet_digital_health",
-      "date": "2026-11-27",
-      "year": 2026,
-      "authors": [
-        "Yuhe Ke",
-        "Jonathan Chong Kai Liew",
-        "Charles Yap",
-        "Yilin Ning",
-        "Rui Yang",
-        "Liyuan Jin",
-        "Huitao Li",
-        "Nicolás Lescano",
-        "Chuan Hong",
-        "Joshua W Ohde",
-        "Jasmine Chiat Ling Ong",
-        "Siqi Ge",
-        "Sabarinath Vinod Nair",
-        "Su-Yen Goh",
-        "Lian Leng Low",
-        "Daniel Shu Wei Ting",
-        "Marcus Eng Hock Ong",
-        "Ross Koppel",
-        "Nan Liu"
-      ],
-      "url": "https://doi.org/10.1016/j.landig.2026.101109",
-      "scope": "core_full",
-      "matched_terms": [
-        "artificial intelligence",
-        "electronic health records",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Europe PMC",
-      "date_source": "firstPublicationDate",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/95893",
-      "title": "Diagnostic Performance of Imaging-Based AI vs Radiologists for Preoperative Lymph Node Metastasis in Esophageal Cancer: Systematic Review and Meta-Analysis",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Cong Tan",
-        "Lingfeng Xia",
-        "Xiongying Gao",
-        "Zhilin Zhong",
-        "Shuang Zhang",
-        "Wenjun Deng",
-        "Shen Gui",
-        "Zhaojun Shang"
-      ],
-      "url": "https://doi.org/10.2196/95893",
-      "scope": "core_full",
-      "matched_terms": [
-        "deep learning",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": "https://europepmc.org/articles/PMC13811619"
-    },
-    {
-      "doi": "10.2196/95086",
-      "title": "Patterns of HIV Cure and HIV Cure–Directed Research Discussions in an Online Community Over 14 Years: Global Social Listening Approach",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Livio Azzoni",
-        "Zachary Cline",
-        "Angeni Cordova",
-        "Lauren Dougherty",
-        "Christopher DeFelice",
-        "Maria Picone",
-        "Richard Jefferys",
-        "Karine Dube",
-        "Luis J Montaner"
-      ],
-      "url": "https://doi.org/10.2196/95086",
-      "scope": "core_full",
-      "matched_terms": [
-        "natural language processing"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/93326",
-      "title": "Integrating Multidimensional Clinical Data to Develop a Visual Nomogram for Individualized Prediction of Postinfectious Bone Loss in Patients With Spinal Infection: Retrospective Cohort Study",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Xi Chen",
-        "Shouxiang Kuang",
-        "Rongpan Dang",
-        "Yang Li",
-        "Guodong Wang",
-        "Jianmin Sun",
-        "Fengge Zhou",
-        "Hongdong Tan",
-        "Chenggui Zhang"
-      ],
-      "url": "https://doi.org/10.2196/93326",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/104088",
-      "title": "Governing Embodied AI in Clinical Care: From Digital Recommendation to Recoverability-Gated Physical Action",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Jialin Liu",
-        "Siru Liu"
-      ],
-      "url": "https://doi.org/10.2196/104088",
-      "scope": "core_full",
-      "matched_terms": [
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/103517",
-      "title": "Generative AI Chatbot Responses to Suicide and Self-Harm: Systematic Review",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Deirdra Ashleigh Kelly",
-        "Peter J Franz",
-        "Ayelet Guttman",
-        "Mirabel Sleiman",
-        "Jessica Dorsky",
-        "Harsheen Singh",
-        "Wesley Appel",
-        "Sydney Morgan Wyatt",
-        "Daniel M Low",
-        "Shannon Wiltsey Stirman",
-        "Gabriela Kattan Khazanov"
-      ],
-      "url": "https://doi.org/10.2196/103517",
-      "scope": "core_full",
-      "matched_terms": [
-        "chatbot",
-        "chatbots",
-        "generative ai",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/102485",
-      "title": "Multistakeholder Expectations and Implementation Concerns Regarding AI-Based Pregnancy Risk Assessment in Maternity Care: Qualitative Descriptive Study",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Zhongchen Luo",
-        "Ting Luo",
-        "Meiyitao Luo",
-        "Anfeng Huang",
-        "Xianhuan Lu",
-        "Ningling Zeng",
-        "Xiaofang Liu",
-        "Huan Zhang",
-        "Jiao Tang",
-        "Zheng Li"
-      ],
-      "url": "https://doi.org/10.2196/102485",
-      "scope": "core_full",
-      "matched_terms": [
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.2196/102346",
-      "title": "Developing an Interdisciplinary Framework for Behavioral Data Collection to Advance Coupled Behavioral-Epidemic Models: Cross-Sectional Study in 6 European Countries",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Vittoria Offeddu",
-        "Elisabetta Colosi",
-        "Lorenzo Lucchini",
-        "Laura P Leone",
-        "Chiara Chiavenna",
-        "Duilio Balsamo",
-        "Elena D'Agnese",
-        "Francesco Bonacina",
-        "Maria Cucciniello",
-        "Filippo Trentini",
-        "Alberto Aleta",
-        "Piero Manfredi",
-        "Yamir Moreno",
-        "Márton Karsai",
-        "Vittoria Colizza",
-        "Júlia Koltai",
-        "Alessia Melegaro"
-      ],
-      "url": "https://doi.org/10.2196/102346",
-      "scope": "core_full",
-      "matched_terms": [],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": "https://europepmc.org/articles/PMC13811314"
-    },
-    {
-      "doi": "10.2196/101227",
-      "title": "Machine Learning Models Using Wearable and Digital Phenotyping Data for Attention-Deficit/Hyperactivity Disorder Assessment: Systematic Review and Diagnostic Test Accuracy Meta-Analysis",
-      "journal": "Journal of Medical Internet Research",
-      "journal_slug": "jmir",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Qianhui Wen",
-        "Qian Wang",
-        "Rong Luo"
-      ],
-      "url": "https://doi.org/10.2196/101227",
-      "scope": "core_full",
-      "matched_terms": [
-        "deep learning",
-        "digital phenotyping",
-        "machine learning",
-        "smartphone",
         "wearable",
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
       "fulltext_url": ""
     },
     {
-      "doi": "10.1126/science.aei6252",
-      "title": "AI-based digital pathology defines spatial border ecosystems in triple-negative breast cancer",
-      "journal": "Science",
-      "journal_slug": "science",
-      "date": "2026-11-26",
+      "doi": "10.1016/s0140-6736(26)02144-6",
+      "title": "The future of medical research: human-inspired, AI-conducted.",
+      "journal": "The Lancet",
+      "journal_slug": "lancet",
+      "date": "2026-12-01",
       "year": 2026,
       "authors": [
-        "Hang Zhang",
-        "Fan Yang",
-        "Pu Tian",
-        "Han Wang",
-        "Ying Xu",
-        "Xiao-Hui Zhu",
-        "Xue-Pei Li",
-        "Shen Zhao",
-        "Yi-Zhou Jiang",
-        "Yi Xiao",
-        "Zhi-Ming Shao"
+        "Howard Bauchner",
+        "John W Ayers"
       ],
-      "url": "https://doi.org/10.1126/science.aei6252",
+      "url": "https://doi.org/10.1016/s0140-6736(26)02144-6",
       "scope": "related_filtered",
       "matched_terms": [
         "AI"
       ],
       "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1126/science.aeh2982",
-      "title": "Atomic functional site scaffolding in biopolymers with RFdiffusion3",
-      "journal": "Science",
-      "journal_slug": "science",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Jasper Butcher",
-        "Rohith Krishna",
-        "Raktim Mitra",
-        "Seth M. Woodbury",
-        "Donghyo Kim",
-        "Rafael I. Brent",
-        "Yanjing Li",
-        "Nathaniel Corley",
-        "Andrew Favor",
-        "Anqi Chen",
-        "Paul T. Kim",
-        "Jonathan Funk",
-        "Gabriela Bastidas Reinoso",
-        "Kejia Wu",
-        "Aiko Muraishi",
-        "Helen E. Eisenach",
-        "Saman Salike",
-        "Simon Mathis",
-        "Tuscan Rock Thompson",
-        "Antonia Ruder",
-        "Enisha Sehgal",
-        "Andrew Kubaney",
-        "Jie Chen",
-        "Yuliya Politanska",
-        "Brian Coventry",
-        "Odin Zhang",
-        "Florence J. Hardy",
-        "Bo Qiang",
-        "Kieran Didi",
-        "Maxwell Kazman",
-        "Lars L. Schaaf",
-        "Frank DiMaio",
-        "David Baker"
-      ],
-      "url": "https://doi.org/10.1126/science.aeh2982",
-      "scope": "related_filtered",
-      "matched_terms": [
-        "artificial intelligence"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-print",
-      "fulltext_url": ""
-    },
-    {
-      "doi": "10.1093/jamia/ocag202",
-      "title": "Artificial intelligence capacity in the rural United States: a national qualitative study",
-      "journal": "Journal of the American Medical Informatics Association",
-      "journal_slug": "jamia",
-      "date": "2026-11-26",
-      "year": 2026,
-      "authors": [
-        "Paige Nong",
-        "Chloe Botsford",
-        "Anna Schulte",
-        "Madeleine Pick",
-        "Genevieve B Melton"
-      ],
-      "url": "https://doi.org/10.1093/jamia/ocag202",
-      "scope": "core_full",
-      "matched_terms": [
-        "artificial intelligence",
-        "generative ai",
-        "AI"
-      ],
-      "kind": "期刊条目",
-      "source": "Crossref + Europe PMC",
-      "date_source": "published-online",
+      "source": "Europe PMC",
+      "date_source": "firstPublicationDate",
       "fulltext_url": ""
     }
   ],
-  "backfill": []
+  "backfill": [
+    {
+      "doi": "10.2196/79852",
+      "title": "An App-Delivered Just-in-Time Adaptive Intervention for Gambling in Adults (GamblingLess: In-The-Moment): Microrandomized Optimization Trial and Single-Arm Outcome Evaluation",
+      "journal": "Journal of Medical Internet Research",
+      "journal_slug": "jmir",
+      "date": "2026-11-27",
+      "year": 2026,
+      "authors": [
+        "Nicki A Dowling",
+        "Stephanie S Merkouris",
+        "Christopher J Greenwood",
+        "George J Youssef",
+        "Anna C Thomas",
+        "Chloe O Hawker",
+        "Dan I Lubman",
+        "Simone N Rodda"
+      ],
+      "url": "https://doi.org/10.2196/79852",
+      "scope": "core_full",
+      "matched_terms": [
+        "mobile health"
+      ],
+      "kind": "期刊条目",
+      "source": "Crossref + Europe PMC",
+      "date_source": "published-online",
+      "fulltext_url": "https://europepmc.org/articles/PMC13825171"
+    }
+  ]
 }

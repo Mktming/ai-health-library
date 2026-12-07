@@ -21,7 +21,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13819247"
   },
   {
     "doi": "10.2196/99389",
@@ -47,7 +47,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13819433"
   },
   {
     "doi": "10.2196/90730",
@@ -86,7 +86,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13821007"
   },
   {
     "doi": "10.2196/112238",
@@ -141,7 +141,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13819435"
   },
   {
     "doi": "10.2196/103202",
@@ -164,9 +164,9 @@
     "scope": "core_full",
     "matched_terms": [],
     "kind": "期刊条目",
-    "source": "Crossref",
+    "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13822793"
   },
   {
     "doi": "10.2196/102712",
@@ -628,7 +628,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13814366"
   },
   {
     "doi": "10.2196/91609",
@@ -649,7 +649,34 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13813915"
+  },
+  {
+    "doi": "10.2196/79852",
+    "title": "An App-Delivered Just-in-Time Adaptive Intervention for Gambling in Adults (GamblingLess: In-The-Moment): Microrandomized Optimization Trial and Single-Arm Outcome Evaluation",
+    "journal": "Journal of Medical Internet Research",
+    "journal_slug": "jmir",
+    "date": "2026-11-27",
+    "year": 2026,
+    "authors": [
+      "Nicki A Dowling",
+      "Stephanie S Merkouris",
+      "Christopher J Greenwood",
+      "George J Youssef",
+      "Anna C Thomas",
+      "Chloe O Hawker",
+      "Dan I Lubman",
+      "Simone N Rodda"
+    ],
+    "url": "https://doi.org/10.2196/79852",
+    "scope": "core_full",
+    "matched_terms": [
+      "mobile health"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + Europe PMC",
+    "date_source": "published-online",
+    "fulltext_url": "https://europepmc.org/articles/PMC13825171"
   },
   {
     "doi": "10.2196/116895",
@@ -667,7 +694,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13818801"
   },
   {
     "doi": "10.2196/108789",
@@ -703,7 +730,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13814367"
   },
   {
     "doi": "10.2196/105912",
@@ -733,7 +760,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13814363"
   },
   {
     "doi": "10.1038/s41746-026-03510-8",
@@ -963,7 +990,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13811638"
   },
   {
     "doi": "10.2196/93326",
@@ -1010,7 +1037,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13811206"
   },
   {
     "doi": "10.2196/103517",
@@ -1072,7 +1099,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13811676"
   },
   {
     "doi": "10.2196/102346",
@@ -1133,7 +1160,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13811214"
   },
   {
     "doi": "10.1126/science.aei6252",
@@ -1307,7 +1334,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13808778"
   },
   {
     "doi": "10.2196/117666",
@@ -1462,6 +1489,51 @@
       "Michal Nedoszytko"
     ],
     "url": "https://doi.org/10.1056/aip2600342",
+    "scope": "core_full",
+    "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref",
+    "date_source": "published-print",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1056/aioa2600112",
+    "title": "Randomized Evaluation of an Autoimmune Disease Prediction Model — AURA (AUtoimmune Risk Assessment)",
+    "journal": "NEJM AI",
+    "journal_slug": "nejm_ai",
+    "date": "2026-11-25",
+    "year": 2026,
+    "authors": [
+      "April Barnado",
+      "Ryan P. Moore",
+      "Henry J. Domenico",
+      "Emily Grace",
+      "Sarah Green",
+      "Ashley Suh",
+      "Nikol Nikolova",
+      "Bryan Han",
+      "Allison B. McCoy",
+      "Daniel W. Byrne"
+    ],
+    "url": "https://doi.org/10.1056/aioa2600112",
+    "scope": "core_full",
+    "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref",
+    "date_source": "published-print",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1056/aie2601363",
+    "title": "Design is Everything",
+    "journal": "NEJM AI",
+    "journal_slug": "nejm_ai",
+    "date": "2026-11-25",
+    "year": 2026,
+    "authors": [
+      "Joseph W. Hogan"
+    ],
+    "url": "https://doi.org/10.1056/aie2601363",
     "scope": "core_full",
     "matched_terms": [],
     "kind": "期刊条目",
@@ -2875,7 +2947,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13786398"
   },
   {
     "doi": "10.2196/95300",
@@ -3589,7 +3661,7 @@
     "kind": "更正或补充",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13831139"
   },
   {
     "doi": "10.1287/isre.2024.1104",
@@ -4309,7 +4381,7 @@
     "kind": "撤稿相关通知",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13821148"
   },
   {
     "doi": "10.2196/105737",
@@ -4387,7 +4459,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13821151"
   },
   {
     "doi": "10.2196/100446",
@@ -5640,6 +5712,28 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1056/nejmp2611224",
+    "title": "Mass Surveillance with Artificial Intelligence — A New Determinant of Health?",
+    "journal": "The New England Journal of Medicine",
+    "journal_slug": "nejm",
+    "date": "2026-11-12",
+    "year": 2026,
+    "authors": [
+      "Nicholas Peoples",
+      "Katherine Hoops",
+      "Eric W. Fleegler"
+    ],
+    "url": "https://doi.org/10.1056/nejmp2611224",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref",
+    "date_source": "published-print",
+    "fulltext_url": ""
+  },
+  {
     "doi": "10.1038/s41746-026-03459-8",
     "title": "DeepTNR: predicting tumor drug sensitivity from spatial transcriptomics with deep graph contrastive and transfer learning",
     "journal": "npj Digital Medicine",
@@ -6550,28 +6644,6 @@
     "fulltext_url": ""
   },
   {
-    "doi": "10.1056/nejmp2611224",
-    "title": "Mass Surveillance with Artificial Intelligence — A New Determinant of Health?",
-    "journal": "The New England Journal of Medicine",
-    "journal_slug": "nejm",
-    "date": "2026-11-07",
-    "year": 2026,
-    "authors": [
-      "Nicholas Peoples",
-      "Katherine Hoops",
-      "Eric W. Fleegler"
-    ],
-    "url": "https://doi.org/10.1056/nejmp2611224",
-    "scope": "related_filtered",
-    "matched_terms": [
-      "artificial intelligence"
-    ],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "firstPublicationDate",
-    "fulltext_url": ""
-  },
-  {
     "doi": "10.1038/s41746-026-03450-3",
     "title": "MambaSleepCVD for prediction of long term cardiovascular outcomes from polysomnography",
     "journal": "npj Digital Medicine",
@@ -6728,51 +6800,6 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
-  },
-  {
-    "doi": "10.1056/aioa2600112",
-    "title": "Randomized Evaluation of an Autoimmune Disease Prediction Model — AURA (AUtoimmune Risk Assessment)",
-    "journal": "NEJM AI",
-    "journal_slug": "nejm_ai",
-    "date": "2026-11-06",
-    "year": 2026,
-    "authors": [
-      "April Barnado",
-      "Ryan P. Moore",
-      "Henry J. Domenico",
-      "Emily Grace",
-      "Sarah Green",
-      "Ashley Suh",
-      "Nikol Nikolova",
-      "Bryan Han",
-      "Allison B. McCoy",
-      "Daniel W. Byrne"
-    ],
-    "url": "https://doi.org/10.1056/aioa2600112",
-    "scope": "core_full",
-    "matched_terms": [],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "firstPublicationDate",
-    "fulltext_url": ""
-  },
-  {
-    "doi": "10.1056/aie2601363",
-    "title": "Design is Everything",
-    "journal": "NEJM AI",
-    "journal_slug": "nejm_ai",
-    "date": "2026-11-06",
-    "year": 2026,
-    "authors": [
-      "Joseph W. Hogan"
-    ],
-    "url": "https://doi.org/10.1056/aie2601363",
-    "scope": "core_full",
-    "matched_terms": [],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "firstPublicationDate",
     "fulltext_url": ""
   },
   {

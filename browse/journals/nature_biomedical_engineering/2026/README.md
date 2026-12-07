@@ -2,12 +2,13 @@
 
 [查看其他年份](../README.md)
 
-- [12 月 · 1 篇](12.md)
+- [12 月 · 4 篇](12.md)
 - [11 月 · 1 篇](11.md)
 
 ## 本年最近发表
 
-- [A validated digital prostate model for clinical decision support](12.md#p-0b976c1c543c386d)
-- [Biophysical brain twins map the phenotype-expotype architecture of ageing and dementia.](11.md#p-99525b76834a57ba)
+- [A versatile foundation model for AI-enabled mammogram interpretation.](12.md#p-29318f07c2a18d73)
+- [A foundation model for proactive, personalized and counterfactual-guided intraoperative care.](12.md#p-3d19ea860ae47b0b)
+- [Non-invasive AI biomarker for detecting antidepressant exposure and supporting remote adherence monitoring.](12.md#p-2ee943df95865d65)
 
 <!-- Generated from repository data by scripts/render.py. -->

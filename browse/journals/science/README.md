@@ -4,7 +4,7 @@
 
 按医疗与数字技术相关性筛选
 
-- [2026 年 · 3 篇](2026/README.md)
+- [2026 年 · 4 篇](2026/README.md)
 - [2019 年 · 1 篇](2019/README.md)
 
 <!-- Generated from repository data by scripts/render.py. -->
