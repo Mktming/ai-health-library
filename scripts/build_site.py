@@ -11,7 +11,7 @@ from urllib.parse import quote, urlsplit
 from render import DEFAULT_ROOT, read
 
 
-REPO = 'Mktming/ai-health-library'
+REPO = 'Mktming/aihealth'
 STATIC_FILES = ('index.html', 'style.css', 'app.js')
 LEGACY_ENTRY = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">

@@ -2,8 +2,8 @@
   "start": "2025-12-08",
   "end": "2026-12-07",
   "total": 8644,
-  "withFulltext": 3446,
-  "missing": 5198,
+  "withFulltext": 3448,
+  "missing": 5196,
   "journals": [
     {
       "name": "ACM Transactions on Computer–Human Interaction",
@@ -38,8 +38,8 @@
     {
       "name": "Decision Sciences",
       "total": 39,
-      "withFulltext": 13,
-      "missing": 26
+      "withFulltext": 14,
+      "missing": 25
     },
     {
       "name": "Decision Support Systems",
@@ -122,8 +122,8 @@
     {
       "name": "International Journal of Human–Computer Interaction",
       "total": 1338,
-      "withFulltext": 336,
-      "missing": 1002
+      "withFulltext": 337,
+      "missing": 1001
     },
     {
       "name": "International Journal of Human–Computer Studies",

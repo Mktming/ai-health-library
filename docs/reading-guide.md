@@ -10,11 +10,11 @@
 
 ## 给组里荐文
 
-打开[荐文表单](https://github.com/Mktming/ai-health-library/issues/new?template=recommend.yml)，填写 DOI 或期刊链接、关注的课题及推荐理由。熟悉 GitHub 的成员也可以直接提交修改。推荐新文先查 DOI，避免把出版社版本、开放稿和项目笔记拆成多篇。维护者核对来源后把同一篇归到期刊、年份和相应课题下。
+打开[荐文表单](https://github.com/Mktming/aihealth/issues/new?template=recommend.yml)，填写 DOI 或期刊链接、关注的课题及推荐理由。熟悉 GitHub 的成员也可以直接提交修改。推荐新文先查 DOI，避免把出版社版本、开放稿和项目笔记拆成多篇。维护者核对来源后把同一篇归到期刊、年份和相应课题下。
 
 ## 准备一次组会
 
-1. 选文后，打开[组会精读表单](https://github.com/Mktming/ai-health-library/issues/new?template=reading.yml)，登记主题和论文。
+1. 选文后，打开[组会精读表单](https://github.com/Mktming/aihealth/issues/new?template=reading.yml)，登记主题和论文。
 2. 填上研究对象、比较条件和实际测量的结果。另起一句提出自己的研究问题，让组员能区分论文发现与讨论设想。
 3. 提供可复查的位置，例如结果表 2、方法第 3 段或补充材料 S1。指出本次阅读覆盖的段落。
 4. 会后由记录人补上小组讨论所得，维护者将已核对的笔记保存到 `docs/notes/`，在对应书目记录里关联此文件。

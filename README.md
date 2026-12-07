@@ -1,8 +1,8 @@
 # AI 与智慧医疗文献库
 
-**[打开文献库网站](https://mktming.github.io/ai-health-library/)**　·　[本周新文](https://mktming.github.io/ai-health-library/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/ai-health-library/#view=journals)
+**[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/aihealth/#view=journals)
 
-[导师期刊年度文献](https://mktming.github.io/ai-health-library/#view=annual)　2025-12-08 至 2026-12-07 · 8,644 条　·　[待查全文清单](https://mktming.github.io/ai-health-library/#view=missing)
+[导师期刊年度文献](https://mktming.github.io/aihealth/#view=annual)　2025-12-08 至 2026-12-07 · 8,644 条　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)
 
 **[阅读最新一期](weekly/2026-12-07.md)**　2026-12-01 至 2026-12-07 · 96 条新文　[查看全部周报](weekly/README.md)
 

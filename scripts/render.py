@@ -221,9 +221,9 @@ def build(root):
     annual_links = []
     if annual_manifests:
         manifest = read(annual_manifests[-1])
-        annual_links.append(f"[导师期刊年度文献](https://mktming.github.io/ai-health-library/#view=annual)　{manifest['start']} 至 {manifest['end']} · {manifest['total']:,} 条　·　[待查全文清单](https://mktming.github.io/ai-health-library/#view=missing)")
+        annual_links.append(f"[导师期刊年度文献](https://mktming.github.io/aihealth/#view=annual)　{manifest['start']} 至 {manifest['end']} · {manifest['total']:,} 条　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)")
     write(home,['# AI 与智慧医疗文献库',
-               '**[打开文献库网站](https://mktming.github.io/ai-health-library/)**　·　[本周新文](https://mktming.github.io/ai-health-library/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/ai-health-library/#view=journals)',
+               '**[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/aihealth/#view=journals)',
                *annual_links,
                weekly_feature,
                f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',
