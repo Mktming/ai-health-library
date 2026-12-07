@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff4f8">
+  <title>AI 与智慧医疗文献库 · 检索原型</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至文献内容</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand">
+        <span class="book-mark" aria-hidden="true"><i></i></span>
+        <span>课题组文献库</span>
+      </div>
+      <nav class="primary-nav" aria-label="文献库导航">
+        <button type="button" data-view="search" aria-current="page">文献检索</button>
+        <button type="button" data-view="journals">导师期刊</button>
+        <button type="button" data-view="saved">阅读清单 <span id="saved-count">0</span></button>
+      </nav>
+      <span class="prototype-indicator">交互原型</span>
+    </div>
+    <div class="search-band">
+      <div class="shell search-band-inner">
+        <h1>AI 与智慧医疗文献库</h1>
+        <form id="search-form" role="search">
+          <span class="glass" aria-hidden="true"></span>
+          <label class="visually-hidden" for="query">检索关键词</label>
+          <input id="query" type="search" placeholder="搜索题名、作者、期刊或 DOI" autocomplete="off">
+          <button type="submit" class="search-submit">检索</button>
+        </form>
+        <p class="sample-scope">本次检索范围为 100 篇精选文献和 12 月 7 日周报的 96 条记录。</p>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <noscript><p>请启用 JavaScript 使用交互原型，也可以打开<a href="https://github.com/Mktming/ai-health-library">课题组文献库目录</a>。</p></noscript>
+    <section id="search-pane" aria-labelledby="results-title">
+      <div class="search-layout">
+        <aside class="filter-panel" id="filter-panel" aria-label="文献筛选条件">
+          <h2 class="filter-title">筛选文献</h2>
+          <button type="button" id="mobile-filters" aria-expanded="false" aria-controls="filters">
+            <span class="filter-glyph" aria-hidden="true"></span>筛选条件
+          </button>
+          <div id="filters"></div>
+        </aside>
+        <div class="results-column">
+          <div class="results-heading">
+            <div><h2 id="results-title">文献检索</h2><p id="results-count" aria-live="polite"></p></div>
+            <label class="sort-control" for="sort"><span>排序</span>
+              <select id="sort"><option value="curated">推荐顺序</option><option value="new">最新发表</option><option value="old">最早发表</option></select>
+            </label>
+          </div>
+          <div id="active-filters" aria-label="已选条件"></div>
+          <div id="results-list"></div>
+          <nav id="pager" aria-label="文献翻页"></nav>
+        </div>
+      </div>
+    </section>
+    <section id="journals-pane" aria-labelledby="journals-title" hidden>
+      <div class="journals-heading">
+        <div>
+          <h2 id="journals-title">导师期刊</h2>
+          <p>沿用导师提供的分组。各刊近一年的论文待补录。</p>
+        </div>
+        <p id="journal-count" aria-live="polite"></p>
+      </div>
+      <div id="journal-groups" aria-label="按期刊分组筛选"></div>
+      <div id="journal-list"></div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="shell foot-inner">
+      <span>2026 年 12 月 7 日原型样本</span>
+      <a href="https://github.com/Mktming/ai-health-library">GitHub 文献库</a>
+    </div>
+  </footer>
+  <dialog id="paper-dialog" aria-label="文献详情">
+    <div class="dialog-controls"><button type="button" id="close-detail">关闭</button></div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
