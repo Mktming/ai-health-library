@@ -1,6 +1,7 @@
 """Build the public GitHub Pages site from the repository's published catalog."""
 
 import argparse
+import csv
 import hashlib
 import json
 import shutil
@@ -91,6 +92,63 @@ def article(root, tracked, selected=None):
     }
 
 
+def add_annual_catalog(root, papers):
+    snapshots = sorted((root / 'data/advisor-year').glob('????-??-??/manifest.json'))
+    if not snapshots:
+        return None
+    source = snapshots[-1]
+    manifest = read(source)
+    counts = {j['name']: {'name': j['name'], 'total': 0, 'withFulltext': 0, 'missing': 0}
+              for j in manifest['journals']}
+    for row in read(source.parent / 'catalog.json'):
+        doi = doi_key(row)
+        official = public_url(row['url']) if not doi else ''
+        if not doi and not official:
+            raise ValueError('Annual entry requires a DOI or official article URL')
+        key = doi or 'official:' + official
+        record = papers.get(key)
+        if record is None:
+            record = {
+                'id': hashlib.sha256(key.encode()).hexdigest()[:20],
+                'doi': doi, 'title': row['title'], 'journal': row['journal'], 'date': row['date'],
+                'authors': row.get('authors') or [], 'source': '导师期刊年度目录',
+            }
+            if official:
+                record['url'] = official
+            if row.get('kind') and row['kind'] != '期刊条目':
+                record['kind'] = row['kind']
+            papers[key] = record
+        if record.get('annual'):
+            raise ValueError(f'Duplicate annual DOI: {key}')
+        record['annual'] = True
+        if row.get('date_basis'):
+            record['annualDateSource'] = row['date_basis']
+        if row.get('working_paper_leads'):
+            record['workingPaperLeads'] = [public_url(link) for link in row['working_paper_leads']]
+        if record['date'] != row['date']:
+            record['annualDate'] = row['date']
+        if record['journal'] != row['journal']:
+            record['annualJournal'] = row['journal']
+        if row.get('wos_status'):
+            record['wosStatus'] = row['wos_status']
+        url = public_url(row.get('fulltext_url'))
+        if url:
+            if not record.get('fulltext'):
+                record['fulltext'] = url
+            if record['fulltext'] == url:
+                record['fulltextSource'] = row.get('fulltext_source') or ''
+                record['fulltextVersion'] = row.get('fulltext_version') or ''
+        count = counts[row['journal']]
+        count['total'] += 1
+        count['withFulltext' if record.get('pdf') or record.get('fulltext') else 'missing'] += 1
+    if any(counts[j['name']]['total'] != j['total'] for j in manifest['journals']):
+        raise ValueError('Annual paper counts differ from the manifest')
+    totals = {k: sum(row[k] for row in counts.values()) for k in ('total', 'withFulltext', 'missing')}
+    if totals['total'] != manifest['total']:
+        raise ValueError('Annual catalog total differs from the manifest')
+    return {'start': manifest['start'], 'end': manifest['end'], 'journals': list(counts.values()), **totals}
+
+
 def catalog(root):
     data = root / 'data'
     current = read(data / 'current.json')
@@ -103,6 +161,7 @@ def catalog(root):
         papers[key] = article(root, tracked.pop(key, {}), selected)
     for key, row in sorted(tracked.items(), key=lambda item: item[1]['date'], reverse=True):
         papers[key] = article(root, row)
+    annual = add_annual_catalog(root, papers)
     if len({paper['id'] for paper in papers.values()}) != len(papers):
         raise ValueError('Paper IDs must be unique across the library')
     return {
@@ -112,7 +171,8 @@ def catalog(root):
         'weeklyIds': list(dict.fromkeys(papers[doi_key(row)]['id'] for row in current['papers'])),
         'papers': list(papers.values()),
         'groups': read(root / 'config/advisor-journals.json'),
-        'topics': list(dict.fromkeys(p['topic'] for p in papers.values() if p['topic'])),
+        'topics': list(dict.fromkeys(p['topic'] for p in papers.values() if p.get('topic'))),
+        'annual': annual,
     }
 
 
@@ -123,6 +183,20 @@ def build(root, output):
     for filename in STATIC_FILES:
         shutil.copyfile(root / 'site' / filename, output / filename)
     (output / 'data.js').write_text(payload, encoding='utf-8')
+    if data['annual']:
+        missing = [p for p in data['papers'] if p.get('annual') and not (p.get('fulltext') or p.get('pdf'))]
+        # Stable ordering keeps a journal together and the newest paper first.
+        missing.sort(key=lambda p: p.get('annualDate', p['date']), reverse=True)
+        missing.sort(key=lambda p: p.get('annualJournal', p['journal']).casefold())
+        with (output / 'advisor-missing-fulltext.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(['期刊', '发表日期', '题名', '作者', 'DOI', 'DOI 或官方文章页', '公开全文状态', 'Web of Science 核查状态', '工作论文线索（待核）'])
+            for p in missing:
+                cells = [p.get('annualJournal', p['journal']), p.get('annualDate', p['date']), p['title'],
+                         ', '.join(p['authors']), p['doi'], p.get('url') or 'https://doi.org/' + quote(p['doi'], safe='/'),
+                         '暂未确认公开入口', p.get('wosStatus') or '未登记核查结果', ' '.join(p.get('workingPaperLeads', []))]
+                writer.writerow(["'" + field if field.lstrip().startswith(('=', '+', '-', '@')) else field
+                                 for field in cells])
     (output / 'demo').mkdir(exist_ok=True)
     (output / 'demo/index.html').write_text(LEGACY_ENTRY, encoding='utf-8')
     return data
@@ -133,4 +207,4 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True, help='Static site output directory')
     args = parser.parse_args()
     result = build(DEFAULT_ROOT, args.output)
-    print(f"Published catalog: {len(result['papers'])} DOIs, {len(result['weeklyIds'])} in the latest week.")
+    print(f"Published catalog: {len(result['papers'])} records, {len(result['weeklyIds'])} in the latest week.")

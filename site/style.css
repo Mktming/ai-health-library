@@ -30,7 +30,7 @@ button:disabled { opacity: .47; cursor: default; }
 .book-mark::before { left: 0; top: 4px; }
 .book-mark i { left: 4px; top: 2px; }
 .book-mark::after { left: 8px; top: 0; background: var(--blue); border-color: var(--blue); box-shadow: inset 3px 0 #7695b8; }
-.primary-nav { display: flex; align-self: stretch; gap: clamp(18px, 3.6vw, 48px); }
+.primary-nav { display: flex; align-self: stretch; gap: clamp(14px, 2.8vw, 38px); }
 .primary-nav button { position: relative; padding: 1px 0 0; white-space: nowrap; font-size: .94rem; color: var(--soft); }
 .primary-nav button:is([aria-current="page"], [aria-pressed="true"], .active) { color: var(--blue); font-weight: 650; }
 .primary-nav button:is([aria-current="page"], [aria-pressed="true"], .active)::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--blue); }
@@ -108,6 +108,10 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .journal-row button:not(.journal-name) { color: var(--blue); }
 .journal-row .journal-status { font-size: .88rem; }
 .journal-row .journal-status:not(.has-papers) { color: var(--soft); }
+.journal-counts, .annual-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 18px; }
+.annual-tools { margin-block: 12px 4px; font-size: .89rem; }
+.annual-tools p { flex-basis: 100%; color: var(--soft); }
+.annual-group { margin-block: 20px 0; padding: 6px 10px; background: var(--wash); font-size: .95rem; font-weight: 600; }
 .collection-scope a { white-space: nowrap; }
 .site-foot { border-top: 1px solid var(--line); background: #fafbfd; }
 .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 17px; font-size: .8rem; color: var(--soft); }
@@ -139,7 +143,7 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
   .masthead-inner { flex-wrap: wrap; gap: 0; padding-top: 13px; }
   .brand { font-size: .96rem; gap: 8px; }
   .book-mark { transform: scale(.85); transform-origin: left center; }
-  .primary-nav { order: 3; width: 100%; gap: clamp(9px, 3.8vw, 26px); margin-top: 4px; }
+  .primary-nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 clamp(9px, 2.8vw, 20px); margin-top: 4px; }
   .primary-nav button { padding: 10px 0 12px; }
   .group-guide { font-size: .75rem; }
   .search-band-inner { padding-block: 19px 21px; }

@@ -2,6 +2,8 @@
 
 **[打开文献库网站](https://mktming.github.io/ai-health-library/)**　·　[本周新文](https://mktming.github.io/ai-health-library/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/ai-health-library/#view=journals)
 
+[导师期刊年度文献](https://mktming.github.io/ai-health-library/#view=annual)　2025-12-08 至 2026-12-07 · 8,644 条　·　[待查全文清单](https://mktming.github.io/ai-health-library/#view=missing)
+
 **[阅读最新一期](weekly/2026-12-07.md)**　2026-12-01 至 2026-12-07 · 96 条新文　[查看全部周报](weekly/README.md)
 
 每周一北京时间 08:17 计划追踪 21 本期刊。5 本数字医疗专业刊收录窗口内的期刊条目，另外 16 本按主题筛选。定时任务可能由 GitHub 延后运行。

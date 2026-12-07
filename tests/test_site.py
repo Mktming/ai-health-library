@@ -1,4 +1,5 @@
 import hashlib
+import csv
 import json
 import sys
 import unittest
@@ -10,6 +11,52 @@ import build_site
 
 
 class PublicSiteTest(unittest.TestCase):
+    def test_annual_catalog_merges_dois_and_exports_only_missing_public_texts(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / 'data'
+            folder = data / 'advisor-year/2026-12-07'
+            folder.mkdir(parents=True)
+            (root / 'config').mkdir()
+            (root / 'site').mkdir()
+            for name in build_site.STATIC_FILES:
+                (root / 'site' / name).write_text('static')
+            def put(path, value):
+                path.write_text(json.dumps(value))
+            def entry(doi, title, date):
+                return {'doi': doi, 'journal': 'MIS Quarterly', 'title': title, 'date': date, 'authors': ['A, B']}
+            shared = entry('10.1234/mixed', 'Shared', '2026-12-01')
+            backed = entry('10.1234/backed', 'Public text', '2026-07-03')
+            missing = entry('10.1234/missing', '=quoted,"中文"', '2026-10-03')
+            put(data / 'current.json', {'as_of':'2026-12-07', 'window_start':'2026-12-01',
+                                       'window_end':'2026-12-07', 'papers':[shared]})
+            put(data / 'reading.json', [{**shared,'id':'bookmark','published':'2026-12','year':2026}])
+            put(root / 'config/advisor-journals.json', [{'id':'utd24','label':'UTD24','journals':['MIS Quarterly']}])
+            put(folder / 'catalog.json', [
+                {**shared,'doi':'10.1234/MIXED','fulltext_url':'https://example.org/author.pdf',
+                 'fulltext_source':'Institutional repository','fulltext_version':'accepted manuscript'},
+                {**backed, 'fulltext_url':'https://example.org/other.pdf'}, missing,
+                {**entry('', 'Official association paper', '2026-09-01'), 'url':'https://example.org/issue/article'}])
+            counts = {'total':4,'withFulltext':2,'missing':2}
+            put(folder / 'manifest.json', {'start':'2025-12-08','end':'2026-12-07', **counts,
+                'journals':[{'name':'MIS Quarterly',**counts}]})
+            dest = root / 'output'
+            built = build_site.build(root, dest)
+            self.assertEqual(len(built['papers']),4)
+            self.assertEqual(built['weeklyIds'],['bookmark'])
+            selected = next(p for p in built['papers'] if p['id']=='bookmark')
+            self.assertEqual(selected['source'],'精选')
+            self.assertEqual(selected['fulltextVersion'],'accepted manuscript')
+            self.assertEqual(selected['annualDate'],'2026-12-01')
+            self.assertEqual(built['annual']['missing'],2)
+            path = dest / 'advisor-missing-fulltext.csv'
+            self.assertTrue(path.read_bytes().startswith(b'\xef\xbb\xbf'))
+            with path.open(encoding='utf-8-sig',newline='') as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual([r['DOI'] for r in rows],['10.1234/missing',''])
+            self.assertEqual(rows[1]['DOI 或官方文章页'],'https://example.org/issue/article')
+            self.assertEqual(rows[0]['题名'],"'=quoted,\"中文\"")
+
     def test_build_preserves_curated_ids_and_separates_backfill_from_new_papers(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

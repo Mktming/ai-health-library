@@ -22,6 +22,7 @@
       <nav class="primary-nav" aria-label="文献库导航">
         <button type="button" data-view="search" aria-current="page">文献检索</button>
         <button type="button" data-view="weekly">本周新文</button>
+        <button type="button" data-view="annual">年度文献</button>
         <button type="button" data-view="journals">导师期刊</button>
         <button type="button" data-view="saved">阅读清单 <span id="saved-count">0</span></button>
       </nav>
@@ -59,6 +60,14 @@
             </label>
           </div>
           <div id="active-filters" aria-label="已选条件"></div>
+          <div id="annual-tools" class="annual-tools" hidden>
+            <a href="#view=missing" id="missing-link">待查全文</a>
+            <a href="#view=annual" id="annual-link">返回年度文献</a>
+            <a id="annual-methods" href="https://github.com/Mktming/ai-health-library/tree/main/data/advisor-year">收录说明</a>
+            <a href="advisor-missing-fulltext.csv" download>下载完整待查清单（CSV）</a>
+            <a id="szu-link" href="https://www.lib.szu.edu.cn/er/ssci" target="_blank" rel="noopener noreferrer">深大 Web of Science 入口（登录后按 DOI 或题名检索）</a>
+            <p>按期刊收录 Crossref 登记的各主题条目，包括社论和更正。发表时间优先采用在线发表日。论文详情列出公开全文入口及已知版本。</p>
+          </div>
           <div id="results-list"></div>
           <nav id="pager" aria-label="文献翻页"></nav>
         </div>
@@ -68,7 +77,7 @@
       <div class="journals-heading">
         <div>
           <h2 id="journals-title">导师期刊</h2>
-          <p>按导师提供的分组列出期刊。同一本期刊可属于多个分组。收录数为本站现有条目，近一年文献待补全。</p>
+          <p id="annual-coverage">按导师提供的分组列出期刊。同一本期刊可属于多个分组。</p>
         </div>
         <p id="journal-count" aria-live="polite"></p>
       </div>

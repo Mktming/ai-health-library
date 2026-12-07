@@ -5,6 +5,12 @@
   const shelfKey = "ai-health-library.prototype.saved.v1";
   const perPage = 8;
   const weeklyIds = new Set(db.weeklyIds);
+  const annual = db.annual;
+  const annualPapers = db.papers.filter(p => p.annual);
+  const annualByJournal = new Map((annual?.journals || []).map(row => [row.name,row]));
+  const annualMonths = [...new Set(annualPapers.map(p => (p.annualDate || p.date).slice(0,7)).filter(m=>m.length===7))].sort().reverse();
+  const allJournals = [...new Set(db.papers.map(p=>p.journal))].sort();
+  const annualJournals = [...annualByJournal.keys()].sort();
   const years = [...new Set(db.papers.map(p => (p.date || "").slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
   const curatedCount = db.papers.filter(p => p.source === "精选").length;
   const weekRange = db.weekStart + " 至 " + db.weekEnd;
@@ -13,14 +19,21 @@
   past.setUTCFullYear(past.getUTCFullYear() - 1);
   past.setUTCDate(past.getUTCDate() + 1);
   const start = past.toISOString().slice(0, 10);
-  const blank = {q:"", period:"", journal:"", topic:"", access:"", sort:"curated", page:1, group:""};
+  const blank = {q:"", period:"", month:"", journal:"", topic:"", access:"", sort:"curated", page:1, group:""};
   let state = {...blank, view:"search"};
   let saved;
   try { saved = new Set(JSON.parse(localStorage.getItem(shelfKey) || "[]")); }
   catch { saved = new Set(); }
   const clean = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/&/g," and ").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const shortNames = {"MIS Quarterly":"MISQ", "Journal of Management Information Systems":"JMIS", "Journal of the Association for Information Systems":"JAIS", "Journal of Information Technology":"JIT", "Information Systems Research":"ISR", "Journal of Strategic Information Systems":"JSIS", "The Journal of Strategic Information Systems":"JSIS", "Journal of Consumer Research":"JCR", "Journal of Marketing Research":"JMR", "Journal of Marketing":"JM", "Manufacturing & Service Operations Management":"MSOM", "Production and Operations Management":"POM", "Journal of Operations Management":"JOM"};
-  const journalKey = name => clean(name).replace(/^the /,"");
+  const journalKeys = new Map();
+  function journalKey(name) {
+    if (!journalKeys.has(name)) journalKeys.set(name,clean(name).replace(/^the /,""));
+    return journalKeys.get(name);
+  }
+  const annualView = () => state.view === "annual" || state.view === "missing";
+  const pubDate = p => annualView() && p.annualDate ? p.annualDate : p.date;
+  const pubJournal = p => annualView() && p.annualJournal ? p.annualJournal : p.journal;
   const journalLookup = new Map();
   for (const group of db.groups) {
     for (const journal of group.journals) {
@@ -37,6 +50,8 @@
   saved = new Set([...saved].filter(id => byID.has(id)));
   const groupNames = new Map(db.groups.map(g => [g.id,g.label]));
   const hasText = p => Boolean(p.fulltext || p.pdf);
+  const doiURL = p => p.url || "https://doi.org/"+p.doi.split("/").map(encodeURIComponent).join("/");
+  const originalLabel = p => p.doi ? "DOI 原文页" : "期刊原文页";
   function node(tag, cls, text) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -58,14 +73,15 @@
   }
   function stateFromURL() {
     const p = new URLSearchParams(location.hash.slice(1));
-    state = {...blank, view:["search","weekly","journals","saved"].includes(p.get("view")) ? p.get("view") : "search"};
-    for (const key of ["q","period","journal","topic","access","sort","group"]) {
+    state = {...blank, view:["search","weekly","journals","saved","annual","missing"].includes(p.get("view")) ? p.get("view") : "search"};
+    for (const key of ["q","period","month","journal","topic","access","sort","group"]) {
       if (p.has(key)) state[key] = p.get(key);
     }
     if (!["curated","new","old"].includes(state.sort)) state.sort = "curated";
     if (!["","year","older",...years].includes(state.period)) state.period = "";
     if (!["","text","pdf","doi"].includes(state.access)) state.access = "";
     if (!groupNames.has(state.group)) state.group = "";
+    if (!annualView() || !annualMonths.includes(state.month)) state.month = "";
     state.page = Math.max(1, Number.parseInt(p.get("page"),10) || 1);
   }
   function go(changes, reset=false) {
@@ -90,9 +106,16 @@
     if (to < start) return "older";
     return "";
   }
+  const textIndex = new Map();
+  let resultKey = "";
+  let cachedRows = [];
+  let savesRevision = 0;
   function relevance(p, terms) {
-    const fields = [[p.title,6], [p.label,6], [p.doi,6], [p.topic,4], [p.journal,3], [shortNames[p.journal],3], [(p.authors || []).join(" "),3], [p.summary,2]];
-    const hay = fields.map(([t,w]) => [clean(t),w]);
+    if (!textIndex.has(p.id)) {
+      const fields = [[p.title,6], [p.label,6], [p.doi,6], [p.topic,4], [p.journal,3], [shortNames[p.journal],3], [(p.authors || []).join(" "),3], [p.summary,2]];
+      textIndex.set(p.id,fields.filter(([t])=>t).map(([t,w])=>[clean(t),w]));
+    }
+    const hay = textIndex.get(p.id);
     let score = 0;
     for (const term of terms) {
       const value = hay.reduce((sum,[t,w]) => sum + (t.includes(term) ? w : 0),0);
@@ -102,27 +125,36 @@
     return score;
   }
   function resultPapers() {
+    const key = JSON.stringify([state.view,state.q,state.period,state.month,state.journal,state.topic,state.access,state.sort,state.view==="saved" ? savesRevision : 0]);
+    if (resultKey === key) return cachedRows;
     const terms = clean(state.q).split(" ").filter(Boolean);
     const rows = [];
-    for (const p of db.papers) {
+    const journal = journalKey(state.journal);
+    const scope = annualView() ? annualPapers : db.papers;
+    for (const p of scope) {
+      if (state.view === "missing" && hasText(p)) continue;
       if (state.view === "weekly" && !weeklyIds.has(p.id)) continue;
       if (state.view === "saved" && !saved.has(p.id)) continue;
-      if (state.journal && journalKey(p.journal) !== journalKey(state.journal)) continue;
+      if (journal && journalKey(pubJournal(p)) !== journal) continue;
       if (state.topic && state.topic !== p.topic) continue;
       if (years.includes(state.period)) {
-        if (p.date.slice(0,4) !== state.period) continue;
-      } else if (state.period && dateBucket(p.date) !== state.period) continue;
+        if (pubDate(p).slice(0,4) !== state.period) continue;
+      } else if (state.period && dateBucket(pubDate(p)) !== state.period) continue;
+      if (state.month && !pubDate(p).startsWith(state.month)) continue;
       if (state.access === "text" && !hasText(p) || state.access === "pdf" && !p.pdf || state.access === "doi" && hasText(p)) continue;
       const score = terms.length ? relevance(p,terms) : 0;
       if (score >= 0) rows.push({p,score});
     }
     rows.sort((a,b) => {
-      if (state.sort === "new") return (b.p.date||"").localeCompare(a.p.date||"");
-      if (state.sort === "old") return (a.p.date||"").localeCompare(b.p.date||"");
+      if (state.sort === "new") return pubDate(b.p).localeCompare(pubDate(a.p));
+      if (state.sort === "old") return pubDate(a.p).localeCompare(pubDate(b.p));
+      if (annualView()) return pubJournal(a.p).localeCompare(pubJournal(b.p)) || pubDate(b.p).localeCompare(pubDate(a.p)) || a.p.title.localeCompare(b.p.title);
       if (state.view === "weekly") return b.score-a.score || (b.p.date || "").localeCompare(a.p.date || "");
       return b.score-a.score || Number(Boolean(b.p.note))-Number(Boolean(a.p.note)) || Number(b.p.source==="精选")-Number(a.p.source==="精选");
     });
-    return rows.map(x => x.p);
+    resultKey = key;
+    cachedRows = rows.map(x => x.p);
+    return cachedRows;
   }
   function selector(key, title, options) {
     const wrap = node("div","filter-group");
@@ -141,17 +173,22 @@
     return wrap;
   }
   function filters() {
-    const journals = [...new Set([...db.papers.map(p => p.journal), ...(state.journal ? [state.journal] : [])])].sort((a,b)=>a.localeCompare(b,"en"));
+    const journals = [...(annualView() ? annualJournals : allJournals)];
+    if (state.journal && !journals.includes(state.journal)) journals.push(state.journal);
     const topics = [...new Set(db.topics.filter(Boolean))];
-    $("filters").replaceChildren(
-      selector("period","发表时间",[["","不限时间"],["year","近一年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]),
+    const dateSelect = annualView()
+      ? selector("month","发表月份",[["","全部月份"],...annualMonths.map(m=>[m,m])])
+      : selector("period","发表时间",[["","不限时间"],["year","近一年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]);
+    const controls = [
+      dateSelect,
       selector("journal","期刊",[["","全部期刊"],...journals.map(t=>[t,t])]),
-      selector("topic","研究专题",[["","全部专题"],...topics.map(t=>[t,t])]),
-      selector("access","全文入口",[["","不限类型"],["text","有全文入口"],["pdf","库内 PDF"],["doi","仅有 DOI 入口"]])
-    );
+    ];
+    if (!annualView()) controls.push(selector("topic","研究专题",[["","全部专题"],...topics.map(t=>[t,t])]));
+    if (state.view !== "missing") controls.push(selector("access","全文入口",[["","不限类型"],["text","有全文入口"],["pdf","库内 PDF"],["doi","待查公开全文"]]));
+    $("filters").replaceChildren(...controls);
     const chips = $("active-filters");
     chips.replaceChildren();
-    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",journal:state.journal,topic:state.topic,access:{text:"有全文入口",pdf:"库内 PDF",doi:"仅有 DOI 入口"}[state.access]};
+    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有全文入口",pdf:"库内 PDF",doi:"待查公开全文"}[state.access]};
     for (const [key,label] of Object.entries(descriptions)) {
       if (!state[key]) continue;
       const el = button(label+" ×","filter-chip",()=>go({[key]:""}));
@@ -164,15 +201,16 @@
   function authorsLine(p, limit=4) {
     const people = p.authors || [];
     const display = people.slice(0,limit).join(", ") + (people.length > limit ? " 等" : "");
-    return [display,p.journal,p.date].filter(Boolean).join(" · ");
+    return [display,pubJournal(p),pubDate(p)].filter(Boolean).join(" · ");
   }
   function readLink(p) {
     if (p.pdf) return link("库内 PDF",p.pdf,"fulltext");
     if (p.fulltext) return link("公开全文",p.fulltext,"fulltext");
-    return link("DOI 原文页",p.url || "https://doi.org/"+p.doi,"fulltext doi-link");
+    return link(originalLabel(p),doiURL(p),"fulltext doi-link");
   }
   function storeSaved(p) {
     if (saved.has(p.id)) saved.delete(p.id); else saved.add(p.id);
+    savesRevision++;
     try {localStorage.setItem(shelfKey,JSON.stringify([...saved]));} catch {}
     render();
   }
@@ -213,15 +251,21 @@
     if (p.label || p.summary) body.append(node("h3","",p.label || "选读理由"));
     if (p.summary) body.append(node("p","",p.summary));
     const dl = node("dl","detail-facts");
-    for (const [label,value] of [["收录来源",p.source],["研究专题",p.topic],["收录说明",reviewStatus(p)],["DOI",p.doi]]) {
+    const dateLabels = {"published-online":"Crossref 在线发表日期", "published-print":"Crossref 纸本刊期", "published":"Crossref 发表日期", "issued":"Crossref 登记刊期", "AIS eLibrary:online_date":"AIS 官网在线发表日期", "AIS eLibrary:issue-month":"AIS 官网卷期月份"};
+    if (p.annualDateSource) dl.append(node("dt","","年度目录日期"),node("dd","",(p.annualDate || p.date)+" · "+(dateLabels[p.annualDateSource] || p.annualDateSource)));
+    const source = p.annual && p.source !== "导师期刊年度目录" ? p.source+"、导师期刊年度目录" : p.source;
+    for (const [label,value] of [["收录来源",source],["研究专题",p.topic],["收录说明",reviewStatus(p)],["公开全文来源",p.fulltextSource],["公开全文版本",p.fulltextVersion],["Web of Science 核查",p.wosStatus],["DOI",p.doi || "暂无已核实 DOI"]]) {
       if (!value) continue;
       dl.append(node("dt","",label),node("dd","",value));
     }
     const actions = node("div","paper-actions");
     actions.append(readLink(p));
     if (p.pdf && p.fulltext && p.pdf !== p.fulltext) actions.append(link("公开全文",p.fulltext));
-    if (hasText(p)) actions.append(link("DOI 原文页",p.url || "https://doi.org/"+p.doi));
+    if (hasText(p)) actions.append(link(originalLabel(p),doiURL(p)));
     if (p.note) actions.append(link("组会精读笔记",p.note));
+    if (!hasText(p) && p.workingPaperLeads?.length) {
+      for (const url of p.workingPaperLeads) actions.append(link("工作论文线索（待核）",url));
+    }
     body.append(dl,actions);
     const dlg = $("paper-dialog");
     dlg.setAttribute("aria-labelledby","detail-title");
@@ -254,17 +298,37 @@
     const pages = Math.max(1,Math.ceil(rows.length/perPage));
     state.page=Math.min(pages,state.page);
     const filtered = state.q || state.journal || state.period || state.topic || state.access;
-    const titles = {weekly:"本周新文", saved:"我的阅读清单", search:filtered ? "检索结果" : "全部文献"};
+    const titles = {annual:"导师期刊年度文献", missing:"待查公开全文", weekly:"本周新文", saved:"我的阅读清单", search:filtered ? "检索结果" : "全部文献"};
     $("results-title").textContent = titles[state.view];
     let count = rows.length+" 条";
     if (state.view === "saved") count += " · 保存在本浏览器";
     else if (state.view === "weekly") count += " · " + weekRange;
+    else if (annualView() && annual) {
+      count += " · "+annual.start+" 至 "+annual.end;
+      if (state.view==="annual") count += " · 其中 "+rows.filter(hasText).length+" 条有公开全文入口";
+      else count += " · 本站暂未确认公开全文入口";
+    }
     $("results-count").textContent = count;
     $("sort").value = state.sort;
-    $("sort").options[0].textContent = state.view === "weekly" ? "周报顺序" : "推荐顺序";
+    $("sort").options[0].textContent = annualView() ? "按期刊、日期" : state.view === "weekly" ? "周报顺序" : "推荐顺序";
+    $("annual-tools").hidden = !annualView() || !annual;
+    $("missing-link").hidden = state.view === "missing";
+    $("annual-link").hidden = state.view !== "missing";
+    $("szu-link").hidden = state.view !== "missing";
+    const sibling = new URLSearchParams({view:state.view === "missing" ? "annual" : "missing"});
+    for (const key of ["journal","month","q"]) if (state[key]) sibling.set(key,state[key]);
+    $(state.view === "missing" ? "annual-link" : "missing-link").href = "#"+sibling.toString();
     const el = $("results-list");
     el.replaceChildren();
-    rows.slice((state.page-1)*perPage,state.page*perPage).forEach(p=>el.append(row(p)));
+    let previousGroup = "";
+    for (const paper of rows.slice((state.page-1)*perPage,state.page*perPage)) {
+      if (annualView() && state.sort==="curated") {
+        const group = pubJournal(paper)+" · "+pubDate(paper).slice(0,7);
+        if (group !== previousGroup) el.append(node("h3","annual-group",group));
+        previousGroup = group;
+      }
+      el.append(row(paper));
+    }
     if (!rows.length) {
       if (state.view==="saved" && !saved.size) empty(el,"清单里还没有论文","在论文下方点“加入清单”，稍后就能在这里找到。","浏览文献",()=>go({view:"search"},true));
       else if (state.view === "weekly" && !weeklyIds.size) empty(el,"本期暂无新文","可以查看往期已收录的论文。","浏览全部文献",()=>go({view:"search"},true));
@@ -291,12 +355,20 @@
     for (const j of rows) {
       const entry = node("div","journal-row");
       const info = node("div","journal-info");
-      const pick=()=>go({view:"search",journal:j.name},true);
+      const stats = annualByJournal.get(j.name);
+      const pick=()=>go({view:stats ? "annual" : "search",journal:j.name},true);
       info.append(button(j.name,"journal-name",pick));
       const groups = node("div","journal-tags");
       groups.textContent = j.groups.map(id=>groupNames.get(id)).join(" · ");
       info.append(groups);
-      entry.append(info,button(j.count ? "已收录 "+j.count+" 条" : "暂无收录","journal-status"+(j.count?" has-papers":""),pick));
+      const actions = node("div","journal-counts");
+      if (stats) {
+        actions.append(button("年度 "+stats.total+" 条","journal-status has-papers",pick));
+        const openMissing=()=>go({view:"missing",journal:j.name},true);
+        actions.append(button("待查全文 "+stats.missing+" 条","journal-status",openMissing));
+      }
+      actions.append(button("全库 "+j.count+" 条","journal-status",()=>go({view:"search",journal:j.name},true)));
+      entry.append(info,actions);
       list.append(entry);
     }
     if (!rows.length) empty(list,"没有找到这本期刊","可以输入英文刊名的一部分，或查看导师提供的全部分组。","显示全部期刊",()=>go({view:"journals"},true));
@@ -309,7 +381,7 @@
     $("query").value=state.q;
     $("query").placeholder=journals?"期刊名称或缩写":"题名、作者、期刊或 DOI";
     document.querySelectorAll("[data-view]").forEach(el=>{
-      if (el.dataset.view===state.view) el.setAttribute("aria-current","page");
+      if (el.dataset.view===state.view || state.view==="missing" && el.dataset.view==="annual") el.setAttribute("aria-current","page");
       else el.removeAttribute("aria-current");
     });
     if (journals) renderJournals(); else renderSearch();
@@ -330,6 +402,13 @@
   const weekEntry = node("a","","查看本周 "+weeklyIds.size+" 条新文");
   weekEntry.href = "#view=weekly";
   $("collection-scope").append(" ",weekEntry);
+  if (annual) {
+    $("annual-methods").href += "/" + encodeURIComponent(annual.end);
+    $("annual-coverage").textContent = "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。期刊沿用导师分组，同一本期刊可属于多个分组。";
+    const annualEntry = node("a","","年度目录 "+annual.total+" 条");
+    annualEntry.href = "#view=annual";
+    $("collection-scope").append("　",annualEntry);
+  }
   $("results-title").tabIndex=-1;
   document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();});
   const sync = () => {stateFromURL();render();};
