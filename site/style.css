@@ -8,8 +8,7 @@
   --line: #d2dce4;
   --green: #305c52;
   --white: #fff;
-  --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --reading: "Spectral", Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --sans: Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--white); color: var(--ink); font: 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -79,7 +78,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .paper { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 21px; border-bottom: 1px solid #dce4eb; overflow-wrap: anywhere; }
 .paper-main { min-width: 0; flex: 1; }
 .paper-heading { font-size: inherit; line-height: 1.35; }
-.paper-title, .paper-title :is(a,button) { color: var(--blue); font: 500 clamp(1.14rem, 1.6vw, 1.39rem)/1.3 var(--reading); text-align: left; margin: 0; text-decoration: none; }
+.paper-title, .paper-title :is(a,button) { color: var(--blue); font: 500 clamp(1.14rem, 1.6vw, 1.39rem)/1.3 var(--sans); text-align: left; margin: 0; text-decoration: none; }
 .paper-title:is(a,button):hover, .paper-title :is(a,button):hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: .14em; }
 .paper-title:lang(zh-CN) { line-height: 1.5; }
 .paper-status { margin: 8px 0 0; color: #685437; font-size: .83rem; }
@@ -120,7 +119,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 #observations-pane { width: min(100%, 43rem); margin-inline: auto; }
 #observations-period { color: var(--soft); font-size: .85rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .weekly-picks { margin-top: 1.65rem; }
-.weekly-picks h2 { font: 650 clamp(1.4rem, 3vw, 1.8rem)/1.35 var(--reading); }
+.weekly-picks h2 { font: 650 clamp(1.4rem, 3vw, 1.8rem)/1.35 var(--sans); }
 .digest-list { padding-left: 1.6rem; margin: .35rem 0 0; }
 .digest-list li { padding: 1.1rem 0 1.1rem .2rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .digest-list li::marker { color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -130,7 +129,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .digest-copy { margin-top: .4rem; line-height: 1.8; }
 .digest-meta { margin-top: .4rem; font-size: .84rem; color: var(--soft); }
 .observation-story { padding-top: clamp(1.3rem, 3vw, 2.2rem); overflow-wrap: break-word; }
-.story-headline { font: 700 clamp(1.8rem, 4vw, 2.65rem)/1.35 var(--reading); letter-spacing: -.025em; text-wrap: balance; }
+.story-headline { font: 700 clamp(1.8rem, 4vw, 2.65rem)/1.35 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
 .story-lead, .story-paragraph, .story-closing { margin: 1rem 0 0; font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.95; }
 .story-headline + .story-lead { margin-top: 1.25rem; }
 .story-subhead { margin: 2rem 0 .35rem; font: 650 clamp(1.2rem, 2vw, 1.45rem)/1.5 var(--sans); text-wrap: balance; }
@@ -163,7 +162,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .weekly-feature summary:focus-visible { outline: 3px solid #4277ae; outline-offset: 3px; }
 .weekly-feature .story-source-list li > a { font-size: 1rem; }
 .observation { padding: 24px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.observation h3 { font: 600 clamp(1.2rem, 2vw, 1.45rem)/1.45 var(--reading); }
+.observation h3 { font: 600 clamp(1.2rem, 2vw, 1.45rem)/1.45 var(--sans); }
 .observation-finding { margin-top: 8px; line-height: 1.8; }
 .observation-limitation { margin-top: 6px; color: var(--soft); font-size: .92rem; }
 .observation h4 { margin: 14px 0 4px; font: 650 .88rem/1.5 var(--sans); color: var(--soft); }
@@ -181,7 +180,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 #journal-groups button:is([aria-pressed="true"], [aria-current="page"], .active) { background: #eaf1f8; border-color: #96acc3; color: var(--blue); font-weight: 600; }
 #journal-list { width: 100%; border-top: 1px solid var(--line); }
 .journal-row { width: 100%; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; border-bottom: 1px solid var(--line); padding: 15px 0; overflow-wrap: anywhere; }
-.journal-name, .journal-name :is(a,button) { color: var(--blue); text-align: left; font: 550 1.13rem/1.4 var(--reading); }
+.journal-name, .journal-name :is(a,button) { color: var(--blue); text-align: left; font: 550 1.13rem/1.4 var(--sans); }
 .journal-tags { color: var(--soft); font-size: .85rem; }
 .journal-row button:not(.journal-name) { color: var(--blue); }
 .journal-row .journal-status { font-size: .88rem; }
@@ -201,7 +200,7 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
 .dialog-controls { display: flex; align-items: center; justify-content: space-between; }
 #close-detail { color: var(--blue); background: var(--wash); border-radius: 3px; padding: 4px 10px; font-size: .85rem; }
 #detail-body { overflow-wrap: anywhere; }
-#detail-body h2 { margin-top: 12px; font: 550 1.55rem/1.3 var(--reading); color: var(--ink); }
+#detail-body h2 { margin-top: 12px; font: 550 1.55rem/1.3 var(--sans); color: var(--ink); }
 #detail-body h3 { margin-top: 18px; font-size: 1rem; }
 #detail-body p, #detail-body dl { margin: 12px 0; }
 #detail-body .abstract-text { white-space: pre-line; line-height: 1.8; }
@@ -215,7 +214,7 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
 #detail-body dt { color: var(--soft); }
 #detail-body dd { margin: 0; }
 #detail-body textarea { width: 100%; border: 1px solid var(--line); border-radius: 3px; padding: 8px; }
-#detail-body pre { white-space: pre-wrap; }
+#detail-body pre { white-space: pre-wrap; font-family: inherit; }
 @media (max-width: 925px) {
   .masthead-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-top: 10px; }
   .header-actions { grid-area: 1 / 2; justify-self: end; }
