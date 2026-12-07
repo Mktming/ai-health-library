@@ -37,7 +37,8 @@ class PublicSiteTest(unittest.TestCase):
                  'fulltext_source':'Institutional repository','fulltext_version':'accepted manuscript'},
                 {**backed, 'fulltext_url':'https://example.org/other.pdf'},
                 {**missing, 'wos_status':'Institutional access confirmed. Index unchecked.',
-                 'wos_index':'Unchecked', 'institution_access':'Access confirmed'},
+                 'wos_index':'Unchecked', 'institution_access':'Access confirmed',
+                 'institution_url':'https://example.org/institution/read'},
                 {**entry('', 'Official association paper', '2026-09-01'), 'url':'https://example.org/issue/article'}])
             counts = {'total':4,'withFulltext':2,'missing':2}
             put(folder / 'manifest.json', {'start':'2025-12-08','end':'2026-12-07', **counts,
@@ -51,6 +52,10 @@ class PublicSiteTest(unittest.TestCase):
             self.assertEqual(selected['fulltextVersion'],'accepted manuscript')
             self.assertEqual(selected['annualDate'],'2026-12-01')
             self.assertEqual(built['annual']['missing'],2)
+            subscriber_paper = next(p for p in built['papers'] if p.get('institutionUrl'))
+            self.assertEqual(subscriber_paper['doi'], missing['doi'])
+            self.assertEqual(subscriber_paper['institutionUrl'], 'https://example.org/institution/read')
+            self.assertFalse(subscriber_paper.get('pdf') or subscriber_paper.get('fulltext'))
             path = dest / 'advisor-missing-fulltext.csv'
             self.assertTrue(path.read_bytes().startswith(b'\xef\xbb\xbf'))
             with path.open(encoding='utf-8-sig',newline='') as f:
@@ -78,10 +83,13 @@ class PublicSiteTest(unittest.TestCase):
                 return dict(doi=doi, title=title, journal='Example', date='2026-12-01',
                             authors=['First Author'], year=2026, scope='related_filtered')
 
+            pdf_bytes = b'%PDF-1.7\nReviewed test attachment\n'
             selected = entry('10.1234/Mixed', 'Selected title')
             selected.update(id='existing-bookmark', published='2026-12', topic='Risk communication',
                             why='Editorial reading note', public_file='papers/paper.pdf',
-                            note='docs/notes/paper.md')
+                            note='docs/notes/paper.md', attribution='© The authors',
+                            permission='CC BY 4.0', license_url='https://creativecommons.org/licenses/by/4.0/',
+                            sha256=hashlib.sha256(pdf_bytes).hexdigest())
             same = entry('10.1234/MIXED', 'Source title')
             same['fulltext_url'] = 'https://example.org/fulltext'
             other = entry('10.1234/other', 'Corrected title')
@@ -99,7 +107,8 @@ class PublicSiteTest(unittest.TestCase):
             put('data/weeks/2026-11-30.json', {'papers': [older]})
             put('data/archive/2026-12.json', [{**other, 'title': 'Old title'}])
             put('data/current.json', current)
-            put('papers/paper.pdf', 'fixture')
+            put('papers/unlisted.pdf', 'not in the public reading manifest')
+            (root / 'papers/paper.pdf').write_bytes(pdf_bytes)
             put('docs/notes/paper.md', 'fixture')
             for name in build_site.STATIC_FILES:
                 put('site/' + name, 'public site')
@@ -114,7 +123,11 @@ class PublicSiteTest(unittest.TestCase):
             self.assertEqual(existing['id'], 'existing-bookmark')
             self.assertEqual(existing['date'], '2026-12')
             self.assertEqual(existing['fulltext'], same['fulltext_url'])
-            self.assertTrue(existing['pdf'].endswith('/papers/paper.pdf'))
+            self.assertEqual(existing['pdf'], './papers/paper.pdf')
+            self.assertEqual((output / 'papers/paper.pdf').read_bytes(), pdf_bytes)
+            self.assertFalse((output / 'papers/unlisted.pdf').exists())
+            self.assertEqual(existing['pdfAttribution'], selected['attribution'])
+            self.assertEqual(existing['pdfLicenseUrl'], selected['license_url'])
             self.assertTrue(existing['note'].endswith('/docs/notes/paper.md'))
             self.assertEqual(records[other['doi']]['title'], other['title'])
             self.assertEqual(records[older['doi']]['fulltext'], 'https://example.org/open/article')
@@ -123,13 +136,18 @@ class PublicSiteTest(unittest.TestCase):
             self.assertTrue((output / 'demo/index.html').is_file())
             self.assertFalse((output / 'unlisted.txt').exists())
             self.assertEqual(json.loads((output / 'data.js').read_text().split(' = ', 1)[1].removesuffix(';\n')), result)
+            (root / 'papers/paper.pdf').write_bytes(b'Unreviewed replacement')
+            with self.assertRaisesRegex(ValueError, 'differs from the reviewed version'):
+                build_site.build(root, output)
+            self.assertEqual((output / 'papers/paper.pdf').read_bytes(), pdf_bytes)
 
     def test_attachment_must_exist_inside_the_public_directory(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
             (root / 'papers').mkdir()
             (root / 'draft.pdf').touch()
-            for path in ['papers/missing.pdf', 'draft.pdf', 'papers/../draft.pdf']:
+            (root / 'papers/linked.pdf').symlink_to(root / 'draft.pdf')
+            for path in ['papers/missing.pdf', 'draft.pdf', 'papers/../draft.pdf', 'papers/linked.pdf']:
                 with self.subTest(path=path), self.assertRaises(ValueError):
                     build_site.attachment_url(root, path, 'papers', '.pdf', 'https://example.org/')
 

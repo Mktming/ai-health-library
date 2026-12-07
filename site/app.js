@@ -79,7 +79,7 @@
     }
     if (!["curated","new","old"].includes(state.sort)) state.sort = "curated";
     if (!["","year","older",...years].includes(state.period)) state.period = "";
-    if (!["","text","pdf","doi"].includes(state.access)) state.access = "";
+    if (!["","text","pdf","szu","doi"].includes(state.access)) state.access = "";
     if (!groupNames.has(state.group)) state.group = "";
     if (!annualView() || !annualMonths.includes(state.month)) state.month = "";
     state.page = Math.max(1, Number.parseInt(p.get("page"),10) || 1);
@@ -142,6 +142,7 @@
       } else if (state.period && dateBucket(pubDate(p)) !== state.period) continue;
       if (state.month && !pubDate(p).startsWith(state.month)) continue;
       if (state.access === "text" && !hasText(p) || state.access === "pdf" && !p.pdf || state.access === "doi" && hasText(p)) continue;
+      if (state.access === "szu" && !p.institutionUrl) continue;
       const score = terms.length ? relevance(p,terms) : 0;
       if (score >= 0) rows.push({p,score});
     }
@@ -184,11 +185,11 @@
       selector("journal","期刊",[["","全部期刊"],...journals.map(t=>[t,t])]),
     ];
     if (!annualView()) controls.push(selector("topic","研究专题",[["","全部专题"],...topics.map(t=>[t,t])]));
-    if (state.view !== "missing") controls.push(selector("access","全文入口",[["","不限类型"],["text","有全文入口"],["pdf","库内 PDF"],["doi","待查公开全文"]]));
+    if (state.view !== "missing") controls.push(selector("access","全文入口",[["","不限类型"],["text","有公开全文"],["pdf","站内 PDF"],["szu","深大订阅全文"],["doi","待查公开全文"]]));
     $("filters").replaceChildren(...controls);
     const chips = $("active-filters");
     chips.replaceChildren();
-    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有全文入口",pdf:"库内 PDF",doi:"待查公开全文"}[state.access]};
+    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有公开全文",pdf:"站内 PDF",szu:"深大订阅全文",doi:"待查公开全文"}[state.access]};
     for (const [key,label] of Object.entries(descriptions)) {
       if (!state[key]) continue;
       const el = button(label+" ×","filter-chip",()=>go({[key]:""}));
@@ -204,8 +205,9 @@
     return [display,pubJournal(p),pubDate(p)].filter(Boolean).join(" · ");
   }
   function readLink(p) {
-    if (p.pdf) return link("库内 PDF",p.pdf,"fulltext");
+    if (p.pdf) return link("打开站内 PDF",p.pdf,"fulltext");
     if (p.fulltext) return link("公开全文",p.fulltext,"fulltext");
+    if (p.institutionUrl) return link("通过深大读全文",p.institutionUrl,"fulltext");
     return link(originalLabel(p),doiURL(p),"fulltext doi-link");
   }
   function storeSaved(p) {
@@ -258,10 +260,17 @@
       if (!value) continue;
       dl.append(node("dt","",label),node("dd","",value));
     }
+    if (p.pdf && p.pdfAttribution) dl.append(node("dt","","PDF 署名"),node("dd","",p.pdfAttribution));
+    if (p.pdf && p.pdfLicenseUrl) {
+      const license = node("dd","");
+      license.append(link(p.pdfLicense || "查看许可",p.pdfLicenseUrl));
+      dl.append(node("dt","","PDF 许可"),license);
+    }
     const actions = node("div","paper-actions");
     actions.append(readLink(p));
     if (p.pdf && p.fulltext && p.pdf !== p.fulltext) actions.append(link("公开全文",p.fulltext));
-    if (hasText(p)) actions.append(link(originalLabel(p),doiURL(p)));
+    if (hasText(p) || p.institutionUrl) actions.append(link(originalLabel(p),doiURL(p)));
+    if (hasText(p) && p.institutionUrl) actions.append(link("通过深大读全文",p.institutionUrl));
     if (p.note) actions.append(link("组会精读笔记",p.note));
     if (p.holdingsLookup) actions.append(link("在深大荔园学术查这篇", p.holdingsLookup));
     if (!hasText(p) && p.workingPaperLeads?.length) {
@@ -300,9 +309,11 @@
     state.page=Math.min(pages,state.page);
     const filtered = state.q || state.journal || state.period || state.topic || state.access;
     const titles = {annual:"导师期刊年度文献", missing:"待查公开全文", weekly:"本周新文", saved:"我的阅读清单", search:filtered ? "检索结果" : "全部文献"};
-    $("results-title").textContent = titles[state.view];
+    const accessTitles = {pdf:"站内 PDF",szu:"深大订阅全文"};
+    $("results-title").textContent = (state.view === "search" && accessTitles[state.access]) || titles[state.view];
     let count = rows.length+" 条";
-    if (state.view === "saved") count += " · 保存在本浏览器";
+    if (state.access === "szu") count += " · 用深大账号认证后，在出版社页面选择 View PDF。";
+    else if (state.view === "saved") count += " · 保存在本浏览器";
     else if (state.view === "weekly") count += " · " + weekRange;
     else if (annualView() && annual) {
       count += " · "+annual.start+" 至 "+annual.end;
@@ -310,6 +321,9 @@
       else count += " · 本站暂未确认公开全文入口";
     }
     $("results-count").textContent = count;
+    if (state.access === "szu") {
+      $("results-count").append(" ",link("校外访问指南","https://www.lib.szu.edu.cn/er/sciencedirect"));
+    }
     $("sort").value = state.sort;
     $("sort").options[0].textContent = annualView() ? "按期刊、日期" : state.view === "weekly" ? "周报顺序" : "推荐顺序";
     $("annual-tools").hidden = !annualView() || !annual;
@@ -409,6 +423,15 @@
     const annualEntry = node("a","","年度目录 "+annual.total+" 条");
     annualEntry.href = "#view=annual";
     $("collection-scope").append("　",annualEntry);
+  }
+  for (const [key,label,count] of [
+    ["pdf","站内 PDF",db.papers.filter(p=>p.pdf).length],
+    ["szu","深大订阅全文",db.papers.filter(p=>p.institutionUrl).length],
+  ]) {
+    if (!count) continue;
+    const entry = node("a","",label+" "+count+" 篇");
+    entry.href = "#access="+key;
+    $("collection-scope").append("　",entry);
   }
   $("results-title").tabIndex=-1;
   document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();});

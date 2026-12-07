@@ -41,8 +41,8 @@ def attachment_url(root, filename, directory, suffix, base):
         return ''
     relpath = Path(filename)
     resolved = (root / relpath).resolve()
-    if (relpath.is_absolute() or '..' in relpath.parts or relpath.suffix != suffix
-            or not resolved.is_relative_to((root / directory).resolve()) or not resolved.is_file()):
+    if (not relpath.is_relative_to(directory) or '..' in relpath.parts or relpath.suffix != suffix
+            or not resolved.is_relative_to(root.resolve() / directory) or not resolved.is_file()):
         raise ValueError(f'Unknown {directory} attachment: {filename!r}')
     return base + quote(relpath.as_posix(), safe='/')
 
@@ -73,6 +73,9 @@ def article(root, tracked, selected=None, *, reviewed=None):
         row['fulltext_url'] = tracked.get('fulltext_url', '')
     row = with_reviewed_fulltext(row, reviewed or {})
     doi = doi_key(row)
+    pdf = attachment_url(root, (selected or {}).get('public_file'), 'papers', '.pdf', './')
+    if pdf and not all(selected.get(field) for field in ('permission', 'attribution', 'license_url')):
+        raise ValueError(f'Missing PDF sharing information for {doi}')
     return {
         'id': row['id'] if selected else hashlib.sha256(doi.encode()).hexdigest()[:20],
         'title': row['title'],
@@ -87,8 +90,9 @@ def article(root, tracked, selected=None, *, reviewed=None):
         'fulltext': public_url(row['fulltext_url']),
         **({'fulltextSource': row['fulltext_source'], 'fulltextVersion': row['fulltext_version']}
            if row.get('fulltext_source') and row.get('fulltext_version') else {}),
-        'pdf': attachment_url(root, row.get('public_file'), 'papers', '.pdf',
-                              f'https://raw.githubusercontent.com/{REPO}/main/'),
+        'pdf': pdf,
+        **({'pdfAttribution': selected['attribution'], 'pdfLicense': selected['permission'],
+            'pdfLicenseUrl': public_url(selected['license_url'])} if pdf else {}),
         'note': attachment_url(root, row.get('note'), 'docs/notes', '.md',
                                f'https://github.com/{REPO}/blob/main/'),
         'source': '精选' if selected else '期刊追踪',
@@ -140,6 +144,8 @@ def add_annual_catalog(root, papers):
             record['wosIndex'] = row['wos_index']
         if row.get('institution_access'):
             record['institutionAccess'] = row['institution_access']
+        if row.get('institution_url'):
+            record['institutionUrl'] = public_url(row['institution_url'])
         url = public_url(row.get('fulltext_url'))
         if url:
             if not record.get('fulltext'):
@@ -190,10 +196,30 @@ def catalog(root):
     }
 
 
+def publish_pdfs(root, output):
+    public_files = {Path(row['public_file']): row for row in read(root / 'data/reading.json')
+                    if row.get('public_file')}
+    destination = output / 'papers'
+    if destination.resolve() == (root / 'papers').resolve() or destination.is_symlink():
+        raise ValueError('PDF output must be separate from the source directory')
+    for existing in destination.rglob('*'):
+        if existing.is_symlink() or (existing.is_file() and existing.relative_to(output) not in public_files):
+            raise ValueError(f'Unlisted file in PDF output: {existing.name}. Use a clean build directory.')
+    for relative, row in public_files.items():
+        # The catalog has already validated that the path belongs to papers/.
+        content = (root / relative).read_bytes()
+        if hashlib.sha256(content).hexdigest() != row.get('sha256'):
+            raise ValueError(f'PDF differs from the reviewed version: {relative}')
+        path = output / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+
 def build(root, output):
     data = catalog(root)
     payload = 'window.LIBRARY_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     output.mkdir(parents=True, exist_ok=True)
+    publish_pdfs(root, output)
     for filename in STATIC_FILES:
         shutil.copyfile(root / 'site' / filename, output / filename)
     (output / 'data.js').write_text(payload, encoding='utf-8')
