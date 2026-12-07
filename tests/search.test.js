@@ -12,6 +12,29 @@ const search = librarySearch.create(
 );
 const matches = (query, paper) => search.score(paper, search.parse(query)) >= 0;
 
+test("Chinese words outside the synonym list can match the translated title or full abstract", () => {
+  const paper = {title:"A field study", titleZh:"错峰挂号的田野研究", abstractZh:"受访者在等候区经历了反复折返。"};
+  for (const query of ["错峰挂号", "反复折返", "错峰挂号 反复折返"]) assert.ok(matches(query,paper));
+  assert.ok(!matches("错峰挂号 橙色长颈鹿",paper));
+  assert.ok(matches("field study",paper));
+  const hits = [];
+  search.score(paper,search.parse("反复折返"),hits);
+  assert.ok(hits.some(evidence => evidence.includes("中文摘要")));
+});
+
+test("abstract-derived keywords are identified separately from translated abstract prose", () => {
+  const paper = {title:"A case study",abstractKeywordsZh:["门诊预约"]};
+  const hits = [];
+  assert.ok(search.score(paper,search.parse("门诊预约"),hits) >= 0);
+  assert.ok(hits.every(hit => hit.includes("摘要关键词")));
+});
+
+test("unquoted Chinese journal aliases can also be searched inside the translated paper", () => {
+  const paper = {journal:"Other Journal",titleZh:"管理科学视角下的创新"};
+  assert.ok(matches("管理科学",paper));
+  assert.ok(!matches("《管理科学》",paper));
+});
+
 test("connected Chinese concepts must both match and can match different metadata fields", () => {
   const paper = {title:"How patients receive a diagnosis", summary:"Researchers compared levels of trust."};
   const hits = [];

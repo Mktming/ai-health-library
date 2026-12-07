@@ -12,7 +12,7 @@ from render import DEFAULT_ROOT, read, reviewed_fulltexts, with_reviewed_fulltex
 
 
 REPO = 'Mktming/aihealth'
-STATIC_FILES = ('index.html', 'style.css', 'search.js', 'app.js')
+STATIC_FILES = ('index.html', 'style.css', 'search.js', 'abstract-reader.js', 'abstract-worker.js', 'app.js')
 LEGACY_ENTRY = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -168,6 +168,54 @@ def add_annual_catalog(root, papers):
     return {'start': manifest['start'], 'end': manifest['end'], 'journals': list(counts.values()), **totals}
 
 
+def load_shards(directory):
+    records = {}
+    for path in sorted(directory.glob('*.json')):
+        for key, record in read(path).items():
+            if key in records:
+                raise ValueError(f'Duplicate record {key} in {path}')
+            records[key] = record
+    return records
+
+
+def current_translation(record, field, original):
+    if not original or not record.get(field + '_zh'):
+        return ''
+    digest = hashlib.sha256(original.encode('utf-8')).hexdigest()
+    return record[field + '_zh'].strip() if digest == record.get(field + '_hash') else ''
+
+
+def add_translations(data, papers):
+    translations = load_shards(data / 'translations')
+    abstracts = load_shards(data / 'abstracts')
+    locations = load_shards(data / 'abstract-locations')
+    keywords = load_shards(data / 'abstract-keywords')
+    for paper in papers:
+        key = paper['doi'] or paper['id']
+        translation = translations.get(key, {})
+        title = current_translation(translation, 'title', paper['title'])
+        if title:
+            paper['titleZh'] = title
+        abstract = abstracts.get(key)
+        if abstract:
+            paper['abstractEn'] = abstract['text']
+            paper['abstractSource'] = abstract['source']
+            paper['abstractUrl'] = public_url(abstract['url'])
+            paper['abstractLicense'] = abstract.get('license', '')
+            paper['abstractLicenseUrl'] = public_url(abstract.get('license_url'))
+            paper['abstractAttribution'] = abstract.get('attribution', '')
+            if body := current_translation(translation, 'abstract', abstract['text']):
+                paper['abstractZh'] = body
+        location = locations.get(key)
+        if location and not paper.get('abstractZh'):
+            paper['abstractLocation'] = {
+                'source': location['source'], 'url': public_url(location['url']),
+                'api_url': public_url(location.get('api_url')),
+            }
+        if keywords.get(key):
+            paper['abstractKeywordsZh'] = keywords[key]
+
+
 def catalog(root):
     data = root / 'data'
     current = read(data / 'current.json')
@@ -184,6 +232,7 @@ def catalog(root):
     annual = add_annual_catalog(root, papers)
     if len({paper['id'] for paper in papers.values()}) != len(papers):
         raise ValueError('Paper IDs must be unique across the library')
+    add_translations(data, papers.values())
     return {
         'asOf': current['as_of'],
         'weekStart': current['window_start'],

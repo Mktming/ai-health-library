@@ -11,6 +11,48 @@ import build_site
 
 
 class PublicSiteTest(unittest.TestCase):
+    def test_bilingual_metadata_is_bound_to_the_current_source_text(self):
+        with TemporaryDirectory() as temp:
+            data = Path(temp)
+            def shard(name, value):
+                directory = data / name
+                directory.mkdir()
+                (directory / '0.json').write_text(json.dumps(value), encoding='utf-8')
+            def digest(text):
+                return hashlib.sha256(text.encode()).hexdigest()
+            published = {'id':'selected-1','doi':'10.1111/a','title':'Access to clinics'}
+            corrected = {'id':'annual-1','doi':'10.1111/b','title':'A corrected title'}
+            no_doi = {'id':'official-only','doi':'','title':'Waiting for care'}
+            abstract = {'text':'We observed outpatient attendance.', 'source':'Journal',
+                        'url':'https://example.org/paper','license':'CC BY 4.0',
+                        'license_url':'https://creativecommons.org/licenses/by/4.0/', 'attribution':'The authors'}
+            shard('abstracts', {'10.1111/a':abstract,'10.1111/b':abstract})
+            shard('translations', {
+                '10.1111/a':{'title_zh':'门诊可及性','title_hash':digest(published['title']),
+                             'abstract_zh':'我们记录了门诊就诊情况。','abstract_hash':digest(abstract['text'])},
+                '10.1111/b':{'title_zh':'旧题','title_hash':digest('An older title'),
+                             'abstract_zh':'旧摘要','abstract_hash':digest('Older abstract')},
+                'official-only':{'title_zh':'等候就医','title_hash':digest(no_doi['title'])}
+            })
+            shard('abstract-locations',{'official-only':{'source':'Crossref','url':'https://example.org/reading',
+                   'api_url':'https://api.crossref.org/works/example', 'text':'Never mirror this source text'}})
+            shard('abstract-keywords',{'official-only':['等候时间']})
+            build_site.add_translations(data,[published,corrected,no_doi])
+            self.assertEqual(published['title'],'Access to clinics')
+            self.assertEqual(published['titleZh'],'门诊可及性')
+            self.assertEqual(published['abstractZh'],'我们记录了门诊就诊情况。')
+            self.assertEqual(published['abstractEn'],abstract['text'])
+            self.assertEqual(published['abstractLicenseUrl'],abstract['license_url'])
+            self.assertEqual(published['abstractAttribution'],abstract['attribution'])
+            self.assertNotIn('titleZh',corrected)
+            self.assertNotIn('abstractZh',corrected)
+            self.assertEqual(corrected['abstractUrl'],abstract['url'])
+            self.assertEqual(no_doi['titleZh'],'等候就医')
+            self.assertEqual(no_doi['abstractKeywordsZh'],['等候时间'])
+            self.assertNotIn('text',no_doi['abstractLocation'])
+            self.assertNotIn('abstractZh',no_doi)
+            self.assertNotIn('abstractEn',no_doi)
+
     def test_annual_catalog_merges_dois_and_exports_only_missing_public_texts(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

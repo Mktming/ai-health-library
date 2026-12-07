@@ -3,6 +3,10 @@
   const db = window.LIBRARY_DATA;
   const $ = id => document.getElementById(id);
   const shelfKey = "ai-health-library.prototype.saved.v1";
+  const languageKey = "ai-health-library.reading-language.v1";
+  let language = "en";
+  try { if (localStorage.getItem(languageKey) === "zh") language = "zh"; } catch {}
+  let openPaper;
   const perPage = 8;
   const weeklyIds = new Set(db.weeklyIds);
   const annual = db.annual;
@@ -209,13 +213,29 @@
     if (p.scope === "related_filtered" && p.source !== "精选") status.push("关键词筛选候选");
     return status.join(" · ");
   }
+  const paperTitle = p => language === "zh" && p.titleZh ? p.titleZh : p.title;
+  const paperAbstract = p => language === "zh" ? p.abstractZh : p.abstractEn;
+  function abstractSnippet(value) {
+    const text = value.replace(/\s+/g," ");
+    const width = language === "zh" ? 118 : 260;
+    if (text.length <= width) return text;
+    // Put an actual abstract match in view even when the abstract is several paragraphs long.
+    const terms = queryTerms.flatMap(term => term.forms || []);
+    const lower = text.toLowerCase();
+    const positions = terms.map(term => lower.indexOf(term)).filter(pos => pos >= 0);
+    const start = positions.length ? Math.max(0, Math.min(text.length-width,Math.min(...positions)-24)) : 0;
+    return (start ? "…" : "")+text.slice(start,start+width)+(start+width < text.length ? "…" : "");
+  }
   function row(p) {
     const article = node("article","paper");
     const main = node("div","paper-main");
     const head = node("h3","paper-heading");
-    const title = button(p.title,"paper-title",()=>showDetail(p));
+    const title = button(paperTitle(p),"paper-title",()=>showDetail(p));
+    title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
+    title.dataset.paper = p.id;
     head.append(title);
-    main.append(head,node("p","paper-meta",authorsLine(p)));
+    main.append(head);
+    main.append(node("p","paper-meta",authorsLine(p)));
     if (/\p{Script=Han}/u.test(state.q)) {
       const hits = [];
       search.score(p,queryTerms,hits);
@@ -223,8 +243,17 @@
     }
     const status = reviewStatus(p);
     if (status) main.append(node("p","paper-status",status));
-    if (p.summary) main.append(node("p","paper-summary",p.summary));
+    if (paperAbstract(p)) {
+      const snippet = node("p","paper-summary",abstractSnippet(paperAbstract(p)));
+      snippet.lang = language === "zh" ? "zh-CN" : "en";
+      main.append(snippet);
+    } else if (language === "zh" && p.abstractKeywordsZh?.length) {
+      main.append(node("p","paper-summary","摘要关键词　"+p.abstractKeywordsZh.join("、")));
+    }
     const acts = node("div","paper-actions");
+    if (p.abstractZh || p.abstractLocation || p.abstractUrl) {
+      acts.append(button("查看摘要","abstract-action",()=>showDetail(p)));
+    }
     const save = button(saved.has(p.id) ? "已加入清单" : "加入清单","save-paper",()=>{storeSaved(p); $("results-list").querySelectorAll(".save-paper").forEach(el => {if (el.dataset.paper===p.id) el.focus();});});
     save.dataset.paper=p.id;
     save.setAttribute("aria-pressed",String(saved.has(p.id)));
@@ -237,14 +266,39 @@
     article.append(main,side);
     return article;
   }
-  function showDetail(p) {
+  function renderDetail(p) {
     const body = $("detail-body");
-    const title = node("h2","detail-title",p.title);
+    const title = node("h2","detail-title",paperTitle(p));
+    title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
     title.id="detail-title";
-    body.replaceChildren(title,node("p","detail-meta",authorsLine(p,100)));
+    body.replaceChildren(title);
+    body.append(node("p","detail-meta",authorsLine(p,Infinity)));
+    if (paperAbstract(p)) {
+      const text = node("p","abstract-text",paperAbstract(p));
+      text.lang = language === "zh" ? "zh-CN" : "en";
+      body.append(node("h3","",language === "zh" ? "中文摘要 · 译文" : "Abstract"),text);
+      const source = node("p","abstract-source");
+      source.append(link("原摘要 · "+p.abstractSource,p.abstractUrl));
+      if (p.abstractLicenseUrl) source.append(" · ",link(p.abstractLicense || "摘要许可",p.abstractLicenseUrl));
+      else if (p.abstractLicense) source.append(" · "+p.abstractLicense);
+      if (p.abstractAttribution) source.append(" · "+p.abstractAttribution);
+      body.append(source);
+    } else if (p.abstractLocation) {
+      const reader = node("section","abstract-reader");
+      body.append(reader);
+      LibraryAbstractReader.mount(reader,p.abstractLocation,{language});
+    } else if (p.abstractUrl) {
+      const source = node("p","abstract-source",language === "zh" ? "中文摘要待翻译。" : "请从来源页查看摘要。");
+      source.append(link("查看原摘要 · "+p.abstractSource,p.abstractUrl));
+      body.append(source);
+    } else {
+      body.append(node("p","abstract-source","暂未收录原摘要。"));
+    }
+    if (language === "zh" && p.abstractKeywordsZh?.length) body.append(node("p","abstract-keywords","摘要关键词　"+p.abstractKeywordsZh.join("、")));
     if (p.label || p.summary) body.append(node("h3","",p.label || "选读理由"));
     if (p.summary) body.append(node("p","",p.summary));
     const dl = node("dl","detail-facts");
+    if (language === "zh" && (p.titleZh || p.abstractZh)) dl.append(node("dt","","中文译文"),node("dd","","机器辅助翻译"));
     const dateLabels = {"published-online":"Crossref 在线发表日期", "published-print":"Crossref 纸本刊期", "published":"Crossref 发表日期", "issued":"Crossref 登记刊期", "AIS eLibrary:online_date":"AIS 官网在线发表日期", "AIS eLibrary:issue-month":"AIS 官网卷期月份"};
     if (p.annualDateSource) dl.append(node("dt","","年度目录日期"),node("dd","",(p.annualDate || p.date)+" · "+(dateLabels[p.annualDateSource] || p.annualDateSource)));
     const source = p.annual && p.source !== "导师期刊年度目录" ? p.source+"、导师期刊年度目录" : p.source;
@@ -269,10 +323,27 @@
       for (const url of p.workingPaperLeads) actions.append(link("工作论文线索（待核）",url));
     }
     body.append(dl,actions);
+  }
+  function showDetail(p) {
+    openPaper = p;
+    renderDetail(p);
     const dlg = $("paper-dialog");
     dlg.setAttribute("aria-labelledby","detail-title");
     dlg.showModal();
     $("close-detail").focus();
+  }
+  function syncLanguageButtons() {
+    document.querySelectorAll("[data-reading-language]").forEach(control => {
+      control.setAttribute("aria-pressed",String(control.dataset.readingLanguage===language));
+    });
+  }
+  function selectLanguage(value) {
+    if (language === value) return;
+    language = value;
+    try { localStorage.setItem(languageKey,value); } catch {}
+    syncLanguageButtons();
+    if (state.view !== "journals") renderSearch();
+    if ($("paper-dialog").open && openPaper) renderDetail(openPaper);
   }
   function empty(container, title, desc, action, cb) {
     const box = node("div","empty");
@@ -396,7 +467,7 @@
     $("search-pane").hidden=journals;
     $("saved-count").textContent=String(saved.size);
     $("query").value=state.q;
-    $("query").placeholder=journals?"中英文刊名或缩写":"中文主题、英文题名、作者、期刊或 DOI";
+    $("query").placeholder=journals?"中英文刊名或缩写":"中英文题名、中文摘要、作者、期刊或 DOI";
     document.querySelectorAll("[data-view]").forEach(el=>{
       if (el.dataset.view===state.view || state.view==="missing" && el.dataset.view==="annual") el.setAttribute("aria-current","page");
       else el.removeAttribute("aria-current");
@@ -409,6 +480,20 @@
   $("search-form").addEventListener("submit",e=>{e.preventDefault();go({q:$("query").value.trim()});});
   $("sort").addEventListener("change",e=>go({sort:e.target.value}));
   $("close-detail").addEventListener("click",()=>$("paper-dialog").close());
+  $("paper-dialog").addEventListener("close",()=>{
+    const opener = [...document.querySelectorAll(".paper-title")].find(el => el.dataset.paper === openPaper?.id);
+    if (opener) opener.focus({preventScroll:true});
+    openPaper = null;
+  });
+  for (const picker of document.querySelectorAll(".language-picker")) {
+    for (const [value,label] of [["en","English"],["zh","中文"]]) {
+      const control = button(label,"language-option",()=>selectLanguage(value));
+      control.dataset.readingLanguage = value;
+      control.lang = value === "zh" ? "zh-CN" : "en";
+      picker.append(control);
+    }
+  }
+  syncLanguageButtons();
   $("paper-dialog").addEventListener("click",e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
   $("mobile-filters").addEventListener("click",()=>{
     const open=$("filter-panel").classList.toggle("is-open");
