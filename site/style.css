@@ -104,9 +104,37 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .empty h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--ink); }
 .empty button { margin-top: 10px; text-decoration: underline; color: var(--blue); }
 #journals-pane, #observations-pane { padding-block: 37px 52px; }
-#observations-pane { width: min(100%,860px); margin-inline: auto; }
-#observations-period, #observations-pane .results-heading a { margin-top: 5px; font-size: .88rem; }
-#observations-period { color: var(--soft); }
+#observations-pane { width: min(100%, 43rem); margin-inline: auto; }
+.observations-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; color: var(--soft); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.observations-header > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem 1rem; }
+.observations-header h2 { font: 650 1rem/1.6 var(--sans); color: var(--ink); }
+#observations-period, .observations-header a { font-size: .85rem; }
+.observation-story { padding-top: clamp(1.3rem, 3vw, 2.2rem); overflow-wrap: break-word; }
+.story-headline { font: 700 clamp(1.8rem, 4vw, 2.65rem)/1.35 var(--reading); letter-spacing: -.025em; text-wrap: balance; }
+.story-lead, .story-paragraph, .story-closing { margin: 1rem 0 0; font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.95; }
+.story-headline + .story-lead { margin-top: 1.25rem; }
+.story-subhead { margin: 2rem 0 .35rem; font: 650 clamp(1.2rem, 2vw, 1.45rem)/1.5 var(--sans); text-wrap: balance; }
+.story-subhead + .story-paragraph { margin-top: .45rem; }
+.story-figure { margin: 1.65rem 0 1.6rem; }
+.story-figure figcaption { font-weight: 650; line-height: 1.5; }
+.story-metrics { margin: .75rem 0 0; }
+.story-metric { position: relative; margin-top: .65rem; }
+.story-metric dt { padding-right: 4rem; color: var(--soft); font-size: .92rem; }
+.story-metric dd { margin: .32rem 0 0; }
+.story-metric-value { position: absolute; right: 0; top: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.story-bar-track { height: .55rem; background: var(--wash); }
+.story-bar { display: block; height: 100%; background: var(--blue); }
+.story-scale { display: flex; justify-content: space-between; margin-top: .18rem; font-size: .75rem; color: var(--soft); }
+.story-paragraph + .story-closing { margin-top: 1.8rem; }
+.story-citation { display: inline-block; vertical-align: super; margin-inline: .12em; padding-inline: .18em; font: 600 .75rem/1.55 var(--sans); color: var(--blue); }
+.story-citation:hover { text-decoration: underline; }
+.story-sources { margin-top: 2.15rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.story-sources h4 { margin: 0; font: 650 1.05rem/1.5 var(--sans); }
+.story-source-list { margin: .65rem 0 0; padding-inline-start: 1.65rem; }
+.story-source-list li { padding-inline-start: .22rem; margin-top: .8rem; }
+.story-source-list li::marker { color: var(--soft); font-size: .9rem; }
+.story-source-list .paper-title { font-size: 1.06rem; }
+.story-source-list .paper-meta { margin-top: .2rem; font-size: .85rem; }
 .observation { padding: 24px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .observation h3 { font: 600 clamp(1.2rem, 2vw, 1.45rem)/1.45 var(--reading); }
 .observation-finding { margin-top: 8px; line-height: 1.8; }

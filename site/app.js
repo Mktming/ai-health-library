@@ -7,6 +7,7 @@
   let language = "en";
   try { if (localStorage.getItem(languageKey) === "zh") language = "zh"; } catch {}
   let openPaper;
+  let detailOpener;
   const perPage = 8;
   const weeklyIds = new Set(db.weeklyIds);
   const annual = db.annual;
@@ -216,7 +217,7 @@
   const paperTitle = p => language === "zh" && p.titleZh ? p.titleZh : p.title;
   const paperAbstract = p => language === "zh" ? p.abstractZh : p.abstractEn;
   function paperButton(p) {
-    const title = button(paperTitle(p),"paper-title",()=>showDetail(p));
+    const title = button(paperTitle(p),"paper-title",event=>showDetail(p,event.currentTarget));
     title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
     title.dataset.paper = p.id;
     return title;
@@ -255,7 +256,7 @@
     }
     const acts = node("div","paper-actions");
     if (p.abstractEn || p.abstractZh || p.abstractLocation || p.abstractUrl) {
-      acts.append(button("查看摘要","abstract-action",()=>showDetail(p)));
+      acts.append(button("查看摘要","abstract-action",event=>showDetail(p,event.currentTarget)));
     }
     const save = button(saved.has(p.id) ? "已加入清单" : "加入清单","save-paper",()=>{storeSaved(p); $("results-list").querySelectorAll(".save-paper").forEach(el => {if (el.dataset.paper===p.id) el.focus();});});
     save.dataset.paper=p.id;
@@ -361,8 +362,9 @@
     }
     body.append(dl,actions);
   }
-  function showDetail(p) {
+  function showDetail(p, opener) {
     openPaper = p;
+    detailOpener = opener;
     renderDetail(p);
     const dlg = $("paper-dialog");
     dlg.setAttribute("aria-labelledby","detail-title");
@@ -379,7 +381,13 @@
     language = value;
     try { localStorage.setItem(languageKey,value); } catch {}
     syncLanguageButtons();
-    if (state.view === "observations") renderObservations();
+    if (state.view === "observations") {
+      for (const title of $("observations-list").querySelectorAll(".paper-title[data-paper]")) {
+        const p = byID.get(title.dataset.paper);
+        title.textContent = paperTitle(p);
+        title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
+      }
+    }
     else if (state.view !== "journals") renderSearch();
     if ($("paper-dialog").open && openPaper) renderDetail(openPaper);
   }
@@ -499,12 +507,83 @@
     }
     if (!rows.length) empty(list,"没有找到这本期刊","可以试试中英文刊名或缩写，或查看导师提供的全部分组。","显示全部期刊",()=>go({view:"journals"},true));
   }
+  function metricFigure(figure) {
+    const chart = node("figure","story-figure");
+    const caption = node("figcaption","",figure.caption);
+    const values = node("dl","story-metrics");
+    for (const {label,value} of figure.metrics) {
+      const row = node("div","story-metric");
+      const track = node("div","story-bar-track");
+      track.setAttribute("aria-hidden","true");
+      const bar = node("span","story-bar");
+      bar.style.width = value+"%";
+      track.append(bar);
+      const result = node("dd","");
+      result.append(node("span","story-metric-value",value+"%"),track);
+      row.append(node("dt","",label),result);
+      values.append(row);
+    }
+    const scale = node("div","story-scale");
+    scale.setAttribute("aria-hidden","true");
+    scale.append(node("span","","0%"),node("span","","100%"));
+    chart.append(caption,values,scale);
+    return chart;
+  }
+  function observationStory(story) {
+    const article = node("article","observation-story");
+    const headline = node("h3","story-headline",story.headline);
+    headline.id = "weekly-headline";
+    article.setAttribute("aria-labelledby",headline.id);
+    article.append(headline);
+    for (const text of story.lead || []) article.append(node("p","story-lead",text));
+    const references = new Map();
+    for (const section of story.sections || []) {
+      const paragraphs = section.paragraphs || [];
+      if (!paragraphs.length) continue;
+      if (section.heading) article.append(node("h4","story-subhead",section.heading));
+      if (section.figure?.metrics?.length) article.append(metricFigure(section.figure));
+      let last;
+      for (const text of paragraphs) {
+        last = node("p","story-paragraph",text);
+        article.append(last);
+      }
+      for (const id of new Set(section.papers || [])) {
+        if (!weeklyIds.has(id) || !byID.has(id)) continue;
+        if (!references.has(id)) references.set(id,references.size+1);
+        const number = references.get(id);
+        const cite = button("["+number+"]","story-citation",event=>showDetail(byID.get(id),event.currentTarget));
+        cite.setAttribute("aria-label","查看第 "+number+" 篇论文详情");
+        last.append(cite);
+      }
+    }
+    for (const text of story.closing || []) article.append(node("p","story-closing",text));
+    if (references.size) {
+      const sources = node("footer","story-sources");
+      const list = node("ol","story-source-list");
+      for (const id of references.keys()) {
+        const p = byID.get(id);
+        const item = node("li","");
+        const meta = node("p","paper-meta",[p.journal,p.date].filter(Boolean).join(" · "));
+        meta.append(" · ",link(originalLabel(p),doiURL(p)));
+        item.append(paperButton(p),meta);
+        list.append(item);
+      }
+      sources.append(node("h4","","文中论文"),list);
+      article.append(sources);
+    }
+    return article;
+  }
   function renderObservations() {
-    const issue = db.weeklyObservation;
-    const items = issue?.weekStart === db.weekStart && issue?.weekEnd === db.weekEnd ? issue.items || [] : [];
-    $("observations-period").textContent = weekRange + (items.length && issue.mode === "automatic" ? " · 按本周题名和可用摘要自动整理" : "");
+    const latest = db.weeklyObservation;
+    const issue = latest?.weekStart === db.weekStart && latest?.weekEnd === db.weekEnd ? latest : null;
+    const items = issue?.items || [];
+    $("observations-period").textContent = weekRange + (issue?.mode === "automatic" && (issue.story?.headline || items.length) ? " · 按本周题名和可用摘要自动整理" : "");
     const list = $("observations-list");
     list.replaceChildren();
+    if (issue?.story?.headline) {
+      list.append(observationStory(issue.story));
+      return;
+    }
     for (const item of items) {
       const papers = [...new Set(item.papers || [])].map(id=>byID.get(id)).filter(Boolean);
       if (!papers.length || !item.title || !item.finding) continue;
@@ -562,9 +641,11 @@
   $("sort").addEventListener("change",e=>go({sort:e.target.value}));
   $("close-detail").addEventListener("click",()=>$("paper-dialog").close());
   $("paper-dialog").addEventListener("close",()=>{
-    const opener = [...document.querySelectorAll(".paper-title")].find(el => el.dataset.paper === openPaper?.id && !el.closest("[hidden]"));
+    const opener = detailOpener?.isConnected && !detailOpener.closest("[hidden]") ? detailOpener :
+      [...document.querySelectorAll(".paper-title")].find(el => el.dataset.paper === openPaper?.id && !el.closest("[hidden]"));
     if (opener) opener.focus({preventScroll:true});
     openPaper = null;
+    detailOpener = null;
   });
   for (const picker of document.querySelectorAll(".language-picker")) {
     for (const [value,label] of [["en","English"],["zh","中文"]]) {
