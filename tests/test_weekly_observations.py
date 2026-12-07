@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
-from weekly_observations import automatic_story, weekly_observation
+from weekly_observations import pick_papers, weekly_observation
 
 
 class WeeklyObservationTest(unittest.TestCase):
@@ -25,8 +25,7 @@ class WeeklyObservationTest(unittest.TestCase):
             self.assertEqual([item['papers'] for item in edition['items']],[['new']])
             following = weekly_observation(root,{**current,'as_of':'2026-12-14'},papers)
             self.assertEqual(following['mode'],'automatic')
-            self.assertEqual(following['items'][0]['papers'],['new'])
-            self.assertIn('1 篇',following['items'][0]['finding'])
+            self.assertEqual([p['id'] for p in following['digest']['papers']],['new'])
             empty = weekly_observation(root,{**current,'papers':[]},papers)
             self.assertFalse(empty['items'])
             self.assertIsNone(empty['story'])
@@ -54,18 +53,41 @@ class WeeklyObservationTest(unittest.TestCase):
             self.assertNotIn('另一种测法',str(amended))
             self.assertNotIn(story['headline'],str(amended))
 
-    def test_evidence_outranks_title_counts_and_stays_attached_to_its_paper(self):
-        week = {i:{'title':'Telemedicine in primary care','id':i} for i in ('a','b','c')}
-        sample = {'title':'Chatbots for health information','titleZh':'健康信息对话助手','id':'d',
-                  'abstractLicenseUrl':'https://creativecommons.org/licenses/by/4.0/',
-                  'abstractEn':'Methods We assigned a scenario. Results Participants reported an intention.',
-                  'abstractZh':'方法 参与者阅读模拟对话。结果 参与者报告了向医生咨询的意愿。'}
-        week['d'] = sample
-        week['other'] = {**sample,'id':'other','title':'Retraction: Chatbots for medical advice'}
-        story = automatic_story(week)
-        self.assertEqual(story['headline'],'健康对话助手')
-        self.assertEqual(story['sections'][0]['papers'],['d'])
-        self.assertIn('参与者报告了向医生咨询的意愿。',str(story))
-        del sample['abstractLicenseUrl']
-        self.assertNotIn('向医生咨询的意愿',str(automatic_story(week)))
-        self.assertIsNone(automatic_story({'old':week['other']}))
+    def test_five_weekly_picks_exclude_retractions_and_unrelated_items(self):
+        week = {str(i):{'id':str(i),'title':'Telemedicine in primary care','date':'2026-12-07'}
+                for i in range(8)}
+        week['x'] = {'id':'x','title':'Retraction: Telemedicine in primary care'}
+        week['y'] = {'id':'y','title':'Market returns and advertising'}
+        week['z'] = {'id':'z','title':'Randomized trial of clinical AI for diagnosis',
+                     'titleZh':'临床 AI 随机试验','abstractLicenseUrl':'https://creativecommons.org/licenses/by/4.0/',
+                     'abstractZh':'方法 人工复核。结果 研究人员报告了用药差异。'}
+        picks = pick_papers(week)
+        self.assertEqual(len(picks),5)
+        self.assertEqual(picks[0]['id'],'z')
+        self.assertIn('研究人员报告了用药差异。',picks[0]['body'])
+        self.assertFalse({'x','y'} & {p['id'] for p in picks})
+        del week['z']['abstractLicenseUrl']
+        self.assertFalse(any(p['body'] for p in pick_papers(week)))
+
+    def test_editorial_digest_deduplicates_and_keeps_only_sources_from_the_issue(self):
+        current = {'as_of':'2026-12-07','window_start':'2026-12-01','window_end':'2026-12-07',
+                   'papers':[{'doi':'10/a'},{'doi':'10/b'}]}
+        papers = {key:{'id':key,'title':'Clinical AI in primary care'} for key in ('10/a','10/b','10/old')}
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for sub in ('weekly-observations','weekly-news'):
+                (root/'data'/sub).mkdir(parents=True)
+            def put(sub, body):
+                (root/'data'/sub/'2026-12-07.json').write_text(json.dumps(body))
+            def entry(key):
+                return {'doi':key,'heading':'这篇说了什么','body':'这是一段简短的编辑稿。'}
+            put('weekly-observations',{'papers':[entry('10/a'),entry('10/a'),entry('10/old')]})
+            news = {'date':'2026-12-04','region':'国内','source':'来源','url':'https://example.org/item',
+                    'heading':'新闻题名','body':'说明'}
+            put('weekly-news',{'news':[news,news,{**news,'date':'2026-11-26','url':'https://example.org/old'}]})
+            digest = weekly_observation(root,current,papers)['digest']
+            self.assertEqual([item['id'] for item in digest['papers']],['10/a','10/b'])
+            self.assertEqual(digest['news'],[news])
+            put('weekly-news',{'news':[{**news,'url':'javascript:alert(1)'}]})
+            with self.assertRaises(ValueError):
+                weekly_observation(root,current,papers)

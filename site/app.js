@@ -236,9 +236,7 @@
     return status.join(" · ");
   }
   function citationLabel(p) {
-    if (p.citationCount == null) return "Crossref 暂无被引数据";
-    const date = p.citationCheckedAt ? " · 更新于 " + p.citationCheckedAt : "";
-    return "Crossref 被引 " + p.citationCount.toLocaleString("zh-CN") + " 次" + date;
+    return p.citationCount == null ? "暂无被引数据" : "被引 " + p.citationCount.toLocaleString("zh-CN") + " 次";
   }
   const paperTitle = p => language === "zh" && p.titleZh ? p.titleZh : p.title;
   const paperAbstract = p => language === "zh" ? p.abstractZh : p.abstractEn;
@@ -359,7 +357,8 @@
     if (p.label || p.summary) body.append(node("h3","",p.label || "选读理由"));
     if (p.summary) body.append(node("p","",p.summary));
     const dl = node("dl","detail-facts");
-    dl.append(node("dt","","被引次数"),node("dd","",citationLabel(p)));
+    const citationDate = p.citationCheckedAt ? " · 更新于 " + p.citationCheckedAt : "";
+    dl.append(node("dt","","被引次数"),node("dd","","Crossref · " + citationLabel(p) + citationDate));
     if (language === "zh" && (p.titleZh || p.abstractZh)) dl.append(node("dt","","中文译文"),node("dd","","机器辅助翻译"));
     const dateLabels = {"published-online":"Crossref 在线发表日期", "published-print":"Crossref 纸本刊期", "published":"Crossref 发表日期", "issued":"Crossref 登记刊期", "AIS eLibrary:online_date":"AIS 官网在线发表日期", "AIS eLibrary:issue-month":"AIS 官网卷期月份"};
     if (p.annualDateSource) dl.append(node("dt","","年度目录日期"),node("dd","",(p.annualDate || p.date)+" · "+(dateLabels[p.annualDateSource] || p.annualDateSource)));
@@ -590,13 +589,54 @@
     }
     return article;
   }
+  function digestSection(title, entries, paperSection) {
+    const section = node("section","weekly-picks");
+    section.append(node("h2","",title));
+    if (!entries.length) {
+      section.append(node("p","digest-meta",paperSection ? "本周暂无入选论文。" : "本周暂无已核实的新闻。"));
+      return section;
+    }
+    const list = node("ol","digest-list");
+    for (const entry of entries) {
+      const paper = paperSection ? byID.get(entry.id) : null;
+      if (paperSection && !paper) continue;
+      const item = node("li","");
+      const heading = node("h3","");
+      heading.append(paper ? button(entry.heading,"",event => showDetail(paper,event.currentTarget))
+                           : link(entry.heading,entry.url));
+      item.append(heading);
+      if (entry.body) item.append(node("p","digest-copy",entry.body));
+      const meta = node("p","digest-meta");
+      if (paper) {
+        meta.append(paper.journal+" · "+paper.date+" · ",link("论文原文",doiURL(paper)));
+      } else {
+        meta.append(entry.region+" · "+entry.date+" · ",link(entry.source,entry.url));
+      }
+      item.append(meta);
+      list.append(item);
+    }
+    section.append(list);
+    if (!paperSection) {
+      const missingRegion = ["国内","海外"].find(region => !entries.some(item => item.region === region));
+      if (missingRegion || entries.length < 5) {
+        const coverage = missingRegion ? missingRegion+"报道仍待核实。" : "";
+        section.append(node("p","digest-meta","本期已核实 "+entries.length+" 条新闻。"+coverage));
+      }
+    }
+    return section;
+  }
   function renderObservations() {
     const latest = db.weeklyObservation;
     const issue = latest?.weekStart === db.weekStart && latest?.weekEnd === db.weekEnd ? latest : null;
     const items = issue?.items || [];
-    $("observations-period").textContent = weekRange + (issue?.mode === "automatic" && (issue.story?.headline || items.length) ? " · 按本周题名和可用摘要自动整理" : "");
+    $("observations-period").textContent = weekRange;
     const list = $("observations-list");
     list.replaceChildren();
+    if (issue?.digest) {
+      list.append(digestSection("这周值得读的论文",issue.digest.papers,true),
+                  digestSection("国内外医疗 AI 新闻",issue.digest.news,false));
+      return;
+    }
     if (issue?.story?.headline) {
       list.append(observationStory(issue.story));
       return;

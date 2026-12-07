@@ -1,109 +1,82 @@
-"""Build this week's reading notes using only papers in the published issue."""
+"""Select the issue's papers and attach news published in the same week."""
 import json
 import re
+from datetime import date
+from urllib.parse import urlsplit
 
 
-# Questions for the group. They describe possible comparisons, not findings
-# attributed to the papers returned by a topic match.
-TOPICS = [
-    ('健康对话助手', r'\b(chatbots?|conversational (agents?|assistants?)|chatgpt)\b',
-     '在回答内容相同的情况下，解释为什么建议就医，会改变用户对这条建议的理解吗？'),
-    ('临床模型的外部验证', r'\b(external validation|externally validated|external evaluation)\b',
-     '同一个模型换到另一家医院后，哪些患者的预测误差变化最大？'),
-    ('远程医疗和居家照护', r'\b(telemedicine|telehealth|virtual wards?|hospital at home|remote patient monitoring)\b',
-     '把哪些环节放到家里能减少往返就医，又能让需要面诊的人及时就诊？'),
-    ('可穿戴设备与健康监测', r'\b(wearables?|smartwatches?|activity trackers?)\b',
-     '在家连续佩戴几周后，哪些人更容易中断使用？这会怎样改变监测结果？'),
-    ('健康数据的隐私', r'\b(privacy|informed consent|data sharing)\b',
-     '把收集什么数据、由谁使用解释清楚后，用户授权或撤回授权的选择会怎样变化？'),
-    ('医疗人工智能的公平性', r'\b(algorithmic bias|health equity|health disparities|fairness)\b',
-     '按语言、年龄或就医条件分组后，哪些差异仍然存在？'),
-    ('健康干预与行为改变', r'\b(behavior change|behaviour change|physical activity|leaderboards?|medication adherence)\b',
-     '短期报告的意愿与几周后实际记录的行为是否一致？'),
-    ('临床工作中的 AI 工具', r'\b(clinical workflows?|(?:clinical|diagnostic) decision support|clinician[- ]ai|ai[- ]clinician|ambient scribes?)\b',
-     '工具进入门诊后，医生会采纳哪些建议，又会把哪些建议退回去重新核对？'),
-]
+# Prefer practical questions with published evidence; balance themes among the five picks.
+THEMES = {
+    '沟通': r'chatgpt|chatbots?|conversational|health literacy|communication|shared decision',
+    '诊疗': r'diagnos|screening|clinical decision|detection|treatment|prescri|medication',
+    '就医服务': r'clinical workflow|clinician|electronic health record|medical scribe|health service',
+    '日常健康': r'wearable|mobile app|digital intervention|telehealth|telemedicine|remote monitor|physical activity',
+    '安全与公平': r'algorithmic bias|safety|fairness|privacy|disparit|accessibility',
+}
+AI = re.compile(r'\b(?:ai|artificial intelligence|machine learning|deep learning|large language models?|generative|chatgpt)\b',re.I)
+HEALTH = re.compile(r'patient|clinic|medic|health|disease|therap|hospital|care|diagnos|screening|nurs|cancer',re.I)
+DESIGN = re.compile(r'randomi[sz]ed|prospective|external validation|pragmatic|clinical trial|real.world|interview|qualitative',re.I)
+SKIP = re.compile(r'^(?:correction|erratum|retraction|withdrawn|editorial[: ]|corrigendum)|\b(?:study protocol|protocol for)\b',re.I)
 
 
-def abstract_evidence(paper):
-    """Read complete sentences from separately labeled, licensed passages."""
-    passages = {}
-    if not paper.get('abstractLicenseUrl'):
-        return passages
-    for en, zh in [('Results?', '结果'), ('Conclusions?', '结论')]:
-        if not re.search(rf'(?:^|[.。!?]\s+|\n)\s*{en}(?:\s|:)', paper.get('abstractEn', ''), re.I):
+def pick_papers(week):
+    choices = []
+    for paper in week.values():
+        title = paper['title']
+        if SKIP.search(title):
             continue
-        match = re.search(rf'(?:^|[。！？\n]|\s){zh}[：:\s]+([^。！？\n]{{10,210}}[。！？])',
-                          paper.get('abstractZh', ''))
-        if match:
-            passages[zh] = match[1].strip()
-    return passages
+        themes = [label for label,pattern in THEMES.items() if re.search(pattern,title,re.I)]
+        context = title + ' ' + paper.get('journal','')
+        if not HEALTH.search(context) or not (themes or AI.search(title)):
+            continue
+        if not themes:
+            themes = ['其他医疗 AI']
+        body = paper.get('abstractGuide',{}).get('zh',{}).get('take','')
+        if not body and paper.get('abstractLicenseUrl'):
+            # Only use a complete result sentence from a structured, available Chinese abstract.
+            result = re.search(r'(?:^|[。！？\n]\s*)(?:结果|主要结果)[：:\s]+([^。！？\n]{8,145}[。！？])',
+                               paper.get('abstractZh',''))
+            if result:
+                body = result[1].strip()
+        score = 3 * bool(AI.search(title)) + 3 * bool(body) + 2 * bool(DESIGN.search(title))
+        choices.append((paper,themes,body,score))
+    picks = []
+    used_themes = set()
+    def priority(item):
+        paper, themes, _, score = item
+        return (score + 3 * any(label not in used_themes for label in themes),
+                paper.get('date',''),paper['id'])
+
+    while choices and len(picks) < 5:
+        choice = max(choices,key=priority)
+        choices.remove(choice)
+        paper, themes, body, _ = choice
+        used_themes.update(themes)
+        picks.append({'id':paper['id'], 'heading':paper.get('titleZh') or paper['title'], 'body':body})
+    return picks
 
 
-GENERIC = {'人工智能','大语言模型','机器学习','深度学习','数字健康','系统综述','荟萃分析',
-           '外部验证','真实世界','临床试验','研究结果','统计分析','不确定性'}
-
-
-def recurring_topics(papers):
-    # A keyword alone could describe a method in passing, so at least one
-    # title must also name the subject.
-    mentions = {}
-    for paper in papers:
-        for key in set(paper.get('abstractKeywordsZh', [])):
-            if key not in GENERIC and re.fullmatch(r'[\u3400-\u9fff]{4,12}', key):
-                mentions.setdefault(key, []).append(paper)
-    for key, records in sorted(mentions.items()):
-        if len(records) >= 3 and any(key in p.get('titleZh', '') for p in records):
-            yield key, f'涉及“{key}”的这些论文各自衡量了什么？哪些结果值得换一个人群再测一次？', records
-
-
-def automatic_story(week):
-    papers = [p for p in week.values() if not re.match(r'^(Correction|Retraction|Erratum)\b',p['title'],re.I)]
-    if not papers:
-        return None
-    evidence = {paper['id']: abstract_evidence(paper) for paper in papers}
-    candidates = []
-    for title, pattern, question in TOPICS:
-        matched = [p for p in papers if re.search(pattern, p['title'], re.I)]
-        if matched:
-            candidates.append((title, question, matched))
-    candidates.extend(recurring_topics(papers))
-    # A paper with a quotable abstract can anchor an issue even if its topic
-    # is new to the library. This also avoids elevating title counts to findings.
-    for p in papers:
-        if evidence[p['id']]:
-            candidates.append((p.get('titleZh') or p['title'], '', [p]))
-    if not candidates:
-        return None
-
-    def strength(candidate):
-        matched = candidate[2]
-        return (min(2, sum(bool(evidence[p['id']]) for p in matched)), len(matched))
-
-    title, question, matched = max(candidates, key=strength)
-    matched = sorted(matched, key=lambda p:(not bool(evidence[p['id']]), p['id']))
-    lead = [f'这一周，{len(matched)} 篇新文谈到了{title}。'] if question else []
-    selected = matched[:2]
-    if not any(evidence[p['id']] for p in selected):
-        names = '和'.join('《' + (p.get('titleZh') or p['title']) + '》' for p in selected)
-        return {'headline':title, 'lead':lead,
-                'sections':[{'heading':'', 'paragraphs':[f'可以从{names}读起。'],
-                             'papers':[p['id'] for p in selected]}], 'closing':[question]}
-    sections = []
-    for paper in selected:
-        name = paper.get('titleZh') or paper['title']
-        quotes = evidence[paper['id']]
-        attribution = f'《{name}》的作者' if title != name else '作者'
-        paragraphs = []
-        if quotes.get('结果'):
-            paragraphs.append(f'{attribution}在摘要中报告，“{quotes["结果"]}”')
-        if quotes.get('结论'):
-            intro = '在摘要结尾，作者写道' if paragraphs else f'{attribution}写道'
-            paragraphs.append(f'{intro}，“{quotes["结论"]}”')
-        if not paragraphs:
-            paragraphs.append(f'同一话题下，本周还可以读到《{name}》。')
-        sections.append({'heading':'', 'paragraphs':paragraphs, 'papers':[paper['id']]})
-    return {'headline': title, 'lead':lead, 'sections':sections, 'closing':[question] if question else []}
+def issue_news(root, current):
+    path = root / 'data/weekly-news' / (current['as_of'] + '.json')
+    if not path.exists():
+        return []
+    results = []
+    links = set()
+    for item in json.loads(path.read_text(encoding='utf-8'))['news']:
+        day = date.fromisoformat(item['date']).isoformat()
+        url = urlsplit(item['url'])
+        if not (current['window_start'] <= day <= current['window_end']):
+            continue
+        if url.scheme != 'https' or not url.hostname or url.username is not None:
+            raise ValueError('Expected a public HTTPS news source')
+        if item['url'] in links:
+            continue
+        if item['region'] not in ('国内','海外') or not all(
+                isinstance(item[k],str) and item[k].strip() for k in ('source','heading','body')):
+            raise ValueError('Weekly news needs a region, source and copy')
+        results.append({k:item[k] for k in ('date','region','source','url','heading','body')})
+        links.add(item['url'])
+    return results[:5]
 
 
 def resolve_references(dois, week):
@@ -154,7 +127,22 @@ def weekly_observation(root, current, papers):
                 items.append({k:v for k,v in item.items() if k != 'dois'} | {'papers':refs})
         if items:
             return issue | {'mode':'editorial', 'items':items, 'story':None}
-    story = editorial_story(edition, week) if isinstance(edition, dict) else None
-    mode = 'editorial' if story else 'automatic'
-    story = story or automatic_story(week)
-    return issue | {'mode':mode, 'items':legacy_items(story), 'story':story}
+    if isinstance(edition, dict) and 'sections' in edition:
+        story = editorial_story(edition, week)
+        if story:
+            return issue | {'mode':'editorial', 'items':legacy_items(story), 'story':story}
+
+    picks = []
+    used = set()
+    if isinstance(edition, dict):
+        for item in edition.get('papers',[]):
+            key = item['doi'].strip().casefold()
+            if key in week and key not in used:
+                picks.append({'id':week[key]['id'], 'heading':item['heading'], 'body':item['body']})
+                used.add(key)
+    # Refill any slots left by corrected publication dates using only this edition's papers.
+    existing_ids = {p['id'] for p in picks}
+    if len(picks) < 5:
+        picks.extend(p for p in pick_papers(week) if p['id'] not in existing_ids)
+    return issue | {'mode':'editorial' if used else 'automatic', 'items':[], 'story':None,
+                    'digest':{'papers':picks[:5], 'news':issue_news(root,current)}}

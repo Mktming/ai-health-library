@@ -59,6 +59,13 @@ jobs:
           python -m pip install -r scripts/translation-requirements.txt
           python scripts/translate_library.py --hymt --prefer-hymt-abstracts --allow-review --issues data/translation-review.json
           python scripts/index_abstract_keywords.py --private "$RUNNER_TEMP/aihealth-abstracts"
+      - name: 选取当周的国内外医疗 AI 新闻
+        id: health_news
+        continue-on-error: true
+        run: python scripts/update_health_news.py --hymt
+      - name: 记录新闻来源的异常
+        if: steps.health_news.outcome == 'failure'
+        run: echo "::warning::本周新闻来源未能全部核实，请在周刊编辑时补查。"
       - name: 刷新期刊目录、周报与精读入口
         run: python3 scripts/render.py
       - name: 提交本次完整更新
