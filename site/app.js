@@ -681,19 +681,9 @@
     $("mobile-filters").setAttribute("aria-expanded",String(open));
   });
   $("catalog-date").textContent = "目录更新于 " + db.asOf;
-  $("collection-scope").textContent = "共收录 "+db.papers.length+" 条文献。";
-  const weekEntry = node("a","","查看本周 "+weeklyIds.size+" 条新文");
-  weekEntry.href = "#view=weekly";
-  $("collection-scope").append(" ",weekEntry);
   if (annual) {
     $("annual-methods").href += "/" + encodeURIComponent(annual.end);
     $("annual-coverage").textContent = "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。期刊沿用导师分组，同一本期刊可属于多个分组。";
-  }
-  const pdfCount = db.papers.filter(p => p.pdf).length;
-  if (pdfCount) {
-    const entry = node("a","","站内 PDF "+pdfCount+" 篇");
-    entry.href = "#access=pdf";
-    $("collection-scope").append("　",entry);
   }
   $("results-title").tabIndex=-1;
   document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();});
