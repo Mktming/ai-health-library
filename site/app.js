@@ -145,36 +145,79 @@
     cachedRows = rows.map(x => x.p);
     return cachedRows;
   }
-  function selector(key, title, options) {
-    const wrap = node("div","filter-group");
-    const caption = node("label","filter-label",title);
-    const sel = node("select","filter-select");
-    sel.id = key;
-    caption.htmlFor = key;
-    for (const [value,label] of options) {
-      const opt = node("option","",label);
-      opt.value = value;
-      sel.append(opt);
+  const filterTrigger = $("filter-trigger");
+  const filterPopup = $("filters");
+  const categoryMenu = $("filter-categories");
+  const optionMenu = $("filter-options");
+
+  function closeOptions() {
+    const category = categoryMenu.querySelector('[aria-expanded="true"]');
+    category?.setAttribute("aria-expanded","false");
+    optionMenu.hidden = true;
+    return category;
+  }
+  function closeFilters() {
+    closeOptions();
+    filterPopup.hidden = true;
+    filterTrigger.setAttribute("aria-expanded","false");
+  }
+  function categoryButton(key, title, options) {
+    const category = button(title,"filter-category",() => openOptions(true));
+    category.tabIndex = -1;
+    category.setAttribute("role","menuitem");
+    category.setAttribute("aria-haspopup","menu");
+    category.setAttribute("aria-controls","filter-options");
+    category.setAttribute("aria-expanded","false");
+    category.dataset.active = String(Boolean(state[key]));
+    category.addEventListener("pointerenter",event => {
+      if (event.pointerType === "mouse" && window.matchMedia("(min-width: 681px) and (hover: hover)").matches) {
+        category.focus({preventScroll:true});
+        openOptions(false);
+      }
+    });
+    function openOptions(focusOption) {
+      if (category.getAttribute("aria-expanded") === "false") {
+        closeOptions();
+        category.setAttribute("aria-expanded","true");
+        const back = button("返回筛选","filter-back",() => {closeOptions(); category.focus();});
+        back.setAttribute("role","menuitem");
+        back.tabIndex = -1;
+        const choices = options.map(([value,label]) => {
+          const choice = button(label,"filter-option",() => {
+            go({[key]:value});
+            filterTrigger.focus({preventScroll:true});
+          });
+          choice.tabIndex = -1;
+          choice.setAttribute("role","menuitemradio");
+          choice.setAttribute("aria-checked",String(value === state[key]));
+          return choice;
+        });
+        optionMenu.setAttribute("aria-label",title);
+        optionMenu.replaceChildren(back,...choices);
+        filterPopup.style.setProperty("--flyout-top", category.offsetTop + "px");
+        optionMenu.hidden = false;
+        optionMenu.scrollTop = 0;
+        const checked = optionMenu.querySelector('[aria-checked="true"]');
+        if (checked) optionMenu.scrollTop = Math.max(0,checked.offsetTop - optionMenu.clientHeight / 2);
+      }
+      if (focusOption) (optionMenu.querySelector('[aria-checked="true"]') || optionMenu.querySelector(".filter-option")).focus();
     }
-    sel.value = state[key];
-    sel.addEventListener("change",() => {go({[key]:sel.value}); $(key)?.focus();});
-    wrap.append(caption,sel);
-    return wrap;
+    return category;
   }
   function filters() {
     const journals = [...(annualView() ? annualJournals : allJournals)];
     if (state.journal && !journals.includes(state.journal)) journals.push(state.journal);
     const topics = [...new Set(db.topics.filter(Boolean))];
     const dateSelect = annualView()
-      ? selector("month","发表月份",[["","全部月份"],...annualMonths.map(m=>[m,m])])
-      : selector("period","发表时间",[["","不限时间"],["year","近一年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]);
+      ? categoryButton("month","发表月份",[["","全部月份"],...annualMonths.map(m=>[m,m])])
+      : categoryButton("period","发表时间",[["","不限时间"],["year","近一年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]);
     const controls = [
       dateSelect,
-      selector("journal","期刊",[["","全部期刊"],...journals.map(t=>[t,t])]),
+      categoryButton("journal","期刊",[["","全部期刊"],...journals.map(t=>[t,t])]),
     ];
-    if (!annualView()) controls.push(selector("topic","研究专题",[["","全部专题"],...topics.map(t=>[t,t])]));
-    if (state.view !== "missing") controls.push(selector("access","全文入口",[["","不限类型"],["text","有公开全文"],["pdf","站内 PDF"],["szu","深大订阅全文"],["doi","待查公开全文"]]));
-    $("filters").replaceChildren(...controls);
+    if (!annualView()) controls.push(categoryButton("topic","研究专题",[["","全部专题"],...topics.map(t=>[t,t])]));
+    if (state.view !== "missing") controls.push(categoryButton("access","全文入口",[["","不限类型"],["text","有公开全文"],["pdf","站内 PDF"],["szu","深大订阅全文"],["doi","待查公开全文"]]));
+    categoryMenu.replaceChildren(...controls);
     const chips = $("active-filters");
     chips.replaceChildren();
     const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有公开全文",pdf:"站内 PDF",szu:"深大订阅全文",doi:"待查公开全文"}[state.access]};
@@ -587,6 +630,7 @@
     }
   }
   function render() {
+    closeFilters();
     const journals = state.view==="journals";
     const observations = state.view==="observations";
     $("journals-pane").hidden=!journals;
@@ -628,9 +672,56 @@
   }
   syncLanguageButtons();
   $("paper-dialog").addEventListener("click",e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close();}});
-  $("mobile-filters").addEventListener("click",()=>{
-    const open=$("filter-panel").classList.toggle("is-open");
-    $("mobile-filters").setAttribute("aria-expanded",String(open));
+  function openFilters(last = false) {
+    filterPopup.hidden = false;
+    filterTrigger.setAttribute("aria-expanded","true");
+    (last ? categoryMenu.lastElementChild : categoryMenu.firstElementChild)?.focus();
+  }
+  filterTrigger.addEventListener("click",() => filterPopup.hidden ? openFilters() : closeFilters());
+  filterTrigger.addEventListener("keydown",event => {
+    if (event.key === "Escape") closeFilters();
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    openFilters(event.key === "ArrowUp");
+  });
+  filterPopup.addEventListener("keydown",event => {
+    const item = event.target.closest("button");
+    if (!item) return;
+    const inOptions = optionMenu.contains(item);
+    if (event.key === "Escape" || event.key === "ArrowLeft" && !optionMenu.hidden) {
+      event.preventDefault();
+      if (!optionMenu.hidden) closeOptions()?.focus();
+      else {closeFilters(); filterTrigger.focus();}
+      return;
+    }
+    if (event.key === "ArrowRight" && !inOptions) {
+      event.preventDefault();
+      item.click();
+      return;
+    }
+    const items = [...item.parentElement.children].filter(el => el.getClientRects().length);
+    const index = items.indexOf(item);
+    let next;
+    switch (event.key) {
+      case "ArrowDown": next = items[(index + 1) % items.length]; break;
+      case "ArrowUp": next = items[(index + items.length - 1) % items.length]; break;
+      case "Home": next = items[0]; break;
+      case "End": next = items.at(-1); break;
+      default:
+        if (event.key.length !== 1 || !event.key.trim() || event.altKey || event.ctrlKey || event.metaKey) return;
+        next = [...items.slice(index + 1),...items.slice(0,index + 1)].find(el => el.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+    }
+    if (next) {
+      event.preventDefault();
+      if (!inOptions) closeOptions();
+      next.focus();
+    }
+  });
+  document.addEventListener("pointerdown",event => {
+    if (!filterPopup.hidden && !$("filter-panel").contains(event.target)) closeFilters();
+  });
+  $("filter-panel").addEventListener("focusout",event => {
+    if (event.relatedTarget && !$("filter-panel").contains(event.relatedTarget)) closeFilters();
   });
   $("catalog-date").textContent = "目录更新于 " + db.asOf;
   if (annual) {

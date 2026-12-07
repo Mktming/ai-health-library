@@ -9,12 +9,12 @@
   <title>AI 健康文献库</title>
   <link rel="icon" type="image/png" sizes="32x32" href="health-flower-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="health-flower.svg">
-  <link rel="stylesheet" href="style.css?v=filter-rail">
+  <link rel="stylesheet" href="style.css?v=filter-menu">
   <script src="data.js?v=reviewed-issue" defer></script>
   <script src="search.js?v=translations" defer></script>
   <script src="ranking.js?v=1" defer></script>
   <script src="abstract-reader.js" defer></script>
-  <script src="app.js?v=reviewed-issue" defer></script>
+  <script src="app.js?v=filter-menu" defer></script>
 </head>
 <body>
   <template id="save-heart">
@@ -59,16 +59,19 @@
     <noscript><p>请启用 JavaScript 使用搜索和筛选，或直接打开<a href="https://github.com/Mktming/aihealth">期刊目录与周报</a>。</p></noscript>
     <section id="search-pane" aria-labelledby="results-title">
       <div class="search-layout">
-        <aside class="filter-panel" id="filter-panel" aria-label="文献筛选条件">
-          <h2 class="filter-title"><span class="filter-glyph" aria-hidden="true"></span>筛选文献</h2>
-          <button type="button" id="mobile-filters" aria-expanded="false" aria-controls="filters">
-            <span class="filter-glyph" aria-hidden="true"></span>筛选条件
-          </button>
-          <div id="filters"></div>
-        </aside>
         <div class="results-column">
           <div class="results-heading">
-            <div><h2 id="results-title">文献检索</h2><p id="results-count" aria-live="polite"></p></div>
+            <h2 id="results-title">文献检索</h2>
+            <p id="results-count" aria-live="polite"></p>
+          </div>
+          <div class="results-tools">
+            <div id="filter-panel">
+              <button type="button" id="filter-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="filter-categories">筛选</button>
+              <div id="filters" hidden>
+                <div id="filter-categories" role="menu" aria-label="筛选类别"></div>
+                <div id="filter-options" role="menu" aria-label="筛选选项" hidden></div>
+              </div>
+            </div>
             <label class="sort-control" for="sort"><span>排序</span>
               <select id="sort"><option value="recommended">猜你喜欢</option><option value="new">最新发表</option><option value="cited">最多引用</option></select>
             </label>
