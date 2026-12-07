@@ -576,6 +576,8 @@
 
     for (const section of feature.sections) {
       article.append(node("h3","story-subhead",section.heading));
+      const sectionPaper = byID.get(section.paper);
+      if (sectionPaper) article.append(node("p","story-byline",authorsLine(sectionPaper)));
       for (const paragraph of section.paragraphs) {
         const p = node("p","story-paragraph",paragraph.text);
         for (const key of new Set(paragraph.sources)) {

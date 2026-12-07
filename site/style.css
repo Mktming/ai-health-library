@@ -130,8 +130,11 @@ main { flex: 1; }
 .empty h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--ink); }
 .empty button { margin-top: 10px; text-decoration: underline; color: var(--blue); }
 #journals-pane, #observations-pane { padding-block: 37px 52px; }
-#observations-pane { width: min(100%, 43rem); margin-inline: auto; }
-#observations-period { color: var(--soft); font-size: .85rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#observations-pane {
+  width: min(100%, 43rem); margin-inline: auto; color: #000;
+  --ink: #000; --soft: #000; --blue: #000; --blue-hover: #000; --green: #000;
+}
+#observations-period { font-size: .85rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .weekly-picks { margin-top: 1.65rem; }
 .weekly-picks h2 { font: 650 clamp(1.4rem, 3vw, 1.8rem)/1.35 var(--sans); }
 .digest-list { padding-left: 1.6rem; margin: .35rem 0 0; }
@@ -142,11 +145,13 @@ main { flex: 1; }
 .digest-list h3 :is(button,a):hover { color: var(--blue); text-decoration: underline; }
 .digest-copy { margin-top: .4rem; line-height: 1.8; }
 .digest-meta { margin-top: .4rem; font-size: .84rem; color: var(--soft); }
-.observation-story { padding-top: clamp(1.3rem, 3vw, 2.2rem); overflow-wrap: break-word; }
-.story-headline { font: 700 clamp(1.8rem, 4vw, 2.65rem)/1.35 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
+.observation-story { padding-top: clamp(1.05rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
+.story-headline { font: 700 clamp(1.25rem, 1.05rem + .7vw, 1.5rem)/1.45 var(--sans); text-wrap: balance; }
 .story-lead, .story-paragraph, .story-closing { margin: 1rem 0 0; font-size: clamp(1rem, 1.5vw, 1.075rem); line-height: 1.95; }
 .story-headline + .story-lead { margin-top: 1.25rem; }
-.story-subhead { margin: 2rem 0 .35rem; font: 650 clamp(1.2rem, 2vw, 1.45rem)/1.5 var(--sans); text-wrap: balance; }
+.story-subhead { margin: 2rem 0 .35rem; font: 650 clamp(1.05rem, 1rem + .25vw, 1.125rem)/1.55 var(--sans); }
+.story-byline { margin-top: .25rem; font-size: .875rem; line-height: 1.6; }
+.story-byline + .story-paragraph { margin-top: .65rem; }
 .story-subhead + .story-paragraph { margin-top: .45rem; }
 .story-figure { margin: 1.65rem 0 1.6rem; }
 .story-figure figcaption { font-weight: 650; line-height: 1.5; }
@@ -168,8 +173,6 @@ main { flex: 1; }
 .story-source-list li::marker { color: var(--soft); font-size: .9rem; }
 .story-source-list .paper-title { font-size: 1.06rem; }
 .story-source-list .paper-meta { margin-top: .2rem; font-size: .85rem; }
-.weekly-feature .story-lead { color: #35475b; }
-.weekly-feature .story-subhead { margin-top: 2.35rem; }
 .weekly-feature .story-citation { min-width: 1.4rem; line-height: 1.7; text-align: center; text-decoration: none; }
 .weekly-feature .story-citation:hover { text-decoration: underline; }
 .weekly-feature summary { padding-block: .35rem; color: var(--blue); cursor: pointer; font-weight: 600; }

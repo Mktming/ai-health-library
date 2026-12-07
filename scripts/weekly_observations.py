@@ -143,7 +143,13 @@ def digest_feature(feature, week, digest):
                 refs.append(source_ids[key])
                 used.add(key)
             paragraphs.append({'text':paragraph['text'], 'sources':list(dict.fromkeys(refs))})
-        sections.append({'heading':section['heading'], 'paragraphs':paragraphs})
+        rendered = {'heading':section['heading'], 'paragraphs':paragraphs}
+        if 'paper' in section:
+            paper_id = source_ids.get(section['paper'].strip().casefold())
+            if paper_id not in selected or not any(paper_id in p['sources'] for p in paragraphs):
+                return None
+            rendered['paper'] = paper_id
+        sections.append(rendered)
     if not used or used != source_ids.keys():
         return None
     return {'headline':feature['headline'], 'lead':feature['lead'], 'sections':sections}

@@ -72,6 +72,17 @@ class WeeklyObservationTest(unittest.TestCase):
                  'sections':[{'heading':'诊室里的下一步','paragraphs':[paragraph]}]}
         result = digest_feature(story,week,digest)
         self.assertEqual(result['sections'][0]['paragraphs'][0]['sources'], ['first',url])
+        self.assertNotIn('paper',result['sections'][0])
+        story['sections'][0]['paper'] = '10/X'
+        self.assertEqual(digest_feature(story,week,digest)['sections'][0]['paper'],'first')
+        for other in ('10/y',url):
+            story['sections'][0]['paper'] = other
+            self.assertIsNone(digest_feature(story,week,digest))
+        story['sections'][0]['paper'] = '10/x'
+        story['sections'].append({'heading':'另一节','paragraphs':[{'text':'该期论文','sources':['10/x']}]})
+        paragraph['sources'] = [url]
+        self.assertIsNone(digest_feature(story,week,digest))
+        story['sections'].pop()
         for sources in (['10/x'], ['10/x',url,'10/y'], ['10/x',url.lower()]):
             with self.subTest(sources=sources):
                 paragraph['sources'] = sources
