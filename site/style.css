@@ -95,7 +95,23 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .fulltext { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font: 550 .85rem/1.55 var(--sans); text-decoration: none; white-space: nowrap; }
 .paper-side .fulltext::before { content: ""; display: inline-block; width: 9px; height: 12px; border: 1px solid currentColor; border-radius: 1px; background: linear-gradient(currentColor, currentColor) 2px 4px / 5px 1px no-repeat, linear-gradient(currentColor, currentColor) 2px 7px / 4px 1px no-repeat; }
 .fulltext.doi-link, .paper-side .doi-link { color: var(--soft); font-weight: 450; }
-.save-paper[aria-pressed="true"] { color: var(--green); font-weight: 650; }
+.paper-actions .save-paper { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; color: var(--soft); }
+.save-paper svg { display: block; fill: currentColor; fill-opacity: 0; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; pointer-events: none; }
+.paper-actions .save-paper[aria-pressed="true"] { color: #ba3858; }
+.save-paper[aria-pressed="true"] svg { fill-opacity: 1; }
+@media (hover: hover) {
+  .paper-actions .save-paper:hover { color: #ba3858; background: #fbf1f3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .save-paper.just-saved svg { animation: fill-heart 360ms ease-out; }
+  @keyframes fill-heart {
+    0% { transform: scale(1); fill-opacity: 0; }
+    22% { transform: scale(.84); fill-opacity: 0; }
+    58% { transform: scale(1.22); fill-opacity: 1; }
+    82% { transform: scale(.97); }
+    100% { transform: scale(1); fill-opacity: 1; }
+  }
+}
 .fulltext:hover { text-decoration: underline; }
 #pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; font-size: .9rem; color: var(--soft); }
 #pager button { min-width: 35px; min-height: 35px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--blue); }

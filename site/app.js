@@ -202,11 +202,35 @@
     if (p.institutionUrl) return link("出版社全文",p.institutionUrl,"fulltext");
     return link(originalLabel(p),doiURL(p),"fulltext doi-link");
   }
-  function storeSaved(p) {
-    if (saved.has(p.id)) saved.delete(p.id); else saved.add(p.id);
-    savesRevision++;
-    try {localStorage.setItem(shelfKey,JSON.stringify([...saved]));} catch {}
-    render();
+  function saveButton(p) {
+    const control = button("", "save-paper", toggle);
+    control.dataset.paper = p.id;
+    control.setAttribute("aria-label", "收藏《" + paperTitle(p) + "》");
+    control.append($("save-heart").content.cloneNode(true));
+    function reflect() {
+      control.setAttribute("aria-pressed", String(saved.has(p.id)));
+      control.title = saved.has(p.id) ? "从我的清单移除" : "加入我的清单";
+    }
+    function toggle() {
+      const adding = !saved.has(p.id);
+      if (adding) saved.add(p.id); else saved.delete(p.id);
+      savesRevision++;
+      try { localStorage.setItem(shelfKey, JSON.stringify([...saved])); } catch {}
+      $("saved-count").textContent = String(saved.size);
+      if (state.view === "saved" && !adding) {
+        const list = $("results-list");
+        const index = [...list.querySelectorAll(".save-paper")].indexOf(control);
+        renderSearch();
+        const remaining = list.querySelectorAll(".save-paper");
+        const next = remaining[Math.min(index,remaining.length-1)] || document.querySelector(".shelf-nav");
+        next.focus({preventScroll:true});
+        return;
+      }
+      reflect();
+      control.classList.toggle("just-saved", adding);
+    }
+    reflect();
+    return control;
   }
   function reviewStatus(p) {
     const status = [];
@@ -258,12 +282,8 @@
     if (p.abstractEn || p.abstractZh || p.abstractLocation || p.abstractUrl) {
       acts.append(button("查看摘要","abstract-action",event=>showDetail(p,event.currentTarget)));
     }
-    const save = button(saved.has(p.id) ? "已加入清单" : "加入清单","save-paper",()=>{storeSaved(p); $("results-list").querySelectorAll(".save-paper").forEach(el => {if (el.dataset.paper===p.id) el.focus();});});
-    save.dataset.paper=p.id;
-    save.setAttribute("aria-pressed",String(saved.has(p.id)));
     if (p.topic) acts.append(button(p.topic,"paper-topic",()=>go({topic:p.topic})));
-    if (p.note) acts.append(link("组会笔记",p.note,"note-link"));
-    acts.append(save);
+    acts.append(saveButton(p));
     main.append(acts);
     const side = node("div","paper-side");
     side.append(readLink(p));
@@ -355,7 +375,7 @@
     if (p.pdf && p.fulltext && p.pdf !== p.fulltext) actions.append(link("公开全文",p.fulltext));
     if (hasText(p) || p.institutionUrl) actions.append(link(originalLabel(p),doiURL(p)));
     if (hasText(p) && p.institutionUrl) actions.append(link("出版社全文",p.institutionUrl));
-    if (p.note) actions.append(link("组会精读笔记",p.note));
+    if (p.note) actions.append(link("精读笔记",p.note));
     if (p.holdingsLookup) actions.append(link("在深大荔园学术查这篇", p.holdingsLookup));
     if (!hasText(p) && p.workingPaperLeads?.length) {
       for (const url of p.workingPaperLeads) actions.append(link("工作论文线索（待核）",url));
@@ -454,7 +474,7 @@
       el.append(row(paper));
     }
     if (!rows.length) {
-      if (state.view==="saved" && !saved.size) empty(el,"清单里还没有论文","在论文下方点“加入清单”，稍后就能在这里找到。","浏览文献",()=>go({view:"search"},true));
+      if (state.view==="saved" && !saved.size) empty(el,"清单里还没有论文","点论文下方的空心爱心，就能在这里找到它。","浏览文献",()=>go({view:"search"},true));
       else if (state.view === "weekly" && !weeklyIds.size) empty(el,"本期暂无新文","可以查看往期已收录的论文。","浏览全部文献",()=>go({view:"search"},true));
       else {
         empty(el,"没有匹配的文献","可以减少一个关键词，改用英文术语，或放宽筛选条件。","清除检索条件",()=>go({view:state.view},true));
