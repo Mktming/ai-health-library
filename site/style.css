@@ -24,11 +24,7 @@ button:disabled { opacity: .47; cursor: default; }
 .skip-link:focus { width: auto; height: auto; clip-path: none; z-index: 10; background: #fff; padding: .6rem 1rem; }
 .masthead-inner { display: flex; align-items: center; min-height: 66px; gap: clamp(20px, 3.5vw, 52px); }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 650; font-size: 1.03rem; white-space: nowrap; }
-.book-mark { position: relative; display: inline-block; width: 29px; height: 28px; color: var(--blue); }
-.book-mark::before, .book-mark::after, .book-mark i { content: ""; position: absolute; display: block; width: 19px; height: 23px; background: var(--white); border: 1.7px solid; border-radius: 1px 3px 2px 1px; transform: skewY(-9deg); }
-.book-mark::before { left: 0; top: 4px; }
-.book-mark i { left: 4px; top: 2px; }
-.book-mark::after { left: 8px; top: 0; background: var(--blue); border-color: var(--blue); box-shadow: inset 3px 0 #7695b8; }
+.brand-mark { display: block; flex: none; width: 34px; height: auto; }
 .primary-nav { display: flex; align-self: stretch; gap: clamp(14px, 2.8vw, 38px); }
 .primary-nav button { position: relative; padding: 1px 0 0; white-space: nowrap; font-size: .94rem; color: var(--soft); }
 .primary-nav button:is([aria-current="page"], [aria-pressed="true"], .active) { color: var(--blue); font-weight: 650; }
@@ -230,7 +226,7 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
 @media (max-width: 680px) {
   .shell { width: calc(100% - 32px); }
   .brand { font-size: .96rem; gap: 8px; }
-  .book-mark { transform: scale(.85); transform-origin: left center; }
+  .brand-mark { width: 30px; }
   .primary-nav { justify-content: space-between; }
   .search-band-inner { padding-block: 14px; }
   .search-layout { display: block; padding-block: 19px 32px; }
@@ -258,7 +254,7 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
 @media (max-width: 350px) {
   .masthead-inner { column-gap: 6px; }
   .brand { gap: 4px; font-size: .83rem; white-space: normal; }
-  .book-mark { flex: 0 0 24px; }
+  .brand-mark { width: 26px; }
   #query::placeholder { font-size: .83rem; }
 }
 @media print {

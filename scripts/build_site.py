@@ -14,14 +14,17 @@ from weekly_observations import latest_reviewed_observation
 
 
 REPO = 'Mktming/aihealth'
-STATIC_FILES = ('index.html', 'style.css', 'search.js', 'ranking.js', 'abstract-reader.js', 'abstract-worker.js', 'app.js')
+STATIC_FILES = ('index.html', 'style.css', 'health-flower.svg', 'health-flower-32.png',
+                'search.js', 'ranking.js', 'abstract-reader.js', 'abstract-worker.js', 'app.js')
 LEGACY_ENTRY = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 与智慧医疗文献库</title>
+<title>AI 健康文献库</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../health-flower-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../health-flower.svg">
 <script>location.replace('../' + location.search + location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0;url=../"></noscript></head>
-<body><a href="../">打开 AI 与智慧医疗文献库</a></body></html>
+<body><a href="../">打开 AI 健康文献库</a></body></html>
 """
 
 
