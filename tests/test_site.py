@@ -35,7 +35,9 @@ class PublicSiteTest(unittest.TestCase):
             put(folder / 'catalog.json', [
                 {**shared,'doi':'10.1234/MIXED','fulltext_url':'https://example.org/author.pdf',
                  'fulltext_source':'Institutional repository','fulltext_version':'accepted manuscript'},
-                {**backed, 'fulltext_url':'https://example.org/other.pdf'}, missing,
+                {**backed, 'fulltext_url':'https://example.org/other.pdf'},
+                {**missing, 'wos_status':'Institutional access confirmed. Index unchecked.',
+                 'wos_index':'Unchecked', 'institution_access':'Access confirmed'},
                 {**entry('', 'Official association paper', '2026-09-01'), 'url':'https://example.org/issue/article'}])
             counts = {'total':4,'withFulltext':2,'missing':2}
             put(folder / 'manifest.json', {'start':'2025-12-08','end':'2026-12-07', **counts,
@@ -56,6 +58,12 @@ class PublicSiteTest(unittest.TestCase):
             self.assertEqual([r['DOI'] for r in rows],['10.1234/missing',''])
             self.assertEqual(rows[1]['DOI 或官方文章页'],'https://example.org/issue/article')
             self.assertEqual(rows[0]['题名'],"'=quoted,\"中文\"")
+            self.assertEqual(rows[0]['深大荔园学术检索'], 'https://ss.zhizhen.com/s?sw=10.1234%2Fmissing')
+            self.assertEqual(rows[1]['深大荔园学术检索'], 'https://ss.zhizhen.com/s?sw=Official%20association%20paper')
+            self.assertEqual(rows[0]['Web of Science 核查状态'], 'Unchecked')
+            self.assertEqual(rows[0]['深大订阅全文核查'], 'Access confirmed')
+            self.assertEqual(rows[1]['深大订阅全文核查'], '未登记核查结果')
+            self.assertNotIn('holdingsLookup', selected)
 
     def test_build_preserves_curated_ids_and_separates_backfill_from_new_papers(self):
         with TemporaryDirectory() as temp:

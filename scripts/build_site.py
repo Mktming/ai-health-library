@@ -131,6 +131,10 @@ def add_annual_catalog(root, papers):
             record['annualJournal'] = row['journal']
         if row.get('wos_status'):
             record['wosStatus'] = row['wos_status']
+        if row.get('wos_index'):
+            record['wosIndex'] = row['wos_index']
+        if row.get('institution_access'):
+            record['institutionAccess'] = row['institution_access']
         url = public_url(row.get('fulltext_url'))
         if url:
             if not record.get('fulltext'):
@@ -140,7 +144,11 @@ def add_annual_catalog(root, papers):
                 record['fulltextVersion'] = row.get('fulltext_version') or ''
         count = counts[row['journal']]
         count['total'] += 1
-        count['withFulltext' if record.get('pdf') or record.get('fulltext') else 'missing'] += 1
+        if record.get('pdf') or record.get('fulltext'):
+            count['withFulltext'] += 1
+        else:
+            count['missing'] += 1
+            record['holdingsLookup'] = 'https://ss.zhizhen.com/s?sw=' + quote(doi or row['title'], safe='')
     if any(counts[j['name']]['total'] != j['total'] for j in manifest['journals']):
         raise ValueError('Annual paper counts differ from the manifest')
     totals = {k: sum(row[k] for row in counts.values()) for k in ('total', 'withFulltext', 'missing')}
@@ -190,11 +198,12 @@ def build(root, output):
         missing.sort(key=lambda p: p.get('annualJournal', p['journal']).casefold())
         with (output / 'advisor-missing-fulltext.csv').open('w', encoding='utf-8-sig', newline='') as stream:
             writer = csv.writer(stream)
-            writer.writerow(['期刊', '发表日期', '题名', '作者', 'DOI', 'DOI 或官方文章页', '公开全文状态', 'Web of Science 核查状态', '工作论文线索（待核）'])
+            writer.writerow(['期刊', '发表日期', '题名', '作者', 'DOI', 'DOI 或官方文章页', '公开全文状态', 'Web of Science 核查状态', '工作论文线索（待核）', '深大荔园学术检索', '深大订阅全文核查'])
             for p in missing:
                 cells = [p.get('annualJournal', p['journal']), p.get('annualDate', p['date']), p['title'],
                          ', '.join(p['authors']), p['doi'], p.get('url') or 'https://doi.org/' + quote(p['doi'], safe='/'),
-                         '暂未确认公开入口', p.get('wosStatus') or '未登记核查结果', ' '.join(p.get('workingPaperLeads', []))]
+                         '暂未确认公开入口', p.get('wosIndex') or p.get('wosStatus') or '未登记核查结果', ' '.join(p.get('workingPaperLeads', [])),
+                         p.get('holdingsLookup', ''), p.get('institutionAccess') or '未登记核查结果']
                 writer.writerow(["'" + field if field.lstrip().startswith(('=', '+', '-', '@')) else field
                                  for field in cells])
     (output / 'demo').mkdir(exist_ok=True)

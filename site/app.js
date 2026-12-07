@@ -254,7 +254,7 @@
     const dateLabels = {"published-online":"Crossref 在线发表日期", "published-print":"Crossref 纸本刊期", "published":"Crossref 发表日期", "issued":"Crossref 登记刊期", "AIS eLibrary:online_date":"AIS 官网在线发表日期", "AIS eLibrary:issue-month":"AIS 官网卷期月份"};
     if (p.annualDateSource) dl.append(node("dt","","年度目录日期"),node("dd","",(p.annualDate || p.date)+" · "+(dateLabels[p.annualDateSource] || p.annualDateSource)));
     const source = p.annual && p.source !== "导师期刊年度目录" ? p.source+"、导师期刊年度目录" : p.source;
-    for (const [label,value] of [["收录来源",source],["研究专题",p.topic],["收录说明",reviewStatus(p)],["公开全文来源",p.fulltextSource],["公开全文版本",p.fulltextVersion],["Web of Science 核查",p.wosStatus],["DOI",p.doi || "暂无已核实 DOI"]]) {
+    for (const [label,value] of [["收录来源",source],["研究专题",p.topic],["收录说明",reviewStatus(p)],["公开全文来源",p.fulltextSource],["公开全文版本",p.fulltextVersion],["深大访问核查",p.wosStatus],["DOI",p.doi || "暂无已核实 DOI"]]) {
       if (!value) continue;
       dl.append(node("dt","",label),node("dd","",value));
     }
@@ -263,6 +263,7 @@
     if (p.pdf && p.fulltext && p.pdf !== p.fulltext) actions.append(link("公开全文",p.fulltext));
     if (hasText(p)) actions.append(link(originalLabel(p),doiURL(p)));
     if (p.note) actions.append(link("组会精读笔记",p.note));
+    if (p.holdingsLookup) actions.append(link("在深大荔园学术查这篇", p.holdingsLookup));
     if (!hasText(p) && p.workingPaperLeads?.length) {
       for (const url of p.workingPaperLeads) actions.append(link("工作论文线索（待核）",url));
     }
