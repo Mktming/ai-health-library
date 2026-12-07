@@ -8,10 +8,11 @@
   <link rel="canonical" href="https://mktming.github.io/aihealth/">
   <title>AI 与智慧医疗文献库</title>
   <link rel="stylesheet" href="style.css?v=search-only">
-  <script src="data.js?v=weekly-story" defer></script>
+  <script src="data.js?v=citations" defer></script>
   <script src="search.js?v=translations" defer></script>
+  <script src="ranking.js?v=1" defer></script>
   <script src="abstract-reader.js" defer></script>
-  <script src="app.js?v=search-only" defer></script>
+  <script src="app.js?v=personalized-sort" defer></script>
 </head>
 <body>
   <template id="save-heart">
@@ -61,7 +62,7 @@
           <div class="results-heading">
             <div><h2 id="results-title">文献检索</h2><p id="results-count" aria-live="polite"></p></div>
             <label class="sort-control" for="sort"><span>排序</span>
-              <select id="sort"><option value="curated">推荐顺序</option><option value="new">最新发表</option><option value="old">最早发表</option></select>
+              <select id="sort"><option value="recommended">猜你喜欢</option><option value="new">最新发表</option><option value="cited">最多引用</option></select>
             </label>
           </div>
           <div id="active-filters" aria-label="已选条件"></div>

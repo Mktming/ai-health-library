@@ -23,11 +23,8 @@
   past.setUTCFullYear(past.getUTCFullYear() - 1);
   past.setUTCDate(past.getUTCDate() + 1);
   const start = past.toISOString().slice(0, 10);
-  const blank = {q:"", period:"", month:"", journal:"", topic:"", access:"", sort:"curated", page:1, group:""};
+  const blank = {q:"", period:"", month:"", journal:"", topic:"", access:"", sort:"recommended", page:1, group:""};
   let state = {...blank, view:"search"};
-  let saved;
-  try { saved = new Set(JSON.parse(localStorage.getItem(shelfKey) || "[]")); }
-  catch { saved = new Set(); }
   const clean = LibrarySearch.clean;
   const search = LibrarySearch.create(db.searchTerms, db.journalAliases);
   const journalKeys = new Map();
@@ -51,7 +48,14 @@
     if (row) row.count++;
   }
   const byID = new Map(db.papers.map(p => [p.id,p]));
-  saved = new Set([...saved].filter(id => byID.has(id)));
+  function readShelf() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(shelfKey) || "[]");
+      return new Set(Array.isArray(ids) ? ids.filter(id => byID.has(id)) : []);
+    } catch { return new Set(); }
+  }
+  let saved = readShelf();
+  const sortRows = LibraryRanking.create(db.papers);
   const groupNames = new Map(db.groups.map(g => [g.id,g.label]));
   const hasText = p => Boolean(p.fulltext || p.pdf);
   const doiURL = p => p.url || "https://doi.org/"+p.doi.split("/").map(encodeURIComponent).join("/");
@@ -81,7 +85,7 @@
     for (const key of ["q","period","month","journal","topic","access","sort","group"]) {
       if (p.has(key)) state[key] = p.get(key);
     }
-    if (!["curated","new","old"].includes(state.sort)) state.sort = "curated";
+    if (!["recommended","new","cited"].includes(state.sort)) state.sort = blank.sort;
     if (!["","year","older",...years].includes(state.period)) state.period = "";
     if (!["","text","pdf","szu","doi"].includes(state.access)) state.access = "";
     if (!groupNames.has(state.group)) state.group = "";
@@ -115,7 +119,7 @@
   let queryTerms = [];
   let savesRevision = 0;
   function resultPapers() {
-    const key = JSON.stringify([state.view,state.q,state.period,state.month,state.journal,state.topic,state.access,state.sort,state.view==="saved" ? savesRevision : 0]);
+    const key = JSON.stringify([state.view,state.q,state.period,state.month,state.journal,state.topic,state.access,state.sort,savesRevision]);
     if (resultKey === key) return cachedRows;
     queryTerms = search.parse(state.q);
     const rows = [];
@@ -136,14 +140,7 @@
       const score = queryTerms.length ? search.score(p,queryTerms) : 0;
       if (score >= 0) rows.push({p,score});
     }
-    rows.sort((a,b) => {
-      if (state.sort === "new") return pubDate(b.p).localeCompare(pubDate(a.p));
-      if (state.sort === "old") return pubDate(a.p).localeCompare(pubDate(b.p));
-      if (queryTerms.length && b.score !== a.score) return b.score-a.score;
-      if (annualView()) return pubJournal(a.p).localeCompare(pubJournal(b.p)) || pubDate(b.p).localeCompare(pubDate(a.p)) || a.p.title.localeCompare(b.p.title);
-      if (state.view === "weekly") return b.score-a.score || (b.p.date || "").localeCompare(a.p.date || "");
-      return b.score-a.score || Number(Boolean(b.p.note))-Number(Boolean(a.p.note)) || Number(b.p.source==="精选")-Number(a.p.source==="精选");
-    });
+    sortRows(rows, state.sort, saved, pubDate);
     resultKey = key;
     cachedRows = rows.map(x => x.p);
     return cachedRows;
@@ -211,6 +208,7 @@
       control.title = saved.has(p.id) ? "从我的清单移除" : "加入我的清单";
     }
     function toggle() {
+      saved = new Set(saved);
       const adding = !saved.has(p.id);
       if (adding) saved.add(p.id); else saved.delete(p.id);
       savesRevision++;
@@ -236,6 +234,11 @@
     if (p.kind && p.kind !== "期刊条目") status.push(p.kind);
     if (p.scope === "related_filtered" && p.source !== "精选") status.push("关键词筛选候选");
     return status.join(" · ");
+  }
+  function citationLabel(p) {
+    if (p.citationCount == null) return "Crossref 暂无被引数据";
+    const date = p.citationCheckedAt ? " · 更新于 " + p.citationCheckedAt : "";
+    return "Crossref 被引 " + p.citationCount.toLocaleString("zh-CN") + " 次" + date;
   }
   const paperTitle = p => language === "zh" && p.titleZh ? p.titleZh : p.title;
   const paperAbstract = p => language === "zh" ? p.abstractZh : p.abstractEn;
@@ -263,6 +266,7 @@
     head.append(paperButton(p));
     main.append(head);
     main.append(node("p","paper-meta",authorsLine(p)));
+    if (state.sort === "cited") main.append(node("p","paper-meta",citationLabel(p)));
     if (/\p{Script=Han}/u.test(state.q)) {
       const hits = [];
       search.score(p,queryTerms,hits);
@@ -355,6 +359,7 @@
     if (p.label || p.summary) body.append(node("h3","",p.label || "选读理由"));
     if (p.summary) body.append(node("p","",p.summary));
     const dl = node("dl","detail-facts");
+    dl.append(node("dt","","被引次数"),node("dd","",citationLabel(p)));
     if (language === "zh" && (p.titleZh || p.abstractZh)) dl.append(node("dt","","中文译文"),node("dd","","机器辅助翻译"));
     const dateLabels = {"published-online":"Crossref 在线发表日期", "published-print":"Crossref 纸本刊期", "published":"Crossref 发表日期", "issued":"Crossref 登记刊期", "AIS eLibrary:online_date":"AIS 官网在线发表日期", "AIS eLibrary:issue-month":"AIS 官网卷期月份"};
     if (p.annualDateSource) dl.append(node("dt","","年度目录日期"),node("dd","",(p.annualDate || p.date)+" · "+(dateLabels[p.annualDateSource] || p.annualDateSource)));
@@ -453,7 +458,6 @@
       $("results-count").append(" ",link("校外访问指南","https://www.lib.szu.edu.cn/er/sciencedirect"));
     }
     $("sort").value = state.sort;
-    $("sort").options[0].textContent = queryTerms.length ? "相关程度" : annualView() ? "按期刊、日期" : state.view === "weekly" ? "周报顺序" : "推荐顺序";
     $("annual-tools").hidden = !annualView() || !annual;
     $("missing-link").hidden = state.view === "missing";
     $("annual-link").hidden = state.view !== "missing";
@@ -463,13 +467,7 @@
     $(state.view === "missing" ? "annual-link" : "missing-link").href = "#"+sibling.toString();
     const el = $("results-list");
     el.replaceChildren();
-    let previousGroup = "";
     for (const paper of rows.slice((state.page-1)*perPage,state.page*perPage)) {
-      if (annualView() && state.sort==="curated" && !queryTerms.length) {
-        const group = pubJournal(paper)+" · "+pubDate(paper).slice(0,7);
-        if (group !== previousGroup) el.append(node("h3","annual-group",group));
-        previousGroup = group;
-      }
       el.append(row(paper));
     }
     if (!rows.length) {
@@ -688,6 +686,12 @@
   $("results-title").tabIndex=-1;
   document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();});
   const sync = () => {stateFromURL();render();};
+  window.addEventListener("storage", event => {
+    if (event.key !== shelfKey && event.key !== null) return;
+    saved = readShelf();
+    savesRevision++;
+    render();
+  });
   window.addEventListener("popstate",sync);
   window.addEventListener("hashchange",sync);
   sync();

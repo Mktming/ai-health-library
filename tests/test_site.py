@@ -96,6 +96,10 @@ class PublicSiteTest(unittest.TestCase):
             put(data / 'current.json', {'as_of':'2026-12-07', 'window_start':'2026-12-01',
                                        'window_end':'2026-12-07', 'papers':[shared]})
             put(data / 'reading.json', [{**shared,'id':'bookmark','published':'2026-12','year':2026}])
+            put(data / 'citations.json', {'source':'Crossref', 'records':{
+                shared['doi']:{'count':24,'checked':'2026-12-07'},
+                backed['doi']:{'count':0,'checked':'2026-12-07'},
+            }})
             put(root / 'config/advisor-journals.json', [{'id':'utd24','label':'UTD24','journals':['MIS Quarterly']}])
             put(root / 'config/search-terms.json', [])
             put(root / 'config/journal-search-aliases.json', {})
@@ -115,6 +119,11 @@ class PublicSiteTest(unittest.TestCase):
             self.assertEqual(len(built['papers']),4)
             self.assertEqual(built['weeklyIds'],['bookmark'])
             selected = next(p for p in built['papers'] if p['id']=='bookmark')
+            self.assertEqual((selected['citationCount'],selected['citationCheckedAt']), (24,'2026-12-07'))
+            by_doi = {p['doi']:p for p in built['papers']}
+            self.assertEqual(by_doi[backed['doi']]['citationCount'],0)
+            self.assertNotIn('citationCount',by_doi[missing['doi']])
+            self.assertNotIn('citationCount',by_doi[''])
             self.assertEqual(selected['source'],'精选')
             self.assertEqual(selected['fulltextVersion'],'accepted manuscript')
             self.assertEqual(selected['annualDate'],'2026-12-01')

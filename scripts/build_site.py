@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import shutil
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
@@ -13,7 +14,7 @@ from weekly_observations import weekly_observation
 
 
 REPO = 'Mktming/aihealth'
-STATIC_FILES = ('index.html', 'style.css', 'search.js', 'abstract-reader.js', 'abstract-worker.js', 'app.js')
+STATIC_FILES = ('index.html', 'style.css', 'search.js', 'ranking.js', 'abstract-reader.js', 'abstract-worker.js', 'app.js')
 LEGACY_ENTRY = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -225,6 +226,23 @@ def add_translations(data, papers):
             paper['abstractKeywordsZh'] = keywords[key]
 
 
+def add_citation_counts(data, papers):
+    path = data / 'citations.json'
+    if not path.exists():
+        return
+    snapshot = read(path)
+    if snapshot['source'] != 'Crossref':
+        raise ValueError('Unexpected citation data source')
+    for doi, item in snapshot['records'].items():
+        if doi not in papers:
+            continue
+        count = item['count']
+        if type(count) is not int or count < 0:
+            raise ValueError(f'Invalid Crossref citation count for {doi}')
+        papers[doi]['citationCount'] = count
+        papers[doi]['citationCheckedAt'] = date.fromisoformat(item['checked']).isoformat()
+
+
 def catalog(root):
     data = root / 'data'
     current = read(data / 'current.json')
@@ -239,6 +257,7 @@ def catalog(root):
     for key, row in sorted(tracked.items(), key=lambda item: item[1]['date'], reverse=True):
         papers[key] = article(root, row, reviewed=reviewed)
     annual = add_annual_catalog(root, papers)
+    add_citation_counts(data, papers)
     if len({paper['id'] for paper in papers.values()}) != len(papers):
         raise ValueError('Paper IDs must be unique across the library')
     add_translations(data, papers.values())

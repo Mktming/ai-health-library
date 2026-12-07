@@ -241,6 +241,7 @@ def build(root):
     write(home,['# AI 与智慧医疗文献库',
                '**[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[本周观察](https://mktming.github.io/aihealth/#view=observations)　·　[期刊目录](https://mktming.github.io/aihealth/#view=journals)',
                '首次打开网站默认显示英文。点页面顶部的「中文」可切换论文题名与摘要，作者、刊名和日期沿用原文。中英文模式都支持用中文检索。部分摘要需在论文详情中从来源读取，并在本机翻译。',
+               '默认的「猜你喜欢」参考当前浏览器「我的清单」里的论文。切换到「最新发表」可按发表日期浏览，切换到「最多引用」可查看 Crossref 的被引次数。每周更新会复查全库有 DOI 的论文。',
                *annual_links,
                weekly_feature,
                f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',

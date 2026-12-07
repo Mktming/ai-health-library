@@ -32,6 +32,15 @@ jobs:
       - name: 检索公开书目，按发表日期回补
         if: ${{ !inputs.existing_catalog }}
         run: python3 scripts/update_weekly.py
+      - name: 刷新全库 Crossref 被引次数
+        id: citations
+        continue-on-error: true
+        run: python3 scripts/update_citations.py
+      - name: 记录被引次数刷新未完成
+        if: steps.citations.outcome == 'failure'
+        run: |
+          echo "::warning::部分被引次数未能刷新，请查看 Crossref 查询日志。"
+          echo "Crossref 被引次数刷新未完成。未更新的论文沿用原查询结果和日期。" >> "$GITHUB_STEP_SUMMARY"
       - name: 准备英译中环境
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
