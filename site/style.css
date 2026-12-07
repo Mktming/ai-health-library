@@ -93,6 +93,7 @@ main { flex: 1; }
 .paper-heading { font-size: inherit; line-height: 1.35; }
 .paper-title, .paper-title :is(a,button) { color: var(--blue); font: 500 clamp(1.14rem, 1.6vw, 1.39rem)/1.3 var(--sans); text-align: left; margin: 0; text-decoration: none; }
 .paper-title:is(a,button):hover, .paper-title :is(a,button):hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: .14em; }
+#results-list .paper-title { color: #190dab; }
 .paper-title:lang(zh-CN) { line-height: 1.5; }
 .paper-status { margin: 8px 0 0; color: #685437; font-size: .83rem; }
 .match-evidence { margin: 4px 0 0; color: var(--soft); font-size: .83rem; }
