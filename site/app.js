@@ -734,7 +734,7 @@
     $("search-pane").hidden=journals || observations;
     $("saved-count").textContent=String(saved.size);
     $("query").value=state.q;
-    $("query").placeholder=journals?"中英文刊名或缩写":"中英文题名、中文摘要、作者、期刊或 DOI";
+    $("query").placeholder=journals?"中英文刊名或缩写":"题名、摘要、作者、期刊或 DOI";
     document.querySelectorAll("[data-view]").forEach(el=>{
       if (el.dataset.view===state.view || annualView() && el.dataset.view==="journals") el.setAttribute("aria-current","page");
       else el.removeAttribute("aria-current");

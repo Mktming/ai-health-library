@@ -7,12 +7,12 @@
   <meta name="description" content="检索 AI 与智慧医疗研究论文，跟踪重点期刊新文，查看课题组精读笔记。">
   <link rel="canonical" href="https://mktming.github.io/aihealth/">
   <title>AI 与智慧医疗文献库</title>
-  <link rel="stylesheet" href="style.css?v=weekly-feature">
+  <link rel="stylesheet" href="style.css?v=masthead-search">
   <script src="data.js?v=weekly-20261207-r2" defer></script>
   <script src="search.js?v=translations" defer></script>
   <script src="ranking.js?v=1" defer></script>
   <script src="abstract-reader.js" defer></script>
-  <script src="app.js?v=weekly-feature" defer></script>
+  <script src="app.js?v=masthead-search" defer></script>
 </head>
 <body>
   <template id="save-heart">
@@ -33,17 +33,23 @@
         <button type="button" data-view="observations">本周观察</button>
         <button type="button" data-view="journals">期刊目录</button>
       </nav>
-      <button class="shelf-nav" type="button" data-view="saved">我的清单 <span id="saved-count">0</span></button>
+      <div class="header-actions">
+        <div class="language-picker" role="group" aria-label="题名与摘要的显示语言"></div>
+        <button class="shelf-nav" type="button" data-view="saved">我的清单 <span id="saved-count">0</span></button>
+      </div>
     </div>
     <div class="search-band">
       <div class="shell search-band-inner">
         <form id="search-form" role="search">
-          <span class="glass" aria-hidden="true"></span>
           <label class="visually-hidden" for="query">检索关键词</label>
-          <input id="query" type="search" placeholder="中英文题名、中文摘要、作者、期刊或 DOI" autocomplete="off">
-          <button type="submit" class="search-submit">检索</button>
+          <input id="query" type="search" placeholder="题名、摘要、作者、期刊或 DOI" autocomplete="off">
+          <button type="submit" class="search-submit" aria-label="检索" title="检索">
+            <svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+          </button>
         </form>
-        <div class="language-picker" role="group" aria-label="题名与摘要的显示语言"></div>
       </div>
     </div>
   </header>
