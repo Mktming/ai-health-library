@@ -5,10 +5,24 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
-from weekly_observations import pick_papers, weekly_observation
+from weekly_observations import digest_feature, pick_papers, weekly_observation
 
 
 class WeeklyObservationTest(unittest.TestCase):
+    def test_feature_resolves_selected_sources_and_rejects_incomplete_or_stale_references(self):
+        url = 'https://example.org/News/Event'
+        week = {'10/x':{'id':'first'}, '10/y':{'id':'second'}}
+        digest = {'papers':[{'id':'first'}], 'news':[{'url':url}]}
+        paragraph = {'text':'论文测试的场景与医院里遇到的不同。', 'sources':['10/X',url,'10/x']}
+        story = {'headline':'谁来核对回答？', 'lead':['从病例开始。'],
+                 'sections':[{'heading':'诊室里的下一步','paragraphs':[paragraph]}]}
+        result = digest_feature(story,week,digest)
+        self.assertEqual(result['sections'][0]['paragraphs'][0]['sources'], ['first',url])
+        for sources in (['10/x'], ['10/x',url,'10/y'], ['10/x',url.lower()]):
+            with self.subTest(sources=sources):
+                paragraph['sources'] = sources
+                self.assertIsNone(digest_feature(story,week,digest))
+
     def test_only_this_weeks_papers_can_support_an_observation(self):
         current = {'as_of':'2026-12-07','window_start':'2026-12-01','window_end':'2026-12-07',
                    'papers':[{'doi':'10.1/new'}], 'backfill':[{'doi':'10.1/old'}]}

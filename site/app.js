@@ -622,6 +622,59 @@
     }
     return section;
   }
+  function weeklyFeature(digest) {
+    const {feature, papers, news} = digest;
+    const sources = new Map([...papers.map(entry => [entry.id,entry]), ...news.map(entry => [entry.url,entry])]);
+    const numbers = new Map();
+    const article = node("article","observation-story weekly-feature");
+    const title = node("h2","story-headline",feature.headline);
+    title.id = "weekly-headline";
+    article.setAttribute("aria-labelledby",title.id);
+    article.append(title);
+    for (const text of feature.lead) article.append(node("p","story-lead",text));
+
+    for (const section of feature.sections) {
+      article.append(node("h3","story-subhead",section.heading));
+      for (const paragraph of section.paragraphs) {
+        const p = node("p","story-paragraph",paragraph.text);
+        for (const key of new Set(paragraph.sources)) {
+          const entry = sources.get(key);
+          if (!entry) continue;
+          if (!numbers.has(key)) numbers.set(key,numbers.size+1);
+          const number = numbers.get(key);
+          const paper = byID.get(key);
+          const label = "["+number+"]";
+          const citation = paper
+            ? button(label,"story-citation",event => showDetail(paper,event.currentTarget))
+            : link(label,entry.url,"story-citation");
+          const description = (paper ? "论文" : entry.source)+" · "+entry.heading;
+          citation.setAttribute("aria-label","来源 "+number+"，"+description);
+          citation.title = description;
+          p.append(citation);
+        }
+        article.append(p);
+      }
+    }
+    const details = node("details","story-sources");
+    details.append(node("summary","","本期来源 · "+papers.length+" 篇论文，"+news.length+" 条新闻"));
+    const list = node("ol","story-source-list");
+    for (const key of numbers.keys()) {
+      const entry = sources.get(key);
+      const paper = byID.get(key);
+      const item = node("li","");
+      if (paper) {
+        const meta = node("p","paper-meta",paper.journal+" · "+paper.date+" · ");
+        meta.append(link("论文原文",doiURL(paper)));
+        item.append(paperButton(paper),meta);
+      } else {
+        item.append(link(entry.heading,entry.url),node("p","paper-meta",[entry.region,entry.source,entry.date].join(" · ")));
+      }
+      list.append(item);
+    }
+    details.append(list);
+    article.append(details);
+    return article;
+  }
   function renderObservations() {
     const latest = db.weeklyObservation;
     const issue = latest?.weekStart === db.weekStart && latest?.weekEnd === db.weekEnd ? latest : null;
@@ -629,6 +682,10 @@
     $("observations-period").textContent = weekRange;
     const list = $("observations-list");
     list.replaceChildren();
+    if (issue?.digest?.feature) {
+      list.append(weeklyFeature(issue.digest));
+      return;
+    }
     if (issue?.digest) {
       list.append(digestSection("这周值得读的论文",issue.digest.papers,true),
                   digestSection("国内外医疗 AI 新闻",issue.digest.news,false));

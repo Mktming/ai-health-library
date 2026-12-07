@@ -155,6 +155,13 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .story-source-list li::marker { color: var(--soft); font-size: .9rem; }
 .story-source-list .paper-title { font-size: 1.06rem; }
 .story-source-list .paper-meta { margin-top: .2rem; font-size: .85rem; }
+.weekly-feature .story-lead { color: #35475b; }
+.weekly-feature .story-subhead { margin-top: 2.35rem; }
+.weekly-feature .story-citation { min-width: 1.4rem; line-height: 1.7; text-align: center; text-decoration: none; }
+.weekly-feature .story-citation:hover { text-decoration: underline; }
+.weekly-feature summary { padding-block: .35rem; color: var(--blue); cursor: pointer; font-weight: 600; }
+.weekly-feature summary:focus-visible { outline: 3px solid #4277ae; outline-offset: 3px; }
+.weekly-feature .story-source-list li > a { font-size: 1rem; }
 .observation { padding: 24px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .observation h3 { font: 600 clamp(1.2rem, 2vw, 1.45rem)/1.45 var(--reading); }
 .observation-finding { margin-top: 8px; line-height: 1.8; }

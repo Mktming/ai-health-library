@@ -113,6 +113,32 @@ def legacy_items(story):
              'papers':list(dict.fromkeys(p for section in story['sections'] for p in section['papers']))}]
 
 
+def digest_feature(feature, week, digest):
+    """Bind the article to exactly the sources selected for this issue."""
+    selected = {paper['id'] for paper in digest['papers']}
+    source_ids = {doi: paper['id'] for doi, paper in week.items() if paper['id'] in selected}
+    source_ids.update({story['url']: story['url'] for story in digest['news']})
+    used = set()
+    sections = []
+    for section in feature['sections']:
+        paragraphs = []
+        for paragraph in section['paragraphs']:
+            refs = []
+            for key in paragraph.get('sources', []):
+                key = key.strip()
+                key = key if key.startswith('https://') else key.casefold()
+                if key not in source_ids:
+                    # A corrected date or a replaced pick invalidates the narrative.
+                    return None
+                refs.append(source_ids[key])
+                used.add(key)
+            paragraphs.append({'text':paragraph['text'], 'sources':list(dict.fromkeys(refs))})
+        sections.append({'heading':section['heading'], 'paragraphs':paragraphs})
+    if not used or used != source_ids.keys():
+        return None
+    return {'headline':feature['headline'], 'lead':feature['lead'], 'sections':sections}
+
+
 def weekly_observation(root, current, papers):
     keys = [row['doi'].strip().casefold() for row in current['papers']]
     week = {key: papers[key] for key in keys}
@@ -144,5 +170,10 @@ def weekly_observation(root, current, papers):
     existing_ids = {p['id'] for p in picks}
     if len(picks) < 5:
         picks.extend(p for p in pick_papers(week) if p['id'] not in existing_ids)
+    digest = {'papers':picks[:5], 'news':issue_news(root,current)}
+    if isinstance(edition, dict) and edition.get('feature'):
+        feature = digest_feature(edition['feature'], week, digest)
+        if feature:
+            digest['feature'] = feature
     return issue | {'mode':'editorial' if used else 'automatic', 'items':[], 'story':None,
-                    'digest':{'papers':picks[:5], 'news':issue_news(root,current)}}
+                    'digest':digest}
