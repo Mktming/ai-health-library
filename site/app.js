@@ -17,7 +17,6 @@
   const allJournals = [...new Set(db.papers.map(p=>p.journal))].sort();
   const annualJournals = [...annualByJournal.keys()].sort();
   const years = [...new Set(db.papers.map(p => (p.date || "").slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
-  const curatedCount = db.papers.filter(p => p.source === "精选").length;
   const weekRange = db.weekStart + " 至 " + db.weekEnd;
   const end = db.asOf;
   const past = new Date(end + "T00:00:00Z");
@@ -682,7 +681,7 @@
     $("mobile-filters").setAttribute("aria-expanded",String(open));
   });
   $("catalog-date").textContent = "目录更新于 " + db.asOf;
-  $("collection-scope").textContent = "共收录 "+db.papers.length+" 条文献，含课题组精选 "+curatedCount+" 篇。";
+  $("collection-scope").textContent = "共收录 "+db.papers.length+" 条文献。";
   const weekEntry = node("a","","查看本周 "+weeklyIds.size+" 条新文");
   weekEntry.href = "#view=weekly";
   $("collection-scope").append(" ",weekEntry);
@@ -690,13 +689,10 @@
     $("annual-methods").href += "/" + encodeURIComponent(annual.end);
     $("annual-coverage").textContent = "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。期刊沿用导师分组，同一本期刊可属于多个分组。";
   }
-  for (const [key,label,count] of [
-    ["pdf","站内 PDF",db.papers.filter(p=>p.pdf).length],
-    ["szu","深大订阅全文",db.papers.filter(p=>p.institutionUrl).length],
-  ]) {
-    if (!count) continue;
-    const entry = node("a","",label+" "+count+" 篇");
-    entry.href = "#access="+key;
+  const pdfCount = db.papers.filter(p => p.pdf).length;
+  if (pdfCount) {
+    const entry = node("a","","站内 PDF "+pdfCount+" 篇");
+    entry.href = "#access=pdf";
     $("collection-scope").append("　",entry);
   }
   $("results-title").tabIndex=-1;
