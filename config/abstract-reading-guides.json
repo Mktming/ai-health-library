@@ -1,0 +1,24 @@
+{
+  "10.2196/30704": {
+    "source_hash": "14bcfaa98fdedff98130458451a83a359a830244ac371064e60b870850df7cb3",
+    "en": {
+      "emphasis": [
+        "what actions they would take",
+        "32 participants",
+        "correct paraphrase of their query",
+        "more likely to state that they would follow the medical advice",
+        "more likely to say that they would contact a physician or health professional"
+      ],
+      "take": "In a simulated medication study with 32 people, participants were more likely to say they would follow potentially harmful advice when the voice assistant repeated their question accurately, and more likely to say they would check with a clinician first when it included a safety warning."
+    },
+    "zh": {
+      "emphasis": [
+        "参与者说明自己会采取什么行动",
+        "32 名参与者",
+        "听到助手正确复述问题的参与者，更可能表示自己会采纳助手给出的医疗建议",
+        "听到免责声明的参与者，更可能表示在按医疗建议行事前会先联系医生或其他医疗专业人员"
+      ],
+      "take": "研究者让 32 人各做了 4 次模拟用药咨询，发现语音助手准确复述问题时，参与者更常说会照着有风险的建议做，听到提醒说助手的回答不能替代医生的建议时，他们更常说会先问医生。"
+    }
+  }
+}

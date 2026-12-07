@@ -190,6 +190,8 @@ def add_translations(data, papers):
     abstracts = load_shards(data / 'abstracts')
     locations = load_shards(data / 'abstract-locations')
     keywords = load_shards(data / 'abstract-keywords')
+    guide_path = data.parent / 'config' / 'abstract-reading-guides.json'
+    guides = read(guide_path) if guide_path.exists() else {}
     for paper in papers:
         key = paper['doi'] or paper['id']
         translation = translations.get(key, {})
@@ -206,6 +208,12 @@ def add_translations(data, papers):
             paper['abstractAttribution'] = abstract.get('attribution', '')
             if body := current_translation(translation, 'abstract', abstract['text']):
                 paper['abstractZh'] = body
+            guide = guides.get(key, {})
+            if guide and guide['source_hash'] == hashlib.sha256(abstract['text'].encode()).hexdigest():
+                for language, field in (('en', 'abstractEn'), ('zh', 'abstractZh')):
+                    note = guide.get(language)
+                    if note and all(phrase in paper.get(field, '') for phrase in note['emphasis']):
+                        paper.setdefault('abstractGuide', {})[language] = note
         location = locations.get(key)
         if location and not paper.get('abstractZh'):
             paper['abstractLocation'] = {

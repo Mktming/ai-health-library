@@ -134,6 +134,11 @@ dialog::backdrop { background: rgb(22 38 57 / .34); }
 #detail-body h3 { margin-top: 18px; font-size: 1rem; }
 #detail-body p, #detail-body dl { margin: 12px 0; }
 #detail-body .abstract-text { white-space: pre-line; line-height: 1.8; }
+#detail-body .guided-abstract .guide-paragraph { white-space: normal; margin: .75em 0; }
+#detail-body .guided-abstract strong { font-weight: 700; }
+#detail-body .abstract-take { border-left: 3px solid var(--blue); padding: 3px 0 3px 14px; margin: 18px 0 14px; }
+#detail-body .abstract-take h3 { font: 650 .92rem/1.5 var(--sans); margin: 0; }
+#detail-body .abstract-take p { margin: 4px 0 0; line-height: 1.65; }
 #detail-body .abstract-source, #detail-body .abstract-keywords { color: var(--soft); font-size: .88rem; }
 #detail-body dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 15px; font-size: .91rem; }
 #detail-body dt { color: var(--soft); }

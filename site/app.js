@@ -248,10 +248,10 @@
       snippet.lang = language === "zh" ? "zh-CN" : "en";
       main.append(snippet);
     } else if (language === "zh" && p.abstractKeywordsZh?.length) {
-      main.append(node("p","paper-summary","摘要关键词　"+p.abstractKeywordsZh.join("、")));
+      main.append(node("p","paper-summary","检索词（自动提取）　"+p.abstractKeywordsZh.join("、")));
     }
     const acts = node("div","paper-actions");
-    if (p.abstractZh || p.abstractLocation || p.abstractUrl) {
+    if (p.abstractEn || p.abstractZh || p.abstractLocation || p.abstractUrl) {
       acts.append(button("查看摘要","abstract-action",()=>showDetail(p)));
     }
     const save = button(saved.has(p.id) ? "已加入清单" : "加入清单","save-paper",()=>{storeSaved(p); $("results-list").querySelectorAll(".save-paper").forEach(el => {if (el.dataset.paper===p.id) el.focus();});});
@@ -266,6 +266,27 @@
     article.append(main,side);
     return article;
   }
+  function guidedAbstract(text, guide) {
+    const el = node("div","abstract-text guided-abstract");
+    const blocks = language === "zh"
+      ? text.split(/(?<=\n\n)/u)
+      : text.split(/(?<=\.\s)(?=(?:Objective|Methods|Results|Conclusions)\s+[A-Z])/u);
+    for (const block of blocks) {
+      const paragraph = node("p","guide-paragraph");
+      const spans = (guide.emphasis || []).map(phrase=>({phrase,start:block.indexOf(phrase)}))
+        .filter(span=>span.phrase && span.start >= 0)
+        .sort((a,b)=>a.start-b.start || b.phrase.length-a.phrase.length);
+      let cursor = 0;
+      for (const {phrase,start} of spans) {
+        if (start < cursor) continue;
+        paragraph.append(block.slice(cursor,start),node("strong","",phrase));
+        cursor=start+phrase.length;
+      }
+      paragraph.append(block.slice(cursor));
+      el.append(paragraph);
+    }
+    return el;
+  }
   function renderDetail(p) {
     const body = $("detail-body");
     const title = node("h2","detail-title",paperTitle(p));
@@ -274,15 +295,20 @@
     body.replaceChildren(title);
     body.append(node("p","detail-meta",authorsLine(p,Infinity)));
     if (paperAbstract(p)) {
-      const text = node("p","abstract-text",paperAbstract(p));
+      const guide = p.abstractGuide?.[language];
+      const text = guide ? guidedAbstract(paperAbstract(p),guide) : node("p","abstract-text",paperAbstract(p));
       text.lang = language === "zh" ? "zh-CN" : "en";
       body.append(node("h3","",language === "zh" ? "中文摘要 · 译文" : "Abstract"),text);
-      const source = node("p","abstract-source");
-      source.append(link("原摘要 · "+p.abstractSource,p.abstractUrl));
-      if (p.abstractLicenseUrl) source.append(" · ",link(p.abstractLicense || "摘要许可",p.abstractLicenseUrl));
-      else if (p.abstractLicense) source.append(" · "+p.abstractLicense);
-      if (p.abstractAttribution) source.append(" · "+p.abstractAttribution);
-      body.append(source);
+      if (guide?.take) {
+        const note = node("section","abstract-take");
+        note.lang = text.lang;
+        note.append(node("h3","",language === "zh" ? "一句话点评" : "In plain language"),node("p","",guide.take));
+        body.append(note);
+      }
+    } else if (language === "zh" && p.abstractEn) {
+      const reader = node("section","abstract-reader");
+      body.append(reader);
+      LibraryAbstractReader.mount(reader,{url:p.abstractUrl || p.url},{language,sourceText:p.abstractEn});
     } else if (p.abstractLocation) {
       const reader = node("section","abstract-reader");
       body.append(reader);
@@ -294,7 +320,15 @@
     } else {
       body.append(node("p","abstract-source","暂未收录原摘要。"));
     }
-    if (language === "zh" && p.abstractKeywordsZh?.length) body.append(node("p","abstract-keywords","摘要关键词　"+p.abstractKeywordsZh.join("、")));
+    if (p.abstractEn && p.abstractUrl) {
+      const source = node("p","abstract-source");
+      source.append(link("原摘要 · "+p.abstractSource,p.abstractUrl));
+      if (p.abstractLicenseUrl) source.append(" · ",link(p.abstractLicense || "摘要许可",p.abstractLicenseUrl));
+      else if (p.abstractLicense) source.append(" · "+p.abstractLicense);
+      if (p.abstractAttribution) source.append(" · "+p.abstractAttribution);
+      body.append(source);
+    }
+    if (language === "zh" && p.abstractKeywordsZh?.length) body.append(node("p","abstract-keywords","检索词（自动提取）　"+p.abstractKeywordsZh.join("、")));
     if (p.label || p.summary) body.append(node("h3","",p.label || "选读理由"));
     if (p.summary) body.append(node("p","",p.summary));
     const dl = node("dl","detail-facts");

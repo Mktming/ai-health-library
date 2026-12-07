@@ -82,6 +82,8 @@ const LibraryAbstractReader = (() => {
       return button;
     };
     const preferred = options.language || "en";
+    const supplied = options.sourceText || "";
+    const canRead = Boolean(supplied || location.api_url);
     const saved = readings.get(location.url) || {};
     readings.set(location.url,saved);
     const manual = document.createElement("details");
@@ -92,10 +94,11 @@ const LibraryAbstractReader = (() => {
     pasted.style.width = "100%";
     pasted.setAttribute("aria-label","英文摘要原文");
     manual.append(caption,pasted);
-    manual.open = !location.api_url;
+    manual.open = !canRead;
+    manual.hidden = Boolean(supplied);
     {
       const show = make("查看英文摘要");
-      show.hidden = !location.api_url;
+      show.hidden = !canRead;
       const translate = make("在本机翻译摘要");
       const hasNative = typeof globalThis.Translator?.create === "function";
       let offline = !hasNative;
@@ -103,6 +106,7 @@ const LibraryAbstractReader = (() => {
       if (!hasNative) offerModel();
       const getText = async () => {
         if (pasted.value.trim()) return pasted.value.trim();
+        if (supplied) return supplied;
         if (!location.api_url) throw new Error("请先粘贴来源页的英文摘要。");
         saved.original ||= read(location).catch(err => {delete saved.original; throw err;});
         return saved.original;
@@ -118,7 +122,7 @@ const LibraryAbstractReader = (() => {
         finally { loading(false); }
       };
       translate.onclick = async () => {
-        if (!location.api_url && !pasted.value.trim()) {
+        if (!canRead && !pasted.value.trim()) {
           manual.open = true; pasted.focus(); status.textContent = "请先粘贴来源页的英文摘要。"; return;
         }
         loading(true);
@@ -144,11 +148,13 @@ const LibraryAbstractReader = (() => {
           status.textContent = (err.message || "翻译暂不可用")+" 也可以查看英文摘要。";
         } finally { translator?.destroy(); loading(false); }
       };
-      if (preferred === "en" && location.api_url) {
+      if (preferred === "en" && canRead) {
         show.onclick();
       } else if (preferred === "zh" && saved.zh) {
         content.textContent = saved.zh; content.lang = "zh-Hans";
         status.textContent = "中文摘要 · 本机机器翻译";
+      } else if (preferred === "zh" && supplied) {
+        status.textContent = "目录译文待补。你可以查看英文原文，也可以在本机生成一份未经校对的译文。";
       } else if (preferred === "zh" && location.api_url && (hasNative || engine)) {
         translate.onclick();
       } else if (preferred === "zh" && location.api_url) {
