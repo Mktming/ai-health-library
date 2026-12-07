@@ -8,7 +8,7 @@ import re
 
 from fetch_abstracts import atomic, save_shards, sharded
 from render import DEFAULT_ROOT
-from translate_library import Translator, fingerprint, visible_zh
+from translate_library import MODEL_ID, Translator, fingerprint, visible_zh
 
 
 VERSION = '1'
@@ -48,6 +48,30 @@ obtained means evaluated significant variables variables consists multiple total
 although especially despite given frequently often nevertheless rarely mostly already overall initial end
 """.split())
 WORD = re.compile(r"[a-z][a-z0-9]*|[^\sa-z0-9-]+")
+BOILERPLATE = re.compile(r'\b(?:this paper was accepted by\b|supplementa(?:l|ry) materials?\s*:|funding\s*:|acknowledg(?:e)?ments?\s*:)',re.I)
+NOISE = {'不够','不坚持','过去','综合','小时','统计','缩写','缩略语','参见文本','抓图','编辑','日记','参考文献',
+         '财务确认','收到的财务','已收到','图表','公式','收到','图像文件','伟大的承诺','主要是回顾','需要翻译'}
+
+
+def glossary_terms(text, vocabulary, size):
+    """Prefer bilingual concepts actually present in the abstract, including multiword terms."""
+    counts = Counter()
+    lengths = {}
+    for clause in re.split(r'[^a-zA-Z\d\s-]+',text.lower()):
+        words = re.findall('[a-z0-9]+',clause)
+        pos = 0
+        while pos < len(words):
+            for end in range(min(pos+size,len(words)),pos,-1):
+                term = ' '.join(words[pos:end])
+                if term in vocabulary:
+                    zh = vocabulary[term]
+                    counts[zh] += 1
+                    lengths[zh] = max(lengths.get(zh,0),end-pos)
+                    pos=end
+                    break
+            else:
+                pos += 1
+    return sorted(counts,key=lambda zh:(-min(lengths[zh],3),-counts[zh],zh))
 
 
 def candidates(text):
@@ -88,7 +112,9 @@ def pick_terms(counts, frequencies, count, vocabulary):
 def keyword(text):
     """A search term must be short and may not be a translated clause or sentence."""
     text = text.strip('：: -。().（）')
-    if not visible_zh(text) or not 2 <= len(text) <= 16 or not re.fullmatch(r'[\u3400-\u9fffA-Za-z0-9· -]+',text):
+    if (text in NOISE or re.search(r'Name|jmir 通讯员|KDE|收到的财务',text,re.I)
+            or not visible_zh(text) or not 2 <= len(text) <= 16
+            or not re.fullmatch(r'[\u3400-\u9fffA-Za-z0-9· -]+',text)):
         return ''
     return text
 
@@ -100,8 +126,9 @@ def run(root, private, model_dir, threads):
     old = sharded(destination)
     state_file = data / 'abstract-keyword-state.json'
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
-    vocabulary = {en:row['zh'][0] for row in json.loads((root/'config/search-terms.json').read_text())
-                  for en in row['en']}
+    vocab_rows = json.loads((root/'config/search-terms.json').read_text())
+    vocabulary = {en:row['zh'][0] for row in vocab_rows for en in row['en']}
+    glossary = {en:row['zh'][0] for row in reversed(vocab_rows) for en in row['en']}
     texts = {key:row['text'] for key,row in sharded(private).items() if key in locations and row.get('text')}
     # Retain existing entries when a weekly run fetches only new/due source records.
     result = {key:terms for key,terms in old.items() if key in locations}
@@ -110,22 +137,34 @@ def run(root, private, model_dir, threads):
     stamps = {key:prefix+fingerprint(text) for key,text in texts.items()}
     due = {key for key,stamp in stamps.items() if stamp != state.get(key) or key not in result}
     if due:
-        counts = {key:candidates(text) for key,text in texts.items()}
+        counts = {key:candidates(BOILERPLATE.split(text,maxsplit=1)[0]) for key,text in texts.items()}
         frequencies = Counter()
         for terms in counts.values():
             frequencies.update(terms.keys())
         terms_by_paper = {key:pick_terms(counts[key],frequencies,len(texts),vocabulary) for key in sorted(due)}
-        needed = sorted({t for terms in terms_by_paper.values() for t in terms} - vocabulary.keys())
+        cache_file = private / ('keyword-terms-' + MODEL_ID + '-' + VERSION + '.cache')
+        cached_terms = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+        needed = sorted({t for terms in terms_by_paper.values() for t in terms} - vocabulary.keys() - cached_terms.keys())
         print(f'Keyword index: {len(due)} records, {len(needed)} distinct terms to translate.',flush=True)
         if needed:
             engine = Translator(model_dir,threads)
             for start in range(0,len(needed),384):
                 batch = needed[start:start+384]
-                vocabulary.update(zip(batch, map(keyword,engine.translate(batch,beam=2))))
+                cached_terms.update(zip(batch, map(keyword,engine.translate(batch,beam=2))))
+                if start % 1920 == 0 or start + len(batch) == len(needed):
+                    atomic(cache_file,json.dumps(cached_terms,ensure_ascii=False,sort_keys=True,separators=(',',':')))
+                    print(f'  {start+len(batch)}/{len(needed)} terms processed.',flush=True)
+        vocabulary = {**cached_terms,**vocabulary}
         for key, terms in terms_by_paper.items():
             # The published index contains a sorted set of short keywords, never sentences.
             result[key] = sorted({vocabulary[t] for t in terms if vocabulary[t]})
             state[key] = stamps[key]
+    # Give source-verified glossary concepts precedence over machine-translated search terms.
+    size = max((len(term.split()) for term in glossary),default=1)
+    for key,text in texts.items():
+        preferred = glossary_terms(BOILERPLATE.split(text,maxsplit=1)[0],glossary,size)[:7]
+        others = [term for term in result.get(key,[]) if term not in preferred and keyword(term)]
+        result[key] = sorted((preferred+others)[:MAX_KEYWORDS])
     save_shards(destination,result)
     state_text = json.dumps(state,sort_keys=True,separators=(',',':'))+'\n'
     if not state_file.exists() or state_file.read_text() != state_text:
@@ -139,6 +178,6 @@ if __name__ == '__main__':
     parser.add_argument('--model-dir',type=Path)
     parser.add_argument('--threads',type=int,default=4)
     args = parser.parse_args()
-    if not args.private.is_dir() or args.private.resolve().is_relative_to(DEFAULT_ROOT.resolve()):
-        parser.error('--private must be an existing directory outside the public repository')
+    if args.private.is_file() or args.private.resolve().is_relative_to(DEFAULT_ROOT.resolve()):
+        parser.error('--private must point to a directory outside the public repository')
     run(DEFAULT_ROOT,args.private,args.model_dir,args.threads)

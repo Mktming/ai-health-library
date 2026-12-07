@@ -240,6 +240,7 @@ def build(root):
         annual_links.append(f"[导师期刊年度文献](https://mktming.github.io/aihealth/#view=annual)　{manifest['start']} 至 {manifest['end']} · {manifest['total']:,} 条　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)")
     write(home,['# AI 与智慧医疗文献库',
                '**[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/aihealth/#view=journals)',
+               '首次打开网站默认显示英文。点页面顶部的「中文」可切换论文题名与摘要，作者、刊名和日期沿用原文。中英文模式都支持用中文检索。部分摘要需在论文详情中从来源读取，并在本机翻译。',
                *annual_links,
                weekly_feature,
                f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',

@@ -2,7 +2,7 @@
 const LibraryAbstractReader = (() => {
   "use strict";
   const language = {sourceLanguage:"en", targetLanguage:"zh-Hans"};
-  const sources = new Set(["api.crossref.org", "www.ebi.ac.uk", "api.openalex.org", "api.elsevier.com", "api.openaire.eu"]);
+  const sources = new Set(["api.crossref.org", "www.ebi.ac.uk", "api.openalex.org", "api.elsevier.com", "api.openaire.eu", "api.datacite.org"]);
   function plain(markup) {
     const text = document.createElement("textarea");
     text.innerHTML = String(markup || "").replace(/<\/?(?:[\w-]+:)?(?:p|br|sec|title|div|h[1-6])\b[^>]*>/gi," ").replace(/<\/?[A-Za-z_][\w:.-]*(?:\s+[^<>]*?)?\s*\/?>/g,"");
@@ -20,6 +20,13 @@ const LibraryAbstractReader = (() => {
     if (url.hostname === "api.openaire.eu") {
       const row = json.results?.[0] || json;
       text = row.descriptions?.find(value => typeof value === "string" && plain(value).length >= 50 && plain(value) !== plain(row.mainTitle));
+    }
+    if (url.hostname === "api.datacite.org") {
+      const item = json.data?.attributes;
+      const doi = decodeURIComponent(url.pathname.slice("/dois/".length)).toLowerCase();
+      if (item?.doi?.toLowerCase() === doi) {
+        text = item.descriptions?.find(entry => entry.descriptionType === "Abstract" && entry.description)?.description;
+      }
     }
     if (url.hostname === "api.elsevier.com") text = json["full-text-retrieval-response"]?.coredata?.["dc:description"];
     if (url.hostname === "api.openalex.org") {

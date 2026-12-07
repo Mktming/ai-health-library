@@ -40,3 +40,10 @@ class AbstractKeywordTest(unittest.TestCase):
         self.assertTrue(all(len(t.split(' ')) <= 2 for t in words))
         self.assertEqual(index.keyword('在患者同意后，我们记录了候诊情况。'),'')
         self.assertEqual(index.keyword('患者同意'),'患者同意')
+        self.assertEqual(index.keyword('切拉语Name'),'')
+
+    def test_complete_domain_terms_are_prioritized(self):
+        vocabulary = {'large language model':'大语言模型','model':'模型',
+                      'oncology':'肿瘤学','adverse events':'不良事件'}
+        text = 'A large language model in oncology. Adverse; events were recorded.'
+        self.assertEqual(index.glossary_terms(text,vocabulary,3),['大语言模型','肿瘤学'])

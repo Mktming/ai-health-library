@@ -11,6 +11,29 @@ import build_site
 
 
 class PublicSiteTest(unittest.TestCase):
+    def test_reading_guide_follows_the_reviewed_version_and_language(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / 'data'
+            (data / 'abstracts').mkdir(parents=True)
+            (root / 'config').mkdir()
+            text = 'Participants said they would contact a physician.'
+            paper = {'id':'example', 'doi':'10.1111/a', 'title':'An example'}
+            record = {'text':text, 'source':'Journal', 'url':'https://example.org/paper'}
+            file = data / 'abstracts/0.json'
+            file.write_text(json.dumps({paper['doi']:record}))
+            note = {'emphasis':['said they would contact a physician'], 'take':'This study measured intent.'}
+            guide = {'source_hash':hashlib.sha256(text.encode()).hexdigest(), 'en':note,
+                     'zh':{'emphasis':['联系医生'], 'take':'研究记录了参与者的意愿。'}}
+            (root / 'config/abstract-reading-guides.json').write_text(json.dumps({paper['doi']:guide}))
+            original = paper.copy()
+            build_site.add_translations(data, [original])
+            self.assertEqual(original['abstractGuide'], {'en':note})
+            file.write_text(json.dumps({paper['doi']:{**record, 'text':text+' Further results.'}}))
+            corrected = paper.copy()
+            build_site.add_translations(data, [corrected])
+            self.assertNotIn('abstractGuide',corrected)
+
     def test_bilingual_metadata_is_bound_to_the_current_source_text(self):
         with TemporaryDirectory() as temp:
             data = Path(temp)

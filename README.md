@@ -2,6 +2,8 @@
 
 **[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[导师期刊目录](https://mktming.github.io/aihealth/#view=journals)
 
+首次打开网站默认显示英文。点页面顶部的「中文」可切换论文题名与摘要，作者、刊名和日期沿用原文。中英文模式都支持用中文检索。部分摘要需在论文详情中从来源读取，并在本机翻译。
+
 [导师期刊年度文献](https://mktming.github.io/aihealth/#view=annual)　2025-12-08 至 2026-12-07 · 8,644 条　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)
 
 **[阅读最新一期](weekly/2026-12-07.md)**　2026-12-01 至 2026-12-07 · 96 条新文　[查看全部周报](weekly/README.md)

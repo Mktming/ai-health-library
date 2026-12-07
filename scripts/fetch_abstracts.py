@@ -2,13 +2,16 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
+from difflib import SequenceMatcher
 import gzip
 import hashlib
 import html
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
@@ -16,12 +19,15 @@ from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from build_site import DEFAULT_ROOT, catalog
+from publisher_abstracts import get_publisher_abstract, publisher_target, UnverifiedArticle
+from repec_abstracts import SERIES, fetch_feed, read_feed
 
 CROSSREF = 'https://api.crossref.org/works'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 OPENALEX = 'https://api.openalex.org/works'
 OPENAIRE = 'https://api.openaire.eu/graph/v4/research-products'
 UA = 'AIHealthLibrary/1.0 (https://github.com/Mktming/aihealth)'
+SOURCE_ERRORS = (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead, json.JSONDecodeError)
 
 
 def atomic(path, text):
@@ -49,7 +55,7 @@ def load_url(url, cache, refresh=False):
                 stream.write(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()))
             Path(stream.name).replace(cache_file)
             return obj
-        except (HTTPError, URLError, TimeoutError, ValueError) as err:
+        except SOURCE_ERRORS as err:
             if isinstance(err,HTTPError) and (err.code < 500 and err.code not in (408,429)):
                 raise
             if attempt == 3: raise
@@ -78,14 +84,14 @@ def plain(text):
     text=' '.join(''.join(parser.chunks).split())
     text=re.sub(r'^\s*Abstract\s*[:.\-]?\s*(?=[A-Z])','',text)
     # Repeated placeholder or cross-reference notices are not article abstracts.
-    if len(text)<50 or re.match(r'^(no abstract|abstract (not|is not)|please see|this (article|item) (has (no|not)|does not have))',text,re.I):
+    if len(text)<22 or re.match(r'^(no abstract|abstract (not|is not)|please see|this (article|item) (has (no|not)|does not have)|open access\. this is an open access article distributed)',text,re.I):
         return ''
     return text
 
 
 def crossref_license(item):
     for lic in item.get('license',[]):
-        if lic.get('content-version','unspecified') not in ('vor','unspecified'): continue
+        if lic.get('content-version','unspecified').lower() not in ('vor','unspecified'): continue
         start=lic.get('start',{}).get('date-time','')[:10]
         if start and start > date.today().isoformat(): continue
         url=lic.get('URL','')
@@ -146,8 +152,46 @@ def load_batch(source, ids, cache):
         else:
             text=restore(row.get('abstract_inverted_index')); lic={}
             api=OPENALEX+'/'+row['id'].rsplit('/',1)[-1];link=row['id']
+        # Indexes occasionally carry only the start of a sentence or an OCR footer.
+        if source in ('OpenAlex','OpenAIRE') and (len(text.split())<15 or
+                re.search(r'(?:[…]|\.{3})$|\b(?:the|of|a|and|but|as|in|to|for|by)$',text,re.I)):
+            text=''
         result[doi]={'text':text,'source':source,'url':link,'api_url':api,**lic}
     return result
+
+
+def preprint_target(paper):
+    link = urlparse(paper.get('fulltext',''))
+    if link.hostname != 'arxiv.org':
+        return None
+    match = re.fullmatch(r'/(?:pdf|abs)/(\d{4}\.\d{4,5})(v\d+)?(?:\.pdf)?/?',link.path)
+    return match.group(1) if match else None
+
+
+def preprint_abstract(paper, identifier, cache):
+    api = 'https://api.datacite.org/dois/10.48550/arXiv.' + identifier
+    metadata = load_url(api,cache)['data']['attributes']
+    if metadata['doi'].lower() != '10.48550/arxiv.' + identifier:
+        return {}
+    def title_key(text):
+        return re.sub(r'[^\w]+','',html.unescape(text).casefold())
+    title = title_key(paper['title'])
+    titles = [title_key(entry['title']) for entry in metadata.get('titles',[]) if entry.get('title')]
+    related = [row.get('relatedIdentifier','').lower() for row in metadata.get('relatedIdentifiers',[])
+               if row.get('relationType') in ('IsVersionOf','IsPreprintOf','IsIdenticalTo')]
+    if paper.get('doi','').lower() not in related and not any(
+            SequenceMatcher(None,title,value).ratio()>=0.86 for value in titles):
+        return {}
+    text = next((plain(d['description']) for d in metadata.get('descriptions',[])
+                 if d.get('descriptionType')=='Abstract' and d.get('description')),'')
+    if not text:
+        return {}
+    rights = crossref_license({'license':[{'URL':r.get('rightsUri','')} for r in metadata.get('rightsList',[])]})
+    if rights:
+        names = [r['name'] for r in metadata.get('creators',[]) if r.get('name')]
+        if names: rights['attribution'] = ', '.join(names)
+    return {'text':text,'source':'arXiv 作者稿','url':'https://arxiv.org/abs/'+identifier,
+            'api_url':api,**rights}
 
 
 def sharded(folder):
@@ -174,7 +218,7 @@ def run(root, cache, private=None, limit=None, seed_file=None, refresh=False, al
     locations = sharded(data/'abstract-locations')
     checks = sharded(data/'abstract-checks')
     now = date.today()
-    due = sorted(k for k in by_id if refresh or (k not in public and now.isoformat() >= checks.get(k,'')))[:limit]
+    due = sorted(k for k in by_id if refresh or now.isoformat() >= checks.get(k,''))[:limit]
     ids = [k for k in due if by_id[k].get('doi')]
     print(f'Checking {len(due)} records ({len(ids)} DOI)',flush=True)
     private_records = sharded(private) if private else {}
@@ -185,7 +229,7 @@ def run(root, cache, private=None, limit=None, seed_file=None, refresh=False, al
     for key in due:
         if key in seeds and seeds[key].get('text') and urlparse(seeds[key].get('url','')).scheme=='https':
             found[key]=seeds[key]
-    priority = {name:i for i,name in enumerate(('Crossref','Europe PMC','AIS eLibrary','ScienceDirect','OpenAlex','OpenAIRE'))}
+    priority = {name:i for i,name in enumerate(('Crossref','Europe PMC','AIS eLibrary','ScienceDirect','Springer Nature','RePEc','OpenAlex','OpenAIRE'))}
 
     def apply(source, batch, result):
         for key, rec in result.items():
@@ -199,9 +243,11 @@ def run(root, cache, private=None, limit=None, seed_file=None, refresh=False, al
             p=by_id[key]; lic=licensed.get(key,{})
             if not lic and p.get('pdfLicenseUrl'):
                 lic=crossref_license({'license':[{'URL':p['pdfLicenseUrl'],'content-version':'vor'}]})
+            if rec['source']=='arXiv 作者稿':
+                lic={f:rec[f] for f in ('license','license_url') if rec.get(f)}
             if lic:
                 authors = ', '.join(p.get('authors',[])) or p['title']
-                public[key]={**rec,**lic,'attribution':p.get('pdfAttribution') or authors}
+                public[key]={**rec,**lic,'attribution':rec.get('attribution') or p.get('pdfAttribution') or authors}
                 locations.pop(key,None)
             elif key not in public:
                 locations[key]={f:rec[f] for f in ('source','url','api_url') if rec.get(f)}
@@ -221,7 +267,7 @@ def run(root, cache, private=None, limit=None, seed_file=None, refresh=False, al
             for future in as_completed(jobs):
                 source,batch=jobs[future]
                 try: result=future.result()
-                except (HTTPError,URLError,TimeoutError,ConnectionError) as err:
+                except SOURCE_ERRORS as err:
                     print(f'{source} retry needed for {len(batch)} records: {str(err)[:100]}',flush=True)
                     for key in batch: failed_sources.setdefault(key,set()).add(source)
                     continue
@@ -235,7 +281,39 @@ def run(root, cache, private=None, limit=None, seed_file=None, refresh=False, al
     collect([('Crossref',ids,75,2)])
     wanted=[key for key in ids if key not in found]
     print(f'After Crossref: {len(found)} abstracts, {len(licensed)} known licences, {len(wanted)} DOI to supplement.',flush=True)
-    collect([('Europe PMC',wanted,120,3),('OpenAlex',wanted,75,3),('OpenAIRE',wanted,50,3)])
+    collect([('Europe PMC',wanted,25,3),('OpenAlex',wanted,75,3),('OpenAIRE',wanted,50,3)])
+    publisher_keys=[key for key in due if key not in found and publisher_target(by_id[key])]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs={pool.submit(get_publisher_abstract,by_id[k],cache,UA):k for k in publisher_keys}
+        for future in as_completed(jobs):
+            key=jobs[future]
+            try: result=future.result()
+            except (HTTPError,URLError,TimeoutError,ConnectionError,UnverifiedArticle) as exc:
+                if not isinstance(exc,HTTPError) or exc.code!=404:
+                    failed_sources.setdefault(key,set()).add('Publisher')
+                continue
+            if result.get('text'): found[key]=result
+    for journal, series in SERIES.items():
+        titles = {key:by_id[key]['title'] for key in ids if key not in found and by_id[key]['journal']==journal}
+        if not titles:
+            continue
+        try:
+            path = fetch_feed(series, cache)
+        except (subprocess.SubprocessError,OSError) as exc:
+            print(f'RePEc {series} retry needed: {exc}',flush=True)
+            for key in titles: failed_sources.setdefault(key,set()).add('RePEc')
+            continue
+        found.update(read_feed(path, titles, plain))
+    for key in ids:
+        if key in found or not (arxiv_id:=preprint_target(by_id[key])):
+            continue
+        try: preprint = preprint_abstract(by_id[key],arxiv_id,cache)
+        except SOURCE_ERRORS as exc:
+            if not isinstance(exc,HTTPError) or exc.code!=404:
+                failed_sources.setdefault(key,set()).add('DataCite')
+            continue
+        if preprint: found[key]=preprint
+    flush()
     # If an authority was unavailable we cannot assert that an abstract is missing.
     # A Crossref failure can also hide translation permission on a known abstract.
     pending={k for k,sources in failed_sources.items() if k not in found or ('Crossref' in sources and k not in public)}
