@@ -520,108 +520,6 @@
     }
     if (!rows.length) empty(list,"没有找到这本期刊","可以试试中英文刊名或缩写，或查看导师提供的全部分组。","显示全部期刊",()=>go({view:"journals"},true));
   }
-  function metricFigure(figure) {
-    const chart = node("figure","story-figure");
-    const caption = node("figcaption","",figure.caption);
-    const values = node("dl","story-metrics");
-    for (const {label,value} of figure.metrics) {
-      const row = node("div","story-metric");
-      const track = node("div","story-bar-track");
-      track.setAttribute("aria-hidden","true");
-      const bar = node("span","story-bar");
-      bar.style.width = value+"%";
-      track.append(bar);
-      const result = node("dd","");
-      result.append(node("span","story-metric-value",value+"%"),track);
-      row.append(node("dt","",label),result);
-      values.append(row);
-    }
-    const scale = node("div","story-scale");
-    scale.setAttribute("aria-hidden","true");
-    scale.append(node("span","","0%"),node("span","","100%"));
-    chart.append(caption,values,scale);
-    return chart;
-  }
-  function observationStory(story) {
-    const article = node("article","observation-story");
-    const headline = node("h3","story-headline",story.headline);
-    headline.id = "weekly-headline";
-    article.setAttribute("aria-labelledby",headline.id);
-    article.append(headline);
-    for (const text of story.lead || []) article.append(node("p","story-lead",text));
-    const references = new Map();
-    for (const section of story.sections || []) {
-      const paragraphs = section.paragraphs || [];
-      if (!paragraphs.length) continue;
-      if (section.heading) article.append(node("h4","story-subhead",section.heading));
-      if (section.figure?.metrics?.length) article.append(metricFigure(section.figure));
-      let last;
-      for (const text of paragraphs) {
-        last = node("p","story-paragraph",text);
-        article.append(last);
-      }
-      for (const id of new Set(section.papers || [])) {
-        if (!weeklyIds.has(id) || !byID.has(id)) continue;
-        if (!references.has(id)) references.set(id,references.size+1);
-        const number = references.get(id);
-        const cite = button("["+number+"]","story-citation",event=>showDetail(byID.get(id),event.currentTarget));
-        cite.setAttribute("aria-label","查看第 "+number+" 篇论文详情");
-        last.append(cite);
-      }
-    }
-    for (const text of story.closing || []) article.append(node("p","story-closing",text));
-    if (references.size) {
-      const sources = node("footer","story-sources");
-      const list = node("ol","story-source-list");
-      for (const id of references.keys()) {
-        const p = byID.get(id);
-        const item = node("li","");
-        const meta = node("p","paper-meta",[p.journal,p.date].filter(Boolean).join(" · "));
-        meta.append(" · ",link(originalLabel(p),doiURL(p)));
-        item.append(paperButton(p),meta);
-        list.append(item);
-      }
-      sources.append(node("h4","","文中论文"),list);
-      article.append(sources);
-    }
-    return article;
-  }
-  function digestSection(title, entries, paperSection) {
-    const section = node("section","weekly-picks");
-    section.append(node("h2","",title));
-    if (!entries.length) {
-      section.append(node("p","digest-meta",paperSection ? "本周暂无入选论文。" : "本周暂无已核实的新闻。"));
-      return section;
-    }
-    const list = node("ol","digest-list");
-    for (const entry of entries) {
-      const paper = paperSection ? byID.get(entry.id) : null;
-      if (paperSection && !paper) continue;
-      const item = node("li","");
-      const heading = node("h3","");
-      heading.append(paper ? button(entry.heading,"",event => showDetail(paper,event.currentTarget))
-                           : link(entry.heading,entry.url));
-      item.append(heading);
-      if (entry.body) item.append(node("p","digest-copy",entry.body));
-      const meta = node("p","digest-meta");
-      if (paper) {
-        meta.append(paper.journal+" · "+paper.date+" · ",link("论文原文",doiURL(paper)));
-      } else {
-        meta.append(entry.region+" · "+entry.date+" · ",link(entry.source,entry.url));
-      }
-      item.append(meta);
-      list.append(item);
-    }
-    section.append(list);
-    if (!paperSection) {
-      const missingRegion = ["国内","海外"].find(region => !entries.some(item => item.region === region));
-      if (missingRegion || entries.length < 5) {
-        const coverage = missingRegion ? missingRegion+"报道仍待核实。" : "";
-        section.append(node("p","digest-meta","本期已核实 "+entries.length+" 条新闻。"+coverage));
-      }
-    }
-    return section;
-  }
   function weeklyFeature(digest) {
     const {feature, papers, news} = digest;
     const sources = new Map([...papers.map(entry => [entry.id,entry]), ...news.map(entry => [entry.url,entry])]);
@@ -676,54 +574,16 @@
     return article;
   }
   function renderObservations() {
-    const latest = db.weeklyObservation;
-    const issue = latest?.weekStart === db.weekStart && latest?.weekEnd === db.weekEnd ? latest : null;
-    const items = issue?.items || [];
-    $("observations-period").textContent = weekRange;
+    const issue = db.weeklyObservation;
+    const period = $("observations-period");
     const list = $("observations-list");
     list.replaceChildren();
-    if (issue?.digest?.feature) {
+    if (issue?.reviewed && issue.digest?.feature) {
+      period.textContent = issue.weekStart + " 至 " + issue.weekEnd;
       list.append(weeklyFeature(issue.digest));
-      return;
-    }
-    if (issue?.digest) {
-      list.append(digestSection("这周值得读的论文",issue.digest.papers,true),
-                  digestSection("国内外医疗 AI 新闻",issue.digest.news,false));
-      return;
-    }
-    if (issue?.story?.headline) {
-      list.append(observationStory(issue.story));
-      return;
-    }
-    for (const item of items) {
-      const papers = [...new Set(item.papers || [])].map(id=>byID.get(id)).filter(Boolean);
-      if (!papers.length || !item.title || !item.finding) continue;
-      const article = node("article","observation");
-      article.append(node("h3","",item.title),node("p","observation-finding",item.finding));
-      if (item.limitation) {
-        const limit = node("p","observation-limitation");
-        limit.append(node("strong","","研究局限　"),item.limitation);
-        article.append(limit);
-      }
-      if (item.question) {
-        const question = node("div","observation-question");
-        question.append(node("h4","","可讨论的问题"),node("p","",item.question));
-        article.append(question);
-      }
-      const sources = node("ul","observation-papers");
-      for (const p of papers) {
-        const li = node("li","");
-        li.append(paperButton(p),node("div","paper-meta",[p.journal,p.date].filter(Boolean).join(" · ")));
-        sources.append(li);
-      }
-      const sourcesHeading = node("div","observation-sources-heading");
-      sourcesHeading.append(node("h4","","相关论文"));
-      if (/^https:\/\//i.test(item.sourceUrl || "")) sourcesHeading.append(link("查看研究原文",item.sourceUrl));
-      article.append(sourcesHeading,sources);
-      list.append(article);
-    }
-    if (!list.children.length) {
-      empty(list,"本周暂无观察","可先浏览本周新收录的论文。","查看本周新文",()=>go({view:"weekly"},true));
+    } else {
+      period.textContent = "";
+      empty(list,"首期观察正在准备中","可先浏览本周新收录的论文。","查看本周新文",()=>go({view:"weekly"},true));
     }
   }
   function render() {

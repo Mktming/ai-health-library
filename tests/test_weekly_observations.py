@@ -5,10 +5,64 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
-from weekly_observations import digest_feature, pick_papers, weekly_observation
+from weekly_observations import digest_feature, latest_reviewed_observation, pick_papers, weekly_observation
 
 
 class WeeklyObservationTest(unittest.TestCase):
+    def test_public_observation_keeps_last_reviewed_week_until_next_feature_is_ready(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / 'data'
+            for folder in ('weeks','weekly-observations','weekly-news'):
+                (data / folder).mkdir(parents=True)
+            papers = {}
+
+            def write(folder, day, content):
+                (data / folder / (day + '.json')).write_text(json.dumps(content))
+
+            def edition(start, day):
+                sources = [f'10/{day}/{i}' for i in range(5)]
+                for doi in sources:
+                    papers[doi] = {'id':doi, 'title':'AI in clinical diagnosis'}
+                picks = [{'doi':doi,'heading':'选题','body':'解读'} for doi in sources]
+                news = [{'url':f'https://example.org/{day}/{i}', 'date':day, 'source':'媒体',
+                         'region':'国内' if i%2 else '海外','heading':'报道','body':'说明'} for i in range(5)]
+                source_ids = sources + [n['url'] for n in news]
+                feature = {'headline':day, 'lead':['导语'], 'sections':[{'heading':'小标题',
+                           'paragraphs':[{'text':'正文','sources':source_ids}]}]}
+                snapshot = {'as_of':day,'window_start':start,'window_end':day,'papers':[{'doi':doi} for doi in sources]}
+                write('weeks',day,snapshot)
+                return snapshot, {'reviewed':True,'papers':picks,'feature':feature}, {'editorial':True,'news':news}
+
+            old, old_copy, old_news = edition('2026-12-01','2026-12-07')
+            current, copy, news = edition('2026-12-08','2026-12-14')
+            future, future_copy, future_news = edition('2026-12-15','2026-12-21')
+            write('weekly-observations',future['as_of'],future_copy)
+            write('weekly-news',future['as_of'],future_news)
+            self.assertIsNone(latest_reviewed_observation(root,current,papers))
+            write('weekly-observations',old['as_of'],old_copy)
+            write('weekly-news',old['as_of'],old_news)
+            for article, headlines in [
+                ({}, news), ({**copy,'reviewed':False},news), ({**copy,'feature':{}},news),
+                ({**copy,'papers':copy['papers'][:4]},news), (copy,{**news,'editorial':False}),
+                (copy,{**news,'news':news['news'][:4]}),
+                (copy,{**news,'news':[{**n,'region':'国内'} for n in news['news']]}),
+                (copy,{**news,'news':[{**n,'url':n['url']+'/corrected'} for n in news['news']]}),
+            ]:
+                with self.subTest(article=article, headlines=headlines):
+                    write('weekly-observations',current['as_of'],article)
+                    write('weekly-news',current['as_of'],headlines)
+                    public = latest_reviewed_observation(root,current,papers)
+                    self.assertEqual((public['weekStart'],public['weekEnd']),('2026-12-01','2026-12-07'))
+                    self.assertEqual(public['digest']['feature']['headline'],old['as_of'])
+                    self.assertEqual(public['digest']['news'],old_news['news'])
+            write('weekly-observations',current['as_of'],copy)
+            write('weekly-news',current['as_of'],news)
+            public = latest_reviewed_observation(root,current,papers)
+            self.assertTrue(public['reviewed'])
+            self.assertEqual((public['weekStart'],public['weekEnd']),('2026-12-08','2026-12-14'))
+            self.assertEqual(public['digest']['feature']['headline'],current['as_of'])
+
     def test_feature_resolves_selected_sources_and_rejects_incomplete_or_stale_references(self):
         url = 'https://example.org/News/Event'
         week = {'10/x':{'id':'first'}, '10/y':{'id':'second'}}

@@ -56,13 +56,16 @@ def pick_papers(week):
     return picks
 
 
-def issue_news(root, current):
+def issue_news(root, current, *, reviewed_only=False):
     path = root / 'data/weekly-news' / (current['as_of'] + '.json')
     if not path.exists():
         return []
     results = []
     links = set()
-    for item in json.loads(path.read_text(encoding='utf-8'))['news']:
+    edition = json.loads(path.read_text(encoding='utf-8'))
+    if reviewed_only and (edition.get('editorial') is not True or len(edition['news']) != 5):
+        return []
+    for item in edition['news']:
         day = date.fromisoformat(item['date']).isoformat()
         url = urlsplit(item['url'])
         if not (current['window_start'] <= day <= current['window_end']):
@@ -115,14 +118,21 @@ def legacy_items(story):
 
 def digest_feature(feature, week, digest):
     """Bind the article to exactly the sources selected for this issue."""
+    if not (feature['headline'].strip() and isinstance(feature['lead'], list) and feature['lead']
+            and all(text.strip() for text in feature['lead'])):
+        return None
     selected = {paper['id'] for paper in digest['papers']}
     source_ids = {doi: paper['id'] for doi, paper in week.items() if paper['id'] in selected}
     source_ids.update({story['url']: story['url'] for story in digest['news']})
     used = set()
     sections = []
     for section in feature['sections']:
+        if not section['heading'].strip() or not section['paragraphs']:
+            return None
         paragraphs = []
         for paragraph in section['paragraphs']:
+            if not paragraph['text'].strip():
+                return None
             refs = []
             for key in paragraph.get('sources', []):
                 key = key.strip()
@@ -139,12 +149,15 @@ def digest_feature(feature, week, digest):
     return {'headline':feature['headline'], 'lead':feature['lead'], 'sections':sections}
 
 
-def weekly_observation(root, current, papers):
+def weekly_observation(root, current, papers, *, reviewed_only=False):
     keys = [row['doi'].strip().casefold() for row in current['papers']]
     week = {key: papers[key] for key in keys}
     path = root / 'data' / 'weekly-observations' / (current['as_of'] + '.json')
     edition = json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
     issue = {'asOf':current['as_of'], 'weekStart':current['window_start'], 'weekEnd':current['window_end']}
+    if reviewed_only and not (isinstance(edition, dict) and edition.get('reviewed') is True
+                              and edition.get('feature') and len(edition['papers']) == 5):
+        return None
     if isinstance(edition, list):  # Earlier issues kept a list of standalone notes.
         items = []
         for item in edition:
@@ -168,12 +181,38 @@ def weekly_observation(root, current, papers):
                 used.add(key)
     # Refill any slots left by corrected publication dates using only this edition's papers.
     existing_ids = {p['id'] for p in picks}
+    if reviewed_only and len(picks) != 5:
+        return None
     if len(picks) < 5:
         picks.extend(p for p in pick_papers(week) if p['id'] not in existing_ids)
-    digest = {'papers':picks[:5], 'news':issue_news(root,current)}
+    digest = {'papers':picks[:5], 'news':issue_news(root,current,reviewed_only=reviewed_only)}
+    if reviewed_only and (len(digest['news']) != 5 or {n['region'] for n in digest['news']} != {'国内','海外'}):
+        return None
     if isinstance(edition, dict) and edition.get('feature'):
         feature = digest_feature(edition['feature'], week, digest)
         if feature:
             digest['feature'] = feature
+    if reviewed_only:
+        return issue | {'reviewed':True, 'digest':digest} if 'feature' in digest else None
     return issue | {'mode':'editorial' if used else 'automatic', 'items':[], 'story':None,
                     'digest':digest}
+
+
+def latest_reviewed_observation(root, current, papers):
+    """The catalog can advance to a new week while its feature is still being edited."""
+    data = root / 'data'
+    for path in sorted((data / 'weekly-observations').glob('*.json'), reverse=True):
+        if path.stem > current['as_of']:
+            continue
+        try:
+            snapshot = current if path.stem == current['as_of'] else json.loads(
+                (data / 'weeks' / path.name).read_text(encoding='utf-8'))
+            if snapshot['as_of'] != path.stem or snapshot['window_end'] != path.stem:
+                continue
+            issue = weekly_observation(root, snapshot, papers, reviewed_only=True)
+            if issue and issue.get('reviewed'):
+                return issue
+        except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError):
+            # An incomplete edition must not hide the last verified one.
+            continue
+    return None

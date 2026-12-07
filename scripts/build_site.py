@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from render import DEFAULT_ROOT, read, reviewed_fulltexts, with_reviewed_fulltext
-from weekly_observations import weekly_observation
+from weekly_observations import latest_reviewed_observation
 
 
 REPO = 'Mktming/aihealth'
@@ -266,7 +266,7 @@ def catalog(root):
         'weekStart': current['window_start'],
         'weekEnd': current['window_end'],
         'weeklyIds': list(dict.fromkeys(papers[doi_key(row)]['id'] for row in current['papers'])),
-        'weeklyObservation': weekly_observation(root, current, papers),
+        'weeklyObservation': latest_reviewed_observation(root, current, papers),
         'papers': list(papers.values()),
         'groups': read(root / 'config/advisor-journals.json'),
         'searchTerms': read(root / 'config/search-terms.json'),
