@@ -263,8 +263,7 @@
     const head = node("h3","paper-heading");
     head.append(paperButton(p));
     main.append(head);
-    main.append(node("p","paper-meta",authorsLine(p)));
-    if (state.sort === "cited") main.append(node("p","paper-meta",citationLabel(p)));
+    main.append(node("p","paper-meta",authorsLine(p)),node("p","paper-meta",citationLabel(p)));
     if (/\p{Script=Han}/u.test(state.q)) {
       const hits = [];
       search.score(p,queryTerms,hits);
@@ -276,8 +275,6 @@
       const snippet = node("p","paper-summary",abstractSnippet(paperAbstract(p)));
       snippet.lang = language === "zh" ? "zh-CN" : "en";
       main.append(snippet);
-    } else if (language === "zh" && p.abstractKeywordsZh?.length) {
-      main.append(node("p","paper-summary","检索词（自动提取）　"+p.abstractKeywordsZh.join("、")));
     }
     const acts = node("div","paper-actions");
     if (p.abstractEn || p.abstractZh || p.abstractLocation || p.abstractUrl) {
