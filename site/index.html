@@ -8,8 +8,9 @@
   <link rel="canonical" href="https://mktming.github.io/aihealth/">
   <title>AI 与智慧医疗文献库</title>
   <link rel="stylesheet" href="style.css">
-  <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="data.js?v=zh-search" defer></script>
+  <script src="search.js" defer></script>
+  <script src="app.js?v=zh-search" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至文献内容</a>
@@ -34,7 +35,7 @@
         <form id="search-form" role="search">
           <span class="glass" aria-hidden="true"></span>
           <label class="visually-hidden" for="query">检索关键词</label>
-          <input id="query" type="search" placeholder="搜索题名、作者、期刊或 DOI" autocomplete="off">
+          <input id="query" type="search" placeholder="中文主题、英文题名、作者、期刊或 DOI" autocomplete="off">
           <button type="submit" class="search-submit">检索</button>
         </form>
         <p class="collection-scope" id="collection-scope"></p>

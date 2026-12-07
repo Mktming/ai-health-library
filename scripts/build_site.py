@@ -12,7 +12,7 @@ from render import DEFAULT_ROOT, read, reviewed_fulltexts, with_reviewed_fulltex
 
 
 REPO = 'Mktming/aihealth'
-STATIC_FILES = ('index.html', 'style.css', 'app.js')
+STATIC_FILES = ('index.html', 'style.css', 'search.js', 'app.js')
 LEGACY_ENTRY = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -191,6 +191,8 @@ def catalog(root):
         'weeklyIds': list(dict.fromkeys(papers[doi_key(row)]['id'] for row in current['papers'])),
         'papers': list(papers.values()),
         'groups': read(root / 'config/advisor-journals.json'),
+        'searchTerms': read(root / 'config/search-terms.json'),
+        'journalAliases': read(root / 'config/journal-search-aliases.json'),
         'topics': list(dict.fromkeys(p['topic'] for p in papers.values() if p.get('topic'))),
         'annual': annual,
     }

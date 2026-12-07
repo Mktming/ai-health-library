@@ -80,6 +80,7 @@ select { appearance: none; border: 1px solid #b9c7d4; border-radius: 4px; paddin
 .paper-title, .paper-title :is(a,button) { color: var(--blue); font: 500 clamp(1.14rem, 1.6vw, 1.39rem)/1.3 var(--reading); text-align: left; margin: 0; text-decoration: none; }
 .paper-title:is(a,button):hover, .paper-title :is(a,button):hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: .14em; }
 .paper-status { margin: 8px 0 0; color: #685437; font-size: .83rem; }
+.match-evidence { margin: 4px 0 0; color: var(--soft); font-size: .83rem; }
 .paper-meta { margin: 6px 0 0; font-size: .89rem; line-height: 1.55; color: var(--green); }
 .paper-summary { margin: 7px 0 0; font-size: .94rem; line-height: 1.65; color: #35465a; }
 .paper-actions { margin-top: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 17px; }

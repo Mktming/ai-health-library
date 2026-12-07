@@ -32,6 +32,8 @@ class PublicSiteTest(unittest.TestCase):
                                        'window_end':'2026-12-07', 'papers':[shared]})
             put(data / 'reading.json', [{**shared,'id':'bookmark','published':'2026-12','year':2026}])
             put(root / 'config/advisor-journals.json', [{'id':'utd24','label':'UTD24','journals':['MIS Quarterly']}])
+            put(root / 'config/search-terms.json', [])
+            put(root / 'config/journal-search-aliases.json', {})
             put(folder / 'catalog.json', [
                 {**shared,'doi':'10.1234/MIXED','fulltext_url':'https://example.org/author.pdf',
                  'fulltext_source':'Institutional repository','fulltext_version':'accepted manuscript'},
@@ -99,6 +101,8 @@ class PublicSiteTest(unittest.TestCase):
             current = dict(as_of='2026-12-07', window_start='2026-12-01', window_end='2026-12-07',
                            papers=[same, other], backfill=[backfill])
             put('config/advisor-journals.json', [])
+            put('config/search-terms.json', [])
+            put('config/journal-search-aliases.json', {})
             put('data/reading.json', [selected])
             put('data/reviewed-fulltext.json', {
                 older['doi']: {'url':'https://example.org/open/article','source':'Author archive','version':'Accepted manuscript'},
