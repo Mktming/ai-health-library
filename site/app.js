@@ -205,9 +205,9 @@
     return [display,pubJournal(p),pubDate(p)].filter(Boolean).join(" · ");
   }
   function readLink(p) {
-    if (p.pdf) return link("打开站内 PDF",p.pdf,"fulltext");
+    if (p.pdf) return link("站内 PDF",p.pdf,"fulltext");
     if (p.fulltext) return link("公开全文",p.fulltext,"fulltext");
-    if (p.institutionUrl) return link("通过深大读全文",p.institutionUrl,"fulltext");
+    if (p.institutionUrl) return link("出版社全文",p.institutionUrl,"fulltext");
     return link(originalLabel(p),doiURL(p),"fulltext doi-link");
   }
   function storeSaved(p) {
@@ -270,7 +270,7 @@
     actions.append(readLink(p));
     if (p.pdf && p.fulltext && p.pdf !== p.fulltext) actions.append(link("公开全文",p.fulltext));
     if (hasText(p) || p.institutionUrl) actions.append(link(originalLabel(p),doiURL(p)));
-    if (hasText(p) && p.institutionUrl) actions.append(link("通过深大读全文",p.institutionUrl));
+    if (hasText(p) && p.institutionUrl) actions.append(link("出版社全文",p.institutionUrl));
     if (p.note) actions.append(link("组会精读笔记",p.note));
     if (p.holdingsLookup) actions.append(link("在深大荔园学术查这篇", p.holdingsLookup));
     if (!hasText(p) && p.workingPaperLeads?.length) {
