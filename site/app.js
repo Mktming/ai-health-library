@@ -331,6 +331,18 @@
     article.append(main,side);
     return article;
   }
+  function appendEmphasis(paragraph, text, phrases) {
+    const spans = phrases.map(phrase=>({phrase,start:text.indexOf(phrase)}))
+      .filter(span=>span.phrase && span.start >= 0)
+      .sort((a,b)=>a.start-b.start || b.phrase.length-a.phrase.length);
+    let cursor = 0;
+    for (const {phrase,start} of spans) {
+      if (start < cursor) continue;
+      paragraph.append(text.slice(cursor,start),node("strong","",phrase));
+      cursor=start+phrase.length;
+    }
+    paragraph.append(text.slice(cursor));
+  }
   function guidedAbstract(text, guide) {
     const el = node("div","abstract-text guided-abstract");
     const blocks = language === "zh"
@@ -338,16 +350,7 @@
       : text.split(/(?<=\.\s)(?=(?:Objective|Methods|Results|Conclusions)\s+[A-Z])/u);
     for (const block of blocks) {
       const paragraph = node("p","guide-paragraph");
-      const spans = (guide.emphasis || []).map(phrase=>({phrase,start:block.indexOf(phrase)}))
-        .filter(span=>span.phrase && span.start >= 0)
-        .sort((a,b)=>a.start-b.start || b.phrase.length-a.phrase.length);
-      let cursor = 0;
-      for (const {phrase,start} of spans) {
-        if (start < cursor) continue;
-        paragraph.append(block.slice(cursor,start),node("strong","",phrase));
-        cursor=start+phrase.length;
-      }
-      paragraph.append(block.slice(cursor));
+      appendEmphasis(paragraph,block,guide.emphasis || []);
       el.append(paragraph);
     }
     return el;
@@ -579,7 +582,9 @@
       const sectionPaper = byID.get(section.paper);
       if (sectionPaper) article.append(node("p","story-byline",authorsLine(sectionPaper)));
       for (const paragraph of section.paragraphs) {
-        const p = node("p","story-paragraph",paragraph.text);
+        const p = node("p","story-paragraph");
+        if (paragraph.label) p.append(node("strong","",paragraph.label),"　");
+        appendEmphasis(p,paragraph.text,paragraph.highlight ? [paragraph.highlight] : []);
         for (const key of new Set(paragraph.sources)) {
           const entry = sources.get(key);
           if (!entry) continue;
@@ -608,6 +613,9 @@
       if (paper) {
         const meta = node("p","paper-meta",paper.journal+" · "+paper.date+" · ");
         meta.append(link("论文原文",doiURL(paper)));
+        if (entry.abstractLicense === "CC BY 4.0") {
+          meta.append(" · 摘要中译自原文 · ", link(entry.abstractLicense,"https://creativecommons.org/licenses/by/4.0/"));
+        }
         item.append(paperButton(paper),meta);
       } else {
         item.append(link(entry.heading,entry.url),node("p","paper-meta",[entry.region,entry.source,entry.date].join(" · ")));

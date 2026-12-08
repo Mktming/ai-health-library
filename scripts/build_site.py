@@ -305,7 +305,12 @@ def build(root, output):
     publish_pdfs(root, output)
     for filename in STATIC_FILES:
         shutil.copyfile(root / 'site' / filename, output / filename)
-    (output / 'data.js').write_text(payload, encoding='utf-8')
+    data_bytes = payload.encode('utf-8')
+    (output / 'data.js').write_bytes(data_bytes)
+    version = hashlib.sha256(data_bytes).hexdigest()[:12]
+    index = output / 'index.html'
+    html = index.read_text(encoding='utf-8').replace('src="data.js"', f'src="data.js?v={version}"')
+    index.write_text(html, encoding='utf-8')
     if data['annual']:
         missing = [p for p in data['papers'] if p.get('annual') and not (p.get('fulltext') or p.get('pdf'))]
         # Stable ordering keeps a journal together and the newest paper first.

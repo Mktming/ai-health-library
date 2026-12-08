@@ -88,6 +88,20 @@ class WeeklyObservationTest(unittest.TestCase):
                 paragraph['sources'] = sources
                 self.assertIsNone(digest_feature(story,week,digest))
 
+    def test_translated_abstract_keeps_labels_highlights_and_a_single_final_reference(self):
+        paragraphs = [
+            {'label':'方法', 'text':'研究纳入四人。', 'highlight':'原文中没有这句话'},
+            {'label':'结果', 'text':'所有结果已有复核。', 'highlight':'已有复核', 'sources':['10/x']},
+        ]
+        story = {'headline':'本周论文摘要', 'lead':['导语'], 'sections':[
+            {'paper':'10/x', 'heading':'研究题名', 'paragraphs':paragraphs}]}
+        week = {'10/x':{'id':'x'}}
+        feature = digest_feature(story,week,{'papers':[{'id':'x'}], 'news':[]})
+        self.assertEqual(feature['sections'][0]['paragraphs'], [
+            {'text':'研究纳入四人。', 'label':'方法', 'sources':[]},
+            {**paragraphs[1], 'sources':['x']},
+        ])
+
     def test_only_this_weeks_papers_can_support_an_observation(self):
         current = {'as_of':'2026-12-07','window_start':'2026-12-01','window_end':'2026-12-07',
                    'papers':[{'doi':'10.1/new'}], 'backfill':[{'doi':'10.1/old'}]}

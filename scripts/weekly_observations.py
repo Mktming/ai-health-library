@@ -142,7 +142,14 @@ def digest_feature(feature, week, digest):
                     return None
                 refs.append(source_ids[key])
                 used.add(key)
-            paragraphs.append({'text':paragraph['text'], 'sources':list(dict.fromkeys(refs))})
+            entry = {'text':paragraph['text'], 'sources':list(dict.fromkeys(refs))}
+            label = paragraph.get('label')
+            if isinstance(label, str) and label.strip():
+                entry['label'] = label.strip()
+            highlight = paragraph.get('highlight')
+            if isinstance(highlight, str) and highlight and highlight in entry['text']:
+                entry['highlight'] = highlight
+            paragraphs.append(entry)
         rendered = {'heading':section['heading'], 'paragraphs':paragraphs}
         if 'paper' in section:
             paper_id = source_ids.get(section['paper'].strip().casefold())
@@ -183,7 +190,10 @@ def weekly_observation(root, current, papers, *, reviewed_only=False):
         for item in edition.get('papers',[]):
             key = item['doi'].strip().casefold()
             if key in week and key not in used:
-                picks.append({'id':week[key]['id'], 'heading':item['heading'], 'body':item['body']})
+                pick = {'id':week[key]['id'], 'heading':item['heading'], 'body':item['body']}
+                if item.get('abstractLicense') == 'CC BY 4.0':
+                    pick['abstractLicense'] = item['abstractLicense']
+                picks.append(pick)
                 used.add(key)
     # Refill any slots left by corrected publication dates using only this edition's papers.
     existing_ids = {p['id'] for p in picks}
