@@ -11,6 +11,29 @@ import build_site
 
 
 class PublicSiteTest(unittest.TestCase):
+    def test_initial_catalog_preserves_cold_order_sources_and_full_library_facets(self):
+        selected = [{'id':f'c{i}', 'source':'精选', 'date':'2019', 'journal':'Medicine',
+                     'note':'guide' if i in (3, 10) else ''} for i in range(12)]
+        recent = [{'id':f'r{i}', 'source':'期刊追踪', 'date':'2026-12-01' if i < 11 else '1998-02-01',
+                   'journal':'Medicine'} for i in range(13)]
+        recent[-1].update(annual=True, annualDate='2008-03-24', journal='Archive only')
+        data = {'papers':selected + recent, 'weeklyIds':['c11', 'r10'],
+                'weeklyObservation':{'digest':{'papers':[{'id':'r11'}]}}}
+
+        preview = build_site.initial_catalog(data, 'data.js?v=abc')
+        self.assertEqual(preview['paperCount'], 25)
+        self.assertEqual(preview['fullDataUrl'], 'data.js?v=abc')
+        self.assertEqual(preview['weeklyObservation'], data['weeklyObservation'])
+        self.assertEqual(preview['weeklyIds'], data['weeklyIds'])
+        self.assertEqual(preview['facets'], {'years':['2026','2019','1998'], 'annualMonths':['2008-03'],
+                                            'journals':['Archive only','Medicine']})
+        self.assertEqual(preview['coldOrderIds'][:8], ['c3','r0','r1','c10','r2','r3','c0','r4'])
+        self.assertEqual([i for i in preview['coldOrderIds'] if i in data['weeklyIds']], ['r10','c11'])
+        self.assertEqual([p['id'] for p in preview['papers']],
+                         ['c0','c1','c2','c3','c4','c5','c6','c10','c11',
+                          'r0','r1','r2','r3','r4','r5','r6','r7','r10','r11'])
+        self.assertCountEqual(preview['coldOrderIds'], [p['id'] for p in preview['papers']])
+
     def test_reading_guide_follows_the_reviewed_version_and_language(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
@@ -190,6 +213,7 @@ class PublicSiteTest(unittest.TestCase):
             put('docs/notes/paper.md', 'fixture')
             for name in build_site.STATIC_FILES:
                 put('site/' + name, 'public site')
+            (root / 'site/index.html').write_text('<script src="initial.js" defer></script>')
             put('site/unlisted.txt', 'draft')
 
             output = root / 'output'
@@ -214,6 +238,12 @@ class PublicSiteTest(unittest.TestCase):
             self.assertTrue((output / 'demo/index.html').is_file())
             self.assertFalse((output / 'unlisted.txt').exists())
             self.assertEqual(json.loads((output / 'data.js').read_text().split(' = ', 1)[1].removesuffix(';\n')), result)
+            full_version = hashlib.sha256((output / 'data.js').read_bytes()).hexdigest()[:12]
+            initial = (output / 'initial.js').read_bytes()
+            initial_version = hashlib.sha256(initial).hexdigest()[:12]
+            self.assertIn(f'src="initial.js?v={initial_version}"', (output / 'index.html').read_text())
+            preview = json.loads(initial.decode().split(' = ', 1)[1].removesuffix(';\n'))
+            self.assertEqual(preview, build_site.initial_catalog(result, f'data.js?v={full_version}'))
             (root / 'papers/paper.pdf').write_bytes(b'Unreviewed replacement')
             with self.assertRaisesRegex(ValueError, 'differs from the reviewed version'):
                 build_site.build(root, output)

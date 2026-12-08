@@ -298,18 +298,55 @@ def publish_pdfs(root, output):
         path.write_bytes(content)
 
 
+def initial_catalog(data, full_url):
+    papers = data['papers']
+    # The first page alternates curated and recent records (see ranking.js).
+    # Keep a full page from each pool so either one may be empty.
+    page_size = 8
+    selected = sorted((p for p in papers if p['source'] == '精选'),
+                      key=lambda p: bool(p.get('note')), reverse=True)
+    recent = sorted((p for p in papers if p['source'] != '精选'),
+                    key=lambda p: p['date'], reverse=True)
+    included = {p['id'] for p in selected[:page_size] + recent[:page_size]}
+    included.update(data['weeklyIds'])
+    # A new catalog can still display the previous week's reviewed feature.
+    issue = data['weeklyObservation'] or {}
+    included.update(p['id'] for p in issue.get('digest', {}).get('papers', []))
+    # Keep each preview record's relative order even if earlier non-weekly
+    # records from either pool were omitted.
+    cold_order_ids = []
+    for i in range(max(len(selected), (len(recent) + 1) // 2)):
+        group = selected[i:i+1] + recent[2*i:2*i+2]
+        cold_order_ids.extend(p['id'] for p in group if p['id'] in included)
+    years = {p['date'][:4] for p in papers}
+    annual_months = {(p.get('annualDate') or p['date'])[:7] for p in papers if p.get('annual')}
+    facets = {
+        'years': sorted((year for year in years if len(year) == 4 and year.isascii() and year.isdigit()), reverse=True),
+        'annualMonths': sorted((month for month in annual_months if len(month) == 7), reverse=True),
+        'journals': sorted({p['journal'] for p in papers}),
+    }
+    return {**data, 'paperCount': len(papers), 'fullDataUrl': full_url,
+            'facets': facets, 'coldOrderIds': cold_order_ids,
+            'papers': [p for p in papers if p['id'] in included]}
+
+
+def write_catalog_script(path, data):
+    payload = 'window.LIBRARY_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    content = payload.encode('utf-8')
+    path.write_bytes(content)
+    return f'{path.name}?v={hashlib.sha256(content).hexdigest()[:12]}'
+
+
 def build(root, output):
     data = catalog(root)
-    payload = 'window.LIBRARY_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     output.mkdir(parents=True, exist_ok=True)
     publish_pdfs(root, output)
     for filename in STATIC_FILES:
         shutil.copyfile(root / 'site' / filename, output / filename)
-    data_bytes = payload.encode('utf-8')
-    (output / 'data.js').write_bytes(data_bytes)
-    version = hashlib.sha256(data_bytes).hexdigest()[:12]
+    full_url = write_catalog_script(output / 'data.js', data)
+    initial_url = write_catalog_script(output / 'initial.js', initial_catalog(data, full_url))
     index = output / 'index.html'
-    html = index.read_text(encoding='utf-8').replace('src="data.js"', f'src="data.js?v={version}"')
+    html = index.read_text(encoding='utf-8').replace('src="initial.js"', f'src="{initial_url}"')
     index.write_text(html, encoding='utf-8')
     if data['annual']:
         missing = [p for p in data['papers'] if p.get('annual') and not (p.get('fulltext') or p.get('pdf'))]

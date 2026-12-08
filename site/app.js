@@ -1,7 +1,19 @@
 (() => {
   "use strict";
-  const db = window.LIBRARY_DATA;
+  let db = window.LIBRARY_DATA;
   const $ = id => document.getElementById(id);
+  const status = $("catalog-status");
+  const message = $("catalog-message");
+  const retry = $("catalog-retry");
+  if (!db) {
+    if (!status) return;
+    $("search-pane").hidden = true;
+    status.hidden = false;
+    message.textContent = "文献库加载失败，请检查网络后重试。";
+    retry.hidden = false;
+    retry.addEventListener("click", () => location.reload());
+    return;
+  }
   const shelfKey = "ai-health-library.prototype.saved.v1";
   const languageKey = "ai-health-library.reading-language.v1";
   let language = "en";
@@ -11,12 +23,12 @@
   const perPage = 8;
   const weeklyIds = new Set(db.weeklyIds);
   const annual = db.annual;
-  const annualPapers = db.papers.filter(p => p.annual);
+  let annualPapers = db.papers.filter(p => p.annual);
   const annualByJournal = new Map((annual?.journals || []).map(row => [row.name,row]));
-  const annualMonths = [...new Set(annualPapers.map(p => (p.annualDate || p.date).slice(0,7)).filter(m=>m.length===7))].sort().reverse();
-  const allJournals = [...new Set(db.papers.map(p=>p.journal))].sort();
+  const annualMonths = db.facets?.annualMonths || [...new Set(annualPapers.map(p => (p.annualDate || p.date).slice(0,7)).filter(m=>m.length===7))].sort().reverse();
+  const allJournals = db.facets?.journals || [...new Set(db.papers.map(p=>p.journal))].sort();
   const annualJournals = [...annualByJournal.keys()].sort();
-  const years = [...new Set(db.papers.map(p => (p.date || "").slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
+  const years = db.facets?.years || [...new Set(db.papers.map(p => (p.date || "").slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
   const weekRange = db.weekStart + " 至 " + db.weekEnd;
   const end = db.asOf;
   const past = new Date(end + "T00:00:00Z");
@@ -43,19 +55,18 @@
       journalLookup.get(key).groups.push(group.id);
     }
   }
-  for (const paper of db.papers) {
-    const row = journalLookup.get(journalKey(paper.journal));
-    if (row) row.count++;
-  }
-  const byID = new Map(db.papers.map(p => [p.id,p]));
+  let journalCountsReady = false;
+  let byID = new Map(db.papers.map(p => [p.id,p]));
   function readShelf() {
     try {
       const ids = JSON.parse(localStorage.getItem(shelfKey) || "[]");
-      return new Set(Array.isArray(ids) ? ids.filter(id => byID.has(id)) : []);
+      return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === "string" && (db.fullDataUrl || byID.has(id))) : []);
     } catch { return new Set(); }
   }
   let saved = readShelf();
-  const sortRows = LibraryRanking.create(db.papers);
+  let sortRows = LibraryRanking.create(db.papers, db.coldOrderIds);
+  let loadingFull = false;
+  let waitingForFull = false;
   const groupNames = new Map(db.groups.map(g => [g.id,g.label]));
   const hasText = p => Boolean(p.fulltext || p.pdf);
   const doiURL = p => p.url || "https://doi.org/"+p.doi.split("/").map(encodeURIComponent).join("/");
@@ -454,7 +465,7 @@
         title.lang = language === "zh" && p.titleZh ? "zh-CN" : "en";
       }
     }
-    else if (state.view !== "journals") renderSearch();
+    else if (state.view !== "journals") renderContent();
     if ($("paper-dialog").open && openPaper) renderDetail(openPaper);
   }
   function empty(container, title, desc, action, cb) {
@@ -480,22 +491,24 @@
   function renderSearch() {
     filters();
     const rows = resultPapers();
-    const pages = Math.max(1,Math.ceil(rows.length/perPage));
+    // The initial catalog contains the exact first page and the full library's count.
+    const count = db.fullDataUrl && state.view === "search" ? db.paperCount : rows.length;
+    const pages = Math.max(1,Math.ceil(count/perPage));
     state.page=Math.min(pages,state.page);
     const filtered = state.q || state.journal || state.period || state.topic || state.access;
     const titles = {annual:"期刊年度目录", missing:"待查公开全文", weekly:"本周新文", saved:"我的清单", search:filtered ? "检索结果" : "全部文献"};
     const accessTitles = {pdf:"站内 PDF",szu:"深大订阅全文"};
     $("results-title").textContent = (state.view === "search" && accessTitles[state.access]) || titles[state.view];
-    let count = rows.length+" 条";
-    if (state.view === "saved") count += " · 清单保存在当前浏览器，每个浏览器各自收藏。";
-    if (state.access === "szu") count += " · 用深大账号认证后，在出版社页面选择 View PDF。";
-    else if (state.view === "weekly") count += " · " + weekRange;
+    let countLabel = count+" 条";
+    if (state.view === "saved") countLabel += " · 清单保存在当前浏览器，每个浏览器各自收藏。";
+    if (state.access === "szu") countLabel += " · 用深大账号认证后，在出版社页面选择 View PDF。";
+    else if (state.view === "weekly") countLabel += " · " + weekRange;
     else if (annualView() && annual) {
-      count += " · "+annual.start+" 至 "+annual.end;
-      if (state.view==="annual") count += " · 其中 "+rows.filter(hasText).length+" 条有公开全文入口";
-      else count += " · 本站暂未确认公开全文入口";
+      countLabel += " · "+annual.start+" 至 "+annual.end;
+      if (state.view==="annual") countLabel += " · 其中 "+rows.filter(hasText).length+" 条有公开全文入口";
+      else countLabel += " · 本站暂未确认公开全文入口";
     }
-    $("results-count").textContent = count;
+    $("results-count").textContent = countLabel;
     if (state.access === "szu") {
       $("results-count").append(" ",link("校外访问指南","https://www.lib.szu.edu.cn/er/sciencedirect"));
     }
@@ -529,6 +542,13 @@
     pager(pages);
   }
   function renderJournals() {
+    if (!journalCountsReady) {
+      for (const paper of db.papers) {
+        const entry = journalLookup.get(journalKey(paper.journal));
+        if (entry) entry.count++;
+      }
+      journalCountsReady = true;
+    }
     const groupBar = $("journal-groups");
     groupBar.replaceChildren();
     for (const [key,name] of [["","全部"],...groupNames]) {
@@ -639,22 +659,85 @@
       empty(list,"首期观察正在准备中","可先浏览本周新收录的论文。","查看本周新文",()=>go({view:"weekly"},true));
     }
   }
+  function needsFullCatalog() {
+    if (!db.fullDataUrl || state.view === "observations") return false;
+    if (state.view === "weekly") return state.sort === "recommended" && saved.size > 0;
+    if (state.view === "saved") return saved.size > 0;
+    if (state.view !== "search") return true;
+    return Boolean(saved.size || state.page !== 1 || state.sort !== "recommended" ||
+      state.q || state.period || state.journal || state.topic || state.access);
+  }
+
+  function loadFullCatalog() {
+    if (!db.fullDataUrl || loadingFull) return;
+    loadingFull = true;
+    const script = document.createElement("script");
+    script.src = db.fullDataUrl;
+    function failed() {
+      script.remove();
+      loadingFull = false;
+      if (waitingForFull) {
+        message.textContent = "完整文献库加载失败，请检查网络后重试。";
+        retry.hidden = false;
+      }
+    }
+    script.onerror = failed;
+    script.onload = () => {
+      const full = window.LIBRARY_DATA;
+      if (!Array.isArray(full?.papers) || full.fullDataUrl) { failed(); return; }
+      script.remove();
+      if (full.asOf !== db.asOf) {
+        const latest = new URL(location.href);
+        if (latest.searchParams.get("v") !== full.asOf) {
+          latest.searchParams.set("v", full.asOf);
+          location.replace(latest);
+          return;
+        }
+      }
+      db = full;
+      byID = new Map(db.papers.map(p=>[p.id,p]));
+      annualPapers = db.papers.filter(p=>p.annual);
+      saved = new Set([...saved].filter(id=>byID.has(id)));
+      sortRows = LibraryRanking.create(db.papers);
+      resultKey = "";
+      loadingFull = false;
+      $("saved-count").textContent = String(saved.size);
+      // A background load must not replace a focused control, dialog or unfinished query.
+      if (waitingForFull) renderContent();
+    };
+    document.head.append(script);
+  }
+
+  function renderContent() {
+    waitingForFull = needsFullCatalog();
+    const journals = state.view === "journals";
+    const observations = state.view === "observations";
+    $("journals-pane").hidden = waitingForFull || !journals;
+    $("observations-pane").hidden = !observations;
+    $("search-pane").hidden = waitingForFull || journals || observations;
+    if (status) status.hidden = !waitingForFull;
+    if (waitingForFull) {
+      message.textContent = "正在加载完整文献库…";
+      retry.hidden = true;
+      loadFullCatalog();
+    } else if (journals) renderJournals();
+    else if (observations) renderObservations();
+    else renderSearch();
+  }
+
   function render() {
     closeFilters();
-    const journals = state.view==="journals";
-    const observations = state.view==="observations";
-    $("journals-pane").hidden=!journals;
-    $("observations-pane").hidden=!observations;
-    $("search-pane").hidden=journals || observations;
     $("saved-count").textContent=String(saved.size);
     $("query").value=state.q;
-    $("query").placeholder=journals?"中英文刊名或缩写":"题名、摘要、作者、期刊或 DOI";
+    $("query").placeholder=state.view==="journals"?"中英文刊名或缩写":"题名、摘要、作者、期刊或 DOI";
     document.querySelectorAll("[data-view]").forEach(el=>{
       if (el.dataset.view===state.view || annualView() && el.dataset.view==="journals") el.setAttribute("aria-current","page");
       else el.removeAttribute("aria-current");
     });
-    if (journals) renderJournals(); else if (observations) renderObservations(); else renderSearch();
+    renderContent();
   }
+  retry?.addEventListener("click", renderContent);
+  $("query").addEventListener("focus", loadFullCatalog);
   document.querySelectorAll("[data-view]").forEach(el=>el.addEventListener("click",e=>{
     e.preventDefault(); go({view:el.dataset.view},true);
   }));

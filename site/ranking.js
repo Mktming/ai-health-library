@@ -81,8 +81,8 @@ const LibraryRanking = (() => {
     return order;
   }
 
-  function create(papers) {
-    const fallback = coldOrder(papers);
+  function create(papers, coldOrderIds) {
+    const fallback = coldOrderIds ? new Map(coldOrderIds.map((id,index)=>[id,index])) : coldOrder(papers);
     let vectors, lastShelf, affinity;
     return function sort(rows, mode, saved, dateOf) {
       if (mode === "recommended" && saved !== lastShelf) {

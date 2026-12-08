@@ -10,11 +10,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="health-flower-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="health-flower.svg">
   <link rel="stylesheet" href="style.css?v=weekly-byline">
-  <script src="data.js" defer></script>
+  <script src="initial.js" defer></script>
   <script src="search.js?v=translations" defer></script>
-  <script src="ranking.js?v=1" defer></script>
+  <script src="ranking.js?v=initial-catalog" defer></script>
   <script src="abstract-reader.js" defer></script>
-  <script src="app.js?v=weekly-abstracts" defer></script>
+  <script src="app.js?v=initial-catalog" defer></script>
 </head>
 <body>
   <template id="save-heart">
@@ -57,6 +57,10 @@
   </header>
   <main class="shell" id="main" tabindex="-1">
     <noscript><p>请启用 JavaScript 使用搜索和筛选，或直接打开<a href="https://github.com/Mktming/aihealth">期刊目录与周报</a>。</p></noscript>
+    <div id="catalog-status" class="empty" hidden>
+      <p role="status" id="catalog-message"></p>
+      <button type="button" id="catalog-retry" class="reset-link" hidden>重新加载</button>
+    </div>
     <section id="search-pane" aria-labelledby="results-title">
       <div class="search-layout">
         <div class="results-column">
